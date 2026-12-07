@@ -1,26 +1,143 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-sk-no-smooth>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-CwWbBf7jQqvh/bJnN8zix/pIAcILUmqMV5j4DXi/Lmo='; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-CwWbBf7jQqvh/bJnN8zix/pIAcILUmqMV5j4DXi/Lmo='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>Retail</title>
+  <title>Retail High Street · Savills</title>
 
   <!-- ScrollKit: siempre primero en el head -->
   <script>document.documentElement.classList.add('sk-js');try{var s=sessionStorage,d=document.documentElement;if(s.getItem('sk-intro'))d.classList.add('sk-intro-seen');if(s.getItem('sk-transition'))d.classList.add('sk-arriving')}catch(e){}</script>
   <link rel="stylesheet" href="scroll-kit/css/scroll-kit.css">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
+
   <!-- CSS del proyecto (diseño) -->
-  <link rel="stylesheet" href="css/estilos.css?v=202612071400">
+  <link rel="stylesheet" href="css/estilos.css?v=202612071430">
+  <link rel="icon" href="img/logo-savills.svg" type="image/svg+xml">
 </head>
 <body>
 
+  <header class="cabecera">
+    <a class="cabecera__logo" href="#top"><img src="img/logo-savills.svg" alt="Savills" width="64" height="64"></a>
+    <nav class="cabecera__nav" aria-label="Herramientas">
+      <!-- PENDIENTE: enlaces de INGLÉS y PDF -->
+      <a class="cabecera__enlace">Inglés</a>
+      <a class="cabecera__enlace">PDF</a>
+      <a class="cabecera__enlace" href="#indice">Índice</a>
+    </nav>
+  </header>
+
   <main id="top">
-    <section class="pendiente">
-      <h1>Retail</h1>
-      <p>PENDIENTE: diseño de Figma.</p>
+
+    <!-- 00 · Portada (Figma 282:2320 · móvil 282:4366) -->
+    <section class="portada">
+      <picture class="portada__foto">
+        <source srcset="img/portada.avif" type="image/avif">
+        <img src="img/portada.jpg" alt="" width="1456" height="816" fetchpriority="high">
+      </picture>
+      <div class="portada__velo" aria-hidden="true"></div>
+
+      <div class="portada__cabecera">
+        <h1 class="portada__titulo">El Retail se <em><span class="ls-3">m</span><span class="ls-9">u</span><span class="ls-3">eve</span></em>,<br><em class="ls-4">nosotros</em><em> </em><em class="ls-4">sabemos</em><br>hacia dónde</h1>
+        <p class="portada__meta">Nº 01 · Diciembre 2026 · IBERIA Retail High Street</p>
+      </div>
+
+      <div class="cifra cifra--portada" aria-label="160 operaciones firmadas" role="img">
+        <span class="cifra__num" aria-hidden="true">160</span>
+        <img class="cifra__svg" src="img/cifra-160-movil.svg" alt="" width="417" height="256">
+        <span class="cifra__vertical" aria-hidden="true">Operaciones<span class="solo-escritorio">&nbsp;&nbsp;</span> firmadas</span>
+      </div>
+
+      <div class="portada__degradado" aria-hidden="true"></div>
     </section>
+
+    <!-- 00 · Carta del director (Figma 282:2329 · móvil 282:4373) -->
+    <section class="carta">
+      <div class="carta__firma">
+        <picture class="carta__retrato">
+          <source srcset="img/retrato.avif" type="image/avif">
+          <img src="img/retrato.jpg" alt="David Barragán" width="834" height="592" loading="lazy">
+        </picture>
+        <div class="carta__nombre">
+          <p class="carta__autor">David Barragán</p>
+          <p class="etiqueta">Executive Director<br>Head of Retail High Street</p>
+        </div>
+      </div>
+      <div class="carta__texto">
+        <p>En un mundo donde la tecnología y las tendencias de consumo evolucionan a una velocidad vertiginosa, durante 2024 hemos visto cómo las tiendas físicas continúan reinventándose para ofrecer experiencias inmersivas que complementan su venta online. Estas experiencias no solo atraen a los consumidores, sino que también fomentan una mayor lealtad y satisfacción.</p>
+        <p>El análisis de datos ha permitido a los operadores entender mejor a sus clientes y anticipar sus necesidades. En este nuevo panorama, la tienda física sigue siendo un elemento clave para la estrategia de fidelización, cobrando una importancia vital en el desarrollo de marca. Los operadores siguen buscando las mejores ubicaciones a nivel nacional donde poder mostrar todas las bondades de la marca.</p>
+        <p class="carta__despedida">— David Barragán</p>
+      </div>
+    </section>
+
+    <!-- 00 · Índice (Figma 282:2334 · móvil 282:4381) -->
+    <section class="indice" id="indice">
+      <div class="indice__cabecera">
+        <h2 class="indice__titulo">Ín<em>dice</em></h2>
+        <p class="etiqueta indice__sub">22 ciudades<span class="solo-escritorio"><br></span><span class="solo-movil"> · </span>España y Portugal</p>
+      </div>
+
+      <div class="indice__lista">
+        <div class="indice__col">
+          <p class="indice__encabezado etiqueta"><span>I. España</span><span>101 <span class="solo-escritorio">operaciones</span><span class="solo-movil">op.</span></span></p>
+          <ul>
+            <li class="fila"><span class="fila__num">01</span><span class="fila__ciudad">Madrid</span><span class="fila__ops">29</span></li>
+            <li class="fila"><span class="fila__num">02</span><span class="fila__ciudad">Barcelona</span><span class="fila__ops">24</span></li>
+            <li class="fila"><span class="fila__num">03</span><span class="fila__ciudad">Valencia</span><span class="fila__ops">7</span></li>
+            <li class="fila"><span class="fila__num">04</span><span class="fila__ciudad">Málaga</span><span class="fila__ops">11</span></li>
+            <li class="fila"><span class="fila__num">05</span><span class="fila__ciudad">Las Palmas</span><span class="fila__ops">1</span></li>
+            <li class="fila"><span class="fila__num">06</span><span class="fila__ciudad">San Sebastián</span><span class="fila__ops">2</span></li>
+            <li class="fila"><span class="fila__num">07</span><span class="fila__ciudad">Sevilla</span><span class="fila__ops">4</span></li>
+            <li class="fila"><span class="fila__num">08</span><span class="fila__ciudad">A Coruña</span><span class="fila__ops">1</span></li>
+            <li class="fila"><span class="fila__num">09</span><span class="fila__ciudad">Murcia</span><span class="fila__ops">5</span></li>
+            <li class="fila"><span class="fila__num">10</span><span class="fila__ciudad">Salamanca</span><span class="fila__ops">1</span></li>
+            <li class="fila"><span class="fila__num">11</span><span class="fila__ciudad">Alicante</span><span class="fila__ops">5</span></li>
+            <li class="fila"><span class="fila__num">12</span><span class="fila__ciudad">Castellón</span><span class="fila__ops">1</span></li>
+            <li class="fila"><span class="fila__num">13</span><span class="fila__ciudad">Valladolid</span><span class="fila__ops">1</span></li>
+            <li class="fila"><span class="fila__num">14</span><span class="fila__ciudad">Oviedo</span><span class="fila__ops">1</span></li>
+            <li class="fila"><span class="fila__num">15</span><span class="fila__ciudad">Pamplona</span><span class="fila__ops">2</span></li>
+            <li class="fila"><span class="fila__num">16</span><span class="fila__ciudad">Córdoba</span><span class="fila__ops">2</span></li>
+            <li class="fila"><span class="fila__num">17</span><span class="fila__ciudad">Huelva</span><span class="fila__ops">1</span></li>
+            <li class="fila"><span class="fila__num">18</span><span class="fila__ciudad">Palma</span><span class="fila__ops">1</span></li>
+            <li class="fila"><span class="fila__num">19</span><span class="fila__ciudad">Bilbao</span><span class="fila__ops">1</span></li>
+            <li class="fila"><span class="fila__num">20</span><span class="fila__ciudad">Vitoria</span><span class="fila__ops">1</span></li>
+          </ul>
+        </div>
+        <div class="indice__col indice__col--portugal">
+          <!-- PENDIENTE: número de operaciones de Portugal, Lisboa y Oporto (en Figma, [PLACEHOLDER]) -->
+          <p class="indice__encabezado etiqueta"><span>II. Portugal</span><span><span class="solo-escritorio">[PLACEHOLDER] operaciones</span><span class="solo-movil">[PH] op.</span></span></p>
+          <ul>
+            <li class="fila"><span class="fila__num">21</span><span class="fila__ciudad">Lisboa</span><span class="fila__ops">[PH]</span></li>
+            <li class="fila"><span class="fila__num">22</span><span class="fila__ciudad">Oporto</span><span class="fila__ops">[PH]</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <picture class="indice__collage">
+        <source srcset="img/collage.avif" type="image/avif">
+        <img src="img/collage.png" alt="Collage de monumentos de las ciudades" width="1920" height="640" loading="lazy">
+      </picture>
+    </section>
+
+    <!-- 00 · Apertura · España (Figma 282:2365 · móvil 282:4399) -->
+    <section class="apertura">
+      <div class="apertura__parte">
+        <p class="apertura__meta">20 ciudades · 101 operaciones · 52.344 m²</p>
+        <h2 class="apertura__titulo">Espa<em>ñ</em>a</h2>
+        <p class="apertura__texto">Madrid, Barcelona, Valencia, Málaga, Las Palmas, San Sebastián, Sevilla, A Coruña, Murcia, Salamanca, Alicante, Castellón, Valladolid, Oviedo, Pamplona, Córdoba, Huelva, Palma, Bilbao, Vitoria.</p>
+      </div>
+
+      <div class="cifra cifra--apertura" aria-label="101 operaciones firmadas" role="img">
+        <span class="cifra__num" aria-hidden="true">101</span>
+        <img class="cifra__svg" src="img/cifra-101-movil.svg" alt="" width="380" height="195" loading="lazy">
+        <span class="cifra__vertical" aria-hidden="true">Operaciones<span class="solo-escritorio">&nbsp;&nbsp;</span> firmadas</span>
+      </div>
+    </section>
+
   </main>
 
   <!-- ScrollKit: librerías al final, en este orden -->
@@ -29,6 +146,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
   <script src="scroll-kit/js/scroll-kit.js"></script>
-  <script src="js/main.js?v=202612071400"></script>
+  <script src="js/main.js?v=202612071430"></script>
 </body>
 </html>

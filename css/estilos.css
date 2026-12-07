@@ -1,24 +1,423 @@
-/* Estilos del proyecto Retail. Los efectos de scroll van en scroll-kit/. */
+/* =========================================================
+   Retail High Street — estilos del proyecto
+   Figma: Residential New Developments › Retail › Web Completa
+   (escritorio 1440, nodo 282-2319) y Responsive (móvil 402).
+   Los efectos de scroll van en scroll-kit/.
+   ========================================================= */
+
+:root {
+  /* Colores del sistema (Figma 282-2228) */
+  --papel: #eee8e3;
+  --tinta: #25273a;
+  --tinta-2: #79828c;
+  --blanco: #ffffff;
+  --amarillo: #ffdf00;
+  --cifra-clara: #cad4de;
+
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "Montserrat", system-ui, sans-serif;
+
+  /* Móvil: valores de Figma en px (diseño a 402) */
+  --m: 32px;
+}
 
 *, *::before, *::after { box-sizing: border-box; }
 
 html, body { margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
 
 body {
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
-  color: #111;
-  background: #fff;
+  font-family: var(--sans);
+  color: var(--tinta);
+  background: var(--papel);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-img, picture, video { display: block; max-width: 100%; }
+h1, h2, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+em { font-style: italic; }
+img { display: block; max-width: 100%; }
+picture { display: block; }
 
-/* Hueco provisional hasta tener el diseño de Figma */
-.pendiente {
-  min-height: 100vh;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  gap: 8px;
+.solo-escritorio { display: none; }
+
+/* Estilo «etiqueta» (Montserrat 10,5 / 150 % / +5 % / mayúsculas) */
+.etiqueta {
+  font: 400 10.5px/1.5 var(--sans);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tinta-2);
 }
-.pendiente h1 { margin: 0; font-size: 48px; }
-.pendiente p { margin: 0; color: #c00; font-weight: 600; }
+
+/* ---------- Cabecera ---------- */
+.cabecera {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 5;
+  height: 56px;
+  padding: 0 var(--m);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.cabecera__logo { align-self: flex-start; }
+.cabecera__logo img { width: 56px; height: 56px; }
+.cabecera__nav { display: flex; gap: 26px; }
+.cabecera__enlace {
+  font: 400 10.5px/1.5 var(--sans);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--blanco);
+  text-decoration: underline;
+}
+.cabecera__enlace:not([href]) { cursor: default; }
+
+/* ---------- Cifras gigantes (160 / 101) ---------- */
+.cifra { position: absolute; }
+.cifra__num { display: none; }
+.cifra__svg { display: block; max-width: none; }
+.cifra__vertical {
+  position: absolute;
+  writing-mode: vertical-rl; /* en Figma, girado 90° a la derecha: se lee de arriba abajo */
+  white-space: nowrap;
+  font: 500 10px/1.4 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--papel);
+}
+
+/* ---------- 00 · Portada (móvil 402 × 874) ---------- */
+.portada {
+  position: relative;
+  height: 874px;
+  overflow: clip;
+  background: var(--tinta);
+  color: var(--blanco);
+}
+.portada__foto,
+.portada__foto img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.portada__foto img { object-fit: cover; }
+/* Relleno de Figma: foto + tinta al 51 % */
+.portada__foto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgb(37 39 58 / 0.51);
+}
+.portada__velo,
+.portada__degradado { display: none; }
+
+.portada__cabecera {
+  position: absolute;
+  left: var(--m);
+  top: 164px;
+  width: min(338px, calc(100% - 2 * var(--m)));
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.portada__titulo {
+  font: 400 38px/1.1 var(--serif);
+  letter-spacing: -0.01em;
+}
+.portada__titulo em, .portada__titulo em span { letter-spacing: -0.01em; }
+.portada__meta {
+  font: 400 10px/1.5 var(--sans);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--papel);
+}
+
+.cifra--portada { left: 11px; top: 633px; }
+.cifra--portada .cifra__svg { width: 417.41px; height: 255.6px; }
+.cifra--portada .cifra__vertical { left: 327px; top: 89px; width: 14px; height: 146px; }
+
+/* ---------- 00 · Carta del director (móvil) ---------- */
+.carta {
+  padding: 168px var(--m) 104px;
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  background: var(--papel);
+}
+.carta__firma {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+}
+.carta__retrato { flex: none; width: 88px; height: 110px; }
+.carta__retrato img { width: 100%; height: 100%; object-fit: cover; }
+.carta__nombre { display: flex; flex-direction: column; gap: 6px; }
+.carta__autor {
+  font: italic 400 25px/1.1 var(--serif);
+  letter-spacing: -0.04em;
+  color: var(--tinta);
+}
+.carta__texto {
+  max-width: 592px;
+  font: 400 16px/1.7 var(--sans);
+  color: var(--tinta);
+}
+.carta__texto p + p { margin-top: 18px; }
+
+/* ---------- 00 · Índice (móvil) ---------- */
+.indice {
+  padding: 144px var(--m) 104px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--papel);
+  overflow: clip;
+}
+.indice__cabecera { display: flex; flex-direction: column; gap: 16px; }
+.indice__titulo {
+  font: 400 56px/1.1 var(--serif);
+  letter-spacing: -0.01em;
+  color: var(--tinta);
+}
+.indice__lista { margin-top: 40px; } /* «Aire» de 24 + huecos de 16 */
+.indice__col--portugal { margin-top: 40px; }
+.indice__encabezado {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--tinta);
+}
+/* Alto fijo de Figma: el trazo va por dentro (53 en móvil, 59 en escritorio) */
+.fila {
+  display: flex;
+  align-items: baseline;
+  height: 53px;
+  padding-top: 12px;
+  border-bottom: 1px solid var(--tinta-2);
+}
+.fila__num,
+.fila__ops {
+  font: 400 10.5px/1.5 var(--sans);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tinta-2);
+}
+.fila__num { flex: none; width: 36px; }
+.fila__ciudad {
+  flex: 1;
+  font: 300 24px/1.15 var(--sans);
+  color: var(--tinta);
+}
+.fila__ops { flex: none; }
+.indice__collage img { width: 100%; height: auto; }
+
+/* ---------- 00 · Apertura · España (móvil 402 × 874) ---------- */
+.apertura {
+  position: relative;
+  height: 874px;
+  overflow: clip;
+  background: var(--tinta);
+}
+.apertura__parte {
+  position: absolute;
+  left: var(--m);
+  top: 234px;
+  width: min(338px, calc(100% - 2 * var(--m)));
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.apertura__meta {
+  font: 500 10px/1.4 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--papel);
+}
+.apertura__titulo {
+  font: 400 88px/1.1 var(--serif);
+  letter-spacing: -0.01em;
+  color: var(--blanco);
+}
+.apertura__texto {
+  font: 400 16px/1.7 var(--sans);
+  color: var(--papel);
+}
+.cifra--apertura { left: 11px; top: 693px; }
+.cifra--apertura .cifra__svg { width: 380.4px; height: 195px; }
+.cifra--apertura .cifra__vertical { left: 179px; top: 20px; width: 14px; height: 146px; }
+
+/* =========================================================
+   Escritorio: maqueta de Figma a 1440 escalada con --s
+   (1 px de Figma = var(--s); a 1440 de ancho, --s = 1px)
+   ========================================================= */
+@media (min-width: 1024px) {
+  :root { --s: calc(min(100vw, 2560px) / 1440); }
+
+  .solo-escritorio { display: inline; }
+  .solo-movil { display: none; }
+
+  .etiqueta,
+  .fila__num,
+  .fila__ops { font-size: max(9px, calc(10.5 * var(--s))); }
+
+  /* Cabecera */
+  .cabecera { height: calc(64 * var(--s)); padding: 0 calc(112 * var(--s)); }
+  .cabecera__logo img { width: calc(64 * var(--s)); height: calc(64 * var(--s)); }
+  .cabecera__nav { gap: calc(26 * var(--s)); }
+  .cabecera__enlace { font-size: max(9px, calc(10.5 * var(--s))); }
+
+  /* Cifras: texto en Playfair (en móvil, SVG de Figma) */
+  .cifra__svg { display: none; }
+  .cifra__num {
+    display: block;
+    font-family: var(--serif);
+    font-weight: 400;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .cifra__vertical {
+    font-size: max(9px, calc(12 * var(--s)));
+    line-height: 1.5;
+    letter-spacing: 0.15em;
+  }
+
+  /* Portada 1440 × 900 */
+  .portada { height: calc(900 * var(--s)); }
+  .portada__velo,
+  .portada__degradado { display: block; position: absolute; left: 0; right: 0; }
+  .portada__velo {
+    top: 0;
+    bottom: 0;
+    background: linear-gradient(to bottom,
+      rgb(0 0 0 / 0.42) 0%,
+      rgb(0 0 0 / 0.12) 30%,
+      rgb(0 0 0 / 0) 42%,
+      rgb(0 0 0 / 0) 80%,
+      rgb(0 0 0 / 0.22) 100%);
+  }
+  .portada__degradado {
+    top: 0;
+    height: calc(184 * var(--s));
+    background: linear-gradient(to bottom, rgb(37 39 58 / 0.503), rgb(37 39 58 / 0));
+  }
+  .portada__cabecera {
+    left: calc(112 * var(--s));
+    top: calc(223 * var(--s));
+    width: auto;
+    gap: calc(28 * var(--s));
+  }
+  .portada__titulo {
+    font-size: calc(96 * var(--s));
+    white-space: nowrap;
+  }
+  .portada__titulo em { letter-spacing: -0.01em; }
+  .portada__titulo .ls-3 { letter-spacing: -0.03em; }
+  .portada__titulo .ls-4 { letter-spacing: -0.04em; }
+  .portada__titulo .ls-9 { letter-spacing: -0.09em; }
+  .portada__meta {
+    font-weight: 500;
+    font-size: max(9px, calc(12 * var(--s)));
+  }
+
+  .cifra--portada { left: calc(496 * var(--s)); top: calc(301 * var(--s)); }
+  .cifra--portada .cifra__num {
+    font-size: calc(634.4 * var(--s));
+    letter-spacing: -0.06em;
+    color: var(--papel);
+  }
+  .cifra--portada .cifra__vertical {
+    left: calc(664.5 * var(--s));
+    top: calc(348 * var(--s));
+    width: calc(18 * var(--s));
+    height: calc(206 * var(--s));
+  }
+
+  /* Carta del director 1440 × 1017 */
+  .carta {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: calc(104 * var(--s));
+    padding: calc(216 * var(--s)) 0 calc(135 * var(--s)) calc(111 * var(--s));
+    min-height: calc(1017 * var(--s));
+  }
+  .carta__firma {
+    flex: none;
+    width: calc(417 * var(--s));
+    flex-direction: column;
+    align-items: flex-start;
+    gap: calc(27 * var(--s));
+  }
+  .carta__retrato { width: 100%; height: calc(296 * var(--s)); }
+  .carta__nombre { gap: calc(12 * var(--s)); }
+  .carta__autor { font-size: calc(25 * var(--s)); }
+  .carta__texto {
+    width: calc(592 * var(--s));
+    max-width: none;
+    font-size: calc(21 * var(--s));
+  }
+  .carta__texto p + p { margin-top: calc(18 * var(--s)); }
+  /* En Figma hay un párrafo vacío antes de la firma */
+  .carta__texto .carta__despedida { margin-top: calc((18 * 2 + 21 * 1.7) * var(--s)); }
+
+  /* Índice 1440 × 1971 */
+  .indice {
+    display: grid;
+    grid-template-columns: calc(416 * var(--s)) calc(799 * var(--s));
+    align-items: start;
+    gap: 0;
+    padding: calc(248 * var(--s)) 0 0 calc(112 * var(--s));
+    height: calc(1971 * var(--s));
+  }
+  .indice__cabecera { gap: calc(30 * var(--s)); }
+  .indice__titulo { font-size: calc(96 * var(--s)); }
+  .indice__lista {
+    margin-top: calc(8 * var(--s));
+    display: flex;
+    align-items: flex-start;
+    gap: calc(37 * var(--s));
+  }
+  .indice__col { width: calc(383 * var(--s)); }
+  .indice__col--portugal { width: calc(380 * var(--s)); margin-top: 0; }
+  .indice__encabezado { padding-bottom: calc(12 * var(--s)); }
+  .fila { height: calc(59 * var(--s)); padding-top: calc(12 * var(--s)); }
+  .fila__num { width: calc(36 * var(--s)); }
+  .fila__ciudad { font-size: calc(30 * var(--s)); }
+  .indice__collage {
+    grid-column: 1 / -1;
+    margin: calc(48 * var(--s)) 0 0 calc(-115.5 * var(--s));
+    width: calc(1447 * var(--s));
+  }
+  .indice__collage img { height: calc(482.33 * var(--s)); object-fit: contain; }
+
+  /* Apertura · España 1440 × 900 */
+  .apertura { height: calc(900 * var(--s)); }
+  .apertura__parte {
+    left: calc(216 * var(--s));
+    top: calc(151 * var(--s));
+    width: calc(752 * var(--s));
+    gap: calc(40 * var(--s));
+  }
+  .apertura__meta {
+    font-size: max(9px, calc(12.5 * var(--s)));
+    line-height: 1.15;
+    letter-spacing: 0.05em;
+  }
+  .apertura__titulo { font-size: calc(160 * var(--s)); }
+  .apertura__texto { font-size: calc(21 * var(--s)); }
+
+  .cifra--apertura { left: calc(552 * var(--s)); top: calc(247 * var(--s)); }
+  .cifra--apertura .cifra__num {
+    font-size: calc(692.08 * var(--s));
+    letter-spacing: -0.1em;
+    color: var(--cifra-clara);
+  }
+  .cifra--apertura .cifra__vertical {
+    left: calc(381 * var(--s));
+    top: calc(384 * var(--s));
+    width: calc(18 * var(--s));
+    height: calc(206 * var(--s));
+  }
+}

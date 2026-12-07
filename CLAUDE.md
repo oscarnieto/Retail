@@ -20,7 +20,14 @@
 - Programar el diseño de Figma tal cual: medidas, tipografías, colores, espaciados y textos exactos. No inventar ni "mejorar" el diseño.
 - Imágenes: usar siempre las de Figma. Exportarlas a 2x del tamaño en que se muestran y optimizarlas en peso con buena resolución: AVIF (calidad ~60) con JPEG de respaldo (calidad ~78), o PNG si necesitan transparencia, con `<picture>`. Convertir con `sips` y **siempre con ancho y alto pares** (con medidas impares `sips` genera AVIF que se ven en blanco); si hace falta, recortar 1 px con `sips -c`. Guardarlas en `img/`, con `width`/`height` y `loading="lazy"` salvo en la primera pantalla.
 - Si falta algo (textos, imágenes, iconos, versión móvil, enlaces…), avisar en el momento y dejar un hueco visible marcado como `PENDIENTE`; nunca inventarlo.
-- Diseño de Figma: PENDIENTE (anotar aquí el enlace cuando llegue).
+- Diseño de Figma (archivo «Residential New Developments», página Retail): landing en escritorio https://www.figma.com/design/jdwx4oQaPNUSJVW76JAmQG/Residential-New-Developments?node-id=282-2319 (sección «Web Completa»), móvil en la sección «Responsive» (282-4626, frames M01–M08) y sistema de diseño en https://www.figma.com/design/jdwx4oQaPNUSJVW76JAmQG/Residential-New-Developments?node-id=282-2228. Tipografías reales: Playfair Display y Montserrat (la guía del sistema dice Newsreader/Inter, pero los nodos usan Playfair/Montserrat). Colores: papel #eee8e3, tinta #25273a, tinta-2 #79828c, cifra clara #cad4de, amarillo #ffdf00.
+- Leer Figma: el MCP de Figma tiene un límite de llamadas muy bajo (asiento View). Alternativa que funciona: abrir el archivo en el navegador del panel (sesión iniciada por el usuario) y usar la API de plugins con `javascript_tool` (`figma.getNodeById(...)`, `getStyledTextSegments`, `exportAsync`, `getImageByHash`). Las imágenes se pasan al disco con un receptor local (`scratchpad/receptor.py`, `fetch` POST a `http://127.0.0.1:<puerto>`).
+
+## Responsive
+
+- Escritorio (≥ 1024 px): la maqueta de Figma a 1440 escalada con `--s` (`calc(N * var(--s))`, 1 px de Figma = `--s`, tope a 2560 px de ancho). Las etiquetas pequeñas llevan `max(9px, …)` para no bajar de 9 px.
+- Móvil (< 1024 px): diseño «Responsive» de Figma (402 px de ancho) en px. Las cifras gigantes (160, 101) son SVG exportados de Figma en móvil y texto Playfair en escritorio.
+- En móvil, Figma abrevia contenidos (la carta solo trae el primer párrafo y el índice corta la lista con «…»): se muestra el contenido completo de escritorio.
 
 ## Animaciones y efectos de scroll
 
@@ -31,6 +38,13 @@
 - No modificar los archivos del kit salvo petición expresa. El diseño va en el CSS del proyecto.
 - Toda página HTML nueva parte de `.claude/skills/scrollkit/plantilla.html`.
 - Efectos que no estén en el kit solo si se piden expresamente; anotarlos aquí.
+- De momento la landing va sin efectos (maqueta fiel a Figma). El smooth scroll (E01) está desactivado con `data-sk-no-smooth` en `<html>` hasta que se pida.
+
+### Pendientes de contenido
+
+- Enlaces de «Inglés» y «PDF» de la cabecera (sin `href`).
+- Operaciones de Portugal, Lisboa y Oporto: en Figma figuran como `[PLACEHOLDER]` / `[PH]` y se mantienen así.
+- Las filas del índice aún no enlazan a las páginas de cada ciudad.
 
 ### Lecciones aprendidas en otros proyectos
 
