@@ -88,10 +88,13 @@ picture { display: block; }
   color: var(--papel);
 }
 
-/* ---------- 00 · Portada (móvil 402 × 874) ---------- */
+/* ---------- 00 · Portada (móvil 402 × 874) ----------
+   Alto: 100 % de la pantalla (pedido expresamente). Los textos van
+   anclados arriba y la cifra gigante abajo, como en Figma. */
 .portada {
   position: relative;
-  height: 874px;
+  height: 100vh;
+  height: 100svh;
   overflow: clip;
   background: var(--tinta);
   color: var(--blanco);
@@ -135,7 +138,7 @@ picture { display: block; }
   color: var(--papel);
 }
 
-.cifra--portada { left: 11px; top: 633px; }
+.cifra--portada { left: 11px; bottom: -14.6px; } /* en Figma, top 633 de 874 */
 .cifra--portada .cifra__svg { width: 417.41px; height: 255.6px; }
 .cifra--portada .cifra__vertical { left: 327px; top: 89px; width: 14px; height: 146px; }
 
@@ -214,17 +217,22 @@ picture { display: block; }
 .fila__ops { flex: none; }
 .indice__collage img { width: 100%; height: auto; }
 
-/* ---------- 00 · Apertura · España (móvil 402 × 874) ---------- */
+/* ---------- 00 · Apertura · España (móvil 402 × 874) ----------
+   Alto: 100 % de la pantalla (pedido expresamente); cifra anclada abajo. */
 .apertura {
   position: relative;
-  height: 874px;
+  height: 100vh;
+  height: 100svh;
   overflow: clip;
   background: var(--tinta);
 }
 .apertura__parte {
   position: absolute;
   left: var(--m);
-  top: 234px;
+  /* En Figma, top 234 de 874: se mantiene la distancia al «101» (anclado abajo)
+     y en pantallas bajas sube hasta quedar 16 px bajo la cabecera */
+  top: max(72px, calc(100vh - 640px));
+  top: max(72px, calc(100svh - 640px));
   width: min(338px, calc(100% - 2 * var(--m)));
   display: flex;
   flex-direction: column;
@@ -245,7 +253,7 @@ picture { display: block; }
   font: 400 16px/1.7 var(--sans);
   color: var(--papel);
 }
-.cifra--apertura { left: 11px; top: 693px; }
+.cifra--apertura { left: 11px; bottom: -14px; } /* en Figma, top 693 de 874 */
 .cifra--apertura .cifra__svg { width: 380.4px; height: 195px; }
 .cifra--apertura .cifra__vertical { left: 179px; top: 20px; width: 14px; height: 146px; }
 
@@ -279,13 +287,17 @@ picture { display: block; }
     white-space: nowrap;
   }
   .cifra__vertical {
-    font-size: max(9px, calc(12 * var(--s)));
+    font-size: max(9px, calc(12 * var(--f)));
     line-height: 1.5;
     letter-spacing: 0.15em;
   }
 
+  /* Portada y apertura: 100 % del alto de la pantalla. --f es la escala de
+     Figma limitada por el alto (900 de Figma = alto de pantalla) para que la
+     composición no se monte en pantallas bajas. Lo horizontal sigue a --s. */
+  .portada, .apertura { --f: min(var(--s), calc(100vh / 900)); }
+
   /* Portada 1440 × 900 */
-  .portada { height: calc(900 * var(--s)); }
   .portada__velo,
   .portada__degradado { display: block; position: absolute; left: 0; right: 0; }
   .portada__velo {
@@ -305,12 +317,12 @@ picture { display: block; }
   }
   .portada__cabecera {
     left: calc(112 * var(--s));
-    top: calc(223 * var(--s));
+    top: calc(223 * var(--f));
     width: auto;
-    gap: calc(28 * var(--s));
+    gap: calc(28 * var(--f));
   }
   .portada__titulo {
-    font-size: calc(96 * var(--s));
+    font-size: calc(96 * var(--f));
     white-space: nowrap;
   }
   .portada__titulo em { letter-spacing: -0.01em; }
@@ -319,20 +331,21 @@ picture { display: block; }
   .portada__titulo .ls-9 { letter-spacing: -0.09em; }
   .portada__meta {
     font-weight: 500;
-    font-size: max(9px, calc(12 * var(--s)));
+    font-size: max(9px, calc(12 * var(--f)));
   }
 
-  .cifra--portada { left: calc(496 * var(--s)); top: calc(301 * var(--s)); }
+  /* En Figma, top 301 de 900 con caja de 697,8 de alto */
+  .cifra--portada { left: calc(496 * var(--s)); bottom: calc(-98.84 * var(--f)); }
   .cifra--portada .cifra__num {
-    font-size: calc(634.4 * var(--s));
+    font-size: calc(634.4 * var(--f));
     letter-spacing: -0.06em;
     color: var(--papel);
   }
   .cifra--portada .cifra__vertical {
-    left: calc(664.5 * var(--s));
-    top: calc(348 * var(--s));
-    width: calc(18 * var(--s));
-    height: calc(206 * var(--s));
+    left: calc(664.5 * var(--f));
+    top: calc(348 * var(--f));
+    width: calc(18 * var(--f));
+    height: calc(206 * var(--f));
   }
 
   /* Carta del director 1440 × 1017 */
@@ -393,31 +406,31 @@ picture { display: block; }
   .indice__collage img { height: calc(482.33 * var(--s)); object-fit: contain; }
 
   /* Apertura · España 1440 × 900 */
-  .apertura { height: calc(900 * var(--s)); }
   .apertura__parte {
     left: calc(216 * var(--s));
-    top: calc(151 * var(--s));
-    width: calc(752 * var(--s));
-    gap: calc(40 * var(--s));
+    top: calc(151 * var(--f));
+    width: calc(752 * var(--f));
+    gap: calc(40 * var(--f));
   }
   .apertura__meta {
-    font-size: max(9px, calc(12.5 * var(--s)));
+    font-size: max(9px, calc(12.5 * var(--f)));
     line-height: 1.15;
     letter-spacing: 0.05em;
   }
-  .apertura__titulo { font-size: calc(160 * var(--s)); }
-  .apertura__texto { font-size: calc(21 * var(--s)); }
+  .apertura__titulo { font-size: calc(160 * var(--f)); }
+  .apertura__texto { font-size: calc(21 * var(--f)); }
 
-  .cifra--apertura { left: calc(552 * var(--s)); top: calc(247 * var(--s)); }
+  /* En Figma, top 247 de 900 con caja de 761,3 de alto */
+  .cifra--apertura { left: calc(552 * var(--s)); bottom: calc(-108.29 * var(--f)); }
   .cifra--apertura .cifra__num {
-    font-size: calc(692.08 * var(--s));
+    font-size: calc(692.08 * var(--f));
     letter-spacing: -0.1em;
     color: var(--cifra-clara);
   }
   .cifra--apertura .cifra__vertical {
-    left: calc(381 * var(--s));
-    top: calc(384 * var(--s));
-    width: calc(18 * var(--s));
-    height: calc(206 * var(--s));
+    left: calc(381 * var(--f));
+    top: calc(384 * var(--f));
+    width: calc(18 * var(--f));
+    height: calc(206 * var(--f));
   }
 }
