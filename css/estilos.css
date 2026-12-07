@@ -434,3 +434,272 @@ picture { display: block; }
     height: calc(206 * var(--f));
   }
 }
+
+/* =========================================================
+   Páginas de ciudad (Figma «Web Completa» › Madrid 282-2373;
+   móvil: M06 apertura, M07 operación XL/MD, M08 retícula SM)
+   ========================================================= */
+
+/* Cabecera sobre fondo claro (Figma: Cabecera web, Fondo=Papel) */
+.cabecera--tinta .cabecera__enlace { color: var(--tinta); }
+.cabecera__lugar { display: none; }
+
+/* ---------- Apertura de ciudad (móvil 402 × 874) ---------- */
+.ciudad {
+  position: relative;
+  height: 874px;
+  overflow: clip;
+  background: linear-gradient(to right, #c9d3dd, #c0c9da);
+}
+.ciudad__fondo,
+.ciudad__recorte {
+  position: absolute;
+  left: calc(50% - 270px); /* en Figma, -69 a 402 de ancho */
+  bottom: -1px;
+  width: 540px;
+  height: 382px;
+}
+.ciudad__fondo img,
+.ciudad__recorte img { width: 100%; height: 100%; object-fit: cover; }
+/* Nombre girado 90° a la izquierda: se lee de abajo arriba, detrás del recorte */
+.ciudad__nombre {
+  position: absolute;
+  right: -19px;
+  top: 319px;
+  width: 155px;
+  height: 466px;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  white-space: nowrap;
+  font: 400 141.11px/1.1 var(--serif);
+  letter-spacing: -0.01em;
+  color: var(--blanco);
+}
+.ciudad__datos {
+  position: absolute;
+  left: 22px;
+  top: 232px;
+  display: flex;
+}
+.ciudad__dato:first-child { flex: none; width: 92px; }
+.ciudad__etiqueta {
+  font: 400 9px/1.5 var(--sans);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tinta);
+}
+.ciudad__dato + .ciudad__dato .ciudad__etiqueta { padding-left: 3px; }
+.ciudad__cifra {
+  margin-top: 10.5px;
+  font: 400 32px/1.1 var(--serif);
+  letter-spacing: -0.01em;
+  color: var(--tinta);
+  white-space: nowrap;
+}
+.ciudad__marcas {
+  position: absolute;
+  left: 23px;
+  top: 324px;
+  width: 264px;
+  font: 400 10px/1.5 var(--sans);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tinta);
+}
+
+/* ---------- Bloques de operaciones (móvil) ---------- */
+.bloque {
+  padding: 144px 32px 104px;
+  display: flex;
+  flex-direction: column;
+  gap: 100px; /* ficha → siguiente foto: 32 + «Aire» 36 + 32 (M08) */
+  background: var(--papel);
+}
+.bloque--sm { padding-inline: 22px; }
+.op { display: flex; flex-direction: column; gap: 40px; }
+.bloque--sm .op { gap: 32px; }
+.op__foto { aspect-ratio: 338 / 423; }
+.bloque--sm .op__foto { aspect-ratio: 384 / 320; }
+.op__foto img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Ficha de operación (Figma: Formato=Móvil) */
+.ficha__etiqueta {
+  font: 400 10.5px/1.5 var(--sans);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--tinta-2);
+}
+.ficha__direccion {
+  margin: 30px 0 0;
+  font: italic 400 30px/1.1 var(--serif);
+  letter-spacing: -0.05em;
+  color: var(--tinta);
+}
+.ficha__datos {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 8px;
+}
+.ficha__operador {
+  font: 500 10.5px/1.4 var(--sans);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--tinta);
+}
+.ficha__superficie {
+  font: 400 12px/1.4 var(--sans);
+  letter-spacing: 0.05em;
+  color: var(--tinta);
+}
+.ficha__texto {
+  margin-top: 10px;
+  font: 400 16px/1.65 var(--serif);
+  color: var(--tinta-2);
+}
+
+/* Filas del índice que ya enlazan a su ciudad */
+a.fila { color: inherit; text-decoration: none; }
+
+@media (min-width: 1024px) {
+  .cabecera__lugar {
+    display: block;
+    font: 500 max(9px, calc(12.5 * var(--s)))/1.15 var(--sans);
+    letter-spacing: 0.05em;
+    color: var(--tinta);
+    opacity: 0.8;
+  }
+
+  /* Apertura de ciudad 1440 × 1126 */
+  .ciudad { height: calc(1126 * var(--s)); background: var(--tinta); }
+  .ciudad__fondo,
+  .ciudad__recorte {
+    left: calc(-158 * var(--s));
+    top: calc(-113 * var(--s));
+    bottom: auto;
+    width: calc(1751.9 * var(--s));
+    height: calc(1238.6 * var(--s));
+  }
+  .ciudad__recorte { top: calc(-112.7 * var(--s)); }
+  .ciudad__nombre {
+    left: calc(112 * var(--s));
+    top: calc(372.3 * var(--s));
+    right: auto;
+    width: auto;
+    height: auto;
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: calc(378.22 * var(--s));
+  }
+  .ciudad__datos { left: calc(320 * var(--s)); top: calc(260 * var(--s)); gap: calc(124 * var(--s)); }
+  .ciudad__dato:first-child { width: auto; }
+  .ciudad__etiqueta { font-size: max(9px, calc(10.5 * var(--s))); }
+  .ciudad__dato + .ciudad__dato .ciudad__etiqueta { padding-left: 0; }
+  /* En Figma la cifra empieza 6 px por debajo de la etiqueta (se solapan las cajas) */
+  .ciudad__cifra { margin-top: calc(-9.75 * var(--s)); font-size: calc(56 * var(--s)); }
+  .ciudad__marcas {
+    left: calc(320 * var(--s));
+    top: calc(352 * var(--s));
+    width: calc(800 * var(--s));
+    font-size: max(9px, calc(10.5 * var(--s)));
+  }
+
+  /* Bloques: posiciones exactas de Figma (reglas generadas al final) */
+  .bloque { display: block; position: relative; padding: 0; }
+  .op__foto,
+  .ficha { position: absolute; }
+  .op__foto,
+  .bloque--sm .op__foto { aspect-ratio: auto; }
+
+  /* Ficha de operación: Formato=Web (l) y Web S (s) */
+  .ficha__etiqueta { font-size: max(9px, calc(10.5 * var(--s))); }
+  .ficha__direccion { letter-spacing: -0.04em; }
+  .ficha--l .ficha__direccion { margin-top: calc(36 * var(--s)); font-size: calc(34 * var(--s)); }
+  .ficha--s .ficha__direccion { margin-top: calc(30 * var(--s)); font-size: calc(25 * var(--s)); }
+  .ficha--l .ficha__datos,
+  .ficha--l .ficha__texto { margin-top: calc(12 * var(--s)); }
+  .ficha--s .ficha__datos,
+  .ficha--s .ficha__texto { margin-top: calc(10 * var(--s)); }
+  .ficha__datos { column-gap: calc(8 * var(--s)); }
+  .ficha__operador { font-size: max(9px, calc(10.5 * var(--s))); }
+  .ficha__superficie { font-size: max(9px, calc(10.5 * var(--s))); color: var(--tinta-2); }
+  .ficha__texto { font-size: calc(16 * var(--s)); }
+}
+
+/* >>> madrid (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
+@media (min-width: 1024px) {
+  .madrid .b01 { height: calc(896 * var(--s)); }
+  .madrid .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(728 * var(--s)); height: calc(630 * var(--s)); }
+  .madrid .o01 .ficha { left: calc(944 * var(--s)); top: calc(539 * var(--s)); width: calc(384 * var(--s)); }
+  .madrid .b02 { height: calc(840 * var(--s)); }
+  .madrid .o02 .op__foto { left: calc(424 * var(--s)); top: calc(91 * var(--s)); width: calc(904 * var(--s)); height: calc(659 * var(--s)); }
+  .madrid .o02 .ficha { left: calc(112 * var(--s)); top: calc(261 * var(--s)); width: calc(280 * var(--s)); }
+  .madrid .b03 { height: calc(1200 * var(--s)); }
+  .madrid .o03 .op__foto { left: calc(112 * var(--s)); top: calc(143 * var(--s)); width: calc(1216 * var(--s)); height: calc(629 * var(--s)); }
+  .madrid .o03 .ficha { left: calc(112 * var(--s)); top: calc(832 * var(--s)); width: calc(592 * var(--s)); }
+  .madrid .b04 { height: calc(896 * var(--s)); }
+  .madrid .o04 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
+  .madrid .o04 .ficha { left: calc(944 * var(--s)); top: calc(565 * var(--s)); width: calc(384 * var(--s)); }
+  .madrid .b05 { height: calc(1320 * var(--s)); }
+  .madrid .o05 .op__foto { left: calc(112 * var(--s)); top: calc(184 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .madrid .o05 .ficha { left: calc(112 * var(--s)); top: calc(912 * var(--s)); width: calc(360 * var(--s)); }
+  .madrid .o06 .op__foto { left: calc(736 * var(--s)); top: calc(184 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .madrid .o06 .ficha { left: calc(736 * var(--s)); top: calc(912 * var(--s)); width: calc(360 * var(--s)); }
+  .madrid .b06 { height: calc(1320 * var(--s)); }
+  .madrid .o07 .op__foto { left: calc(112 * var(--s)); top: calc(184 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .madrid .o07 .ficha { left: calc(112 * var(--s)); top: calc(912 * var(--s)); width: calc(360 * var(--s)); }
+  .madrid .o08 .op__foto { left: calc(736 * var(--s)); top: calc(184 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .madrid .o08 .ficha { left: calc(736 * var(--s)); top: calc(912 * var(--s)); width: calc(360 * var(--s)); }
+  .madrid .b07 { height: calc(1320 * var(--s)); }
+  .madrid .o09 .op__foto { left: calc(112 * var(--s)); top: calc(184 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .madrid .o09 .ficha { left: calc(112 * var(--s)); top: calc(912 * var(--s)); width: calc(360 * var(--s)); }
+  .madrid .o10 .op__foto { left: calc(736 * var(--s)); top: calc(184 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .madrid .o10 .ficha { left: calc(736 * var(--s)); top: calc(912 * var(--s)); width: calc(360 * var(--s)); }
+  .madrid .b08 { height: calc(1320 * var(--s)); }
+  .madrid .o11 .op__foto { left: calc(112 * var(--s)); top: calc(184 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .madrid .o11 .ficha { left: calc(112 * var(--s)); top: calc(912 * var(--s)); width: calc(360 * var(--s)); }
+  .madrid .o12 .op__foto { left: calc(736 * var(--s)); top: calc(184 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .madrid .o12 .ficha { left: calc(736 * var(--s)); top: calc(912 * var(--s)); width: calc(360 * var(--s)); }
+  .madrid .b09 { height: calc(840 * var(--s)); }
+  .madrid .o13 .op__foto { left: calc(528 * var(--s)); top: calc(104 * var(--s)); width: calc(800 * var(--s)); height: calc(624 * var(--s)); }
+  .madrid .o13 .ficha { left: calc(112 * var(--s)); top: calc(274 * var(--s)); width: calc(280 * var(--s)); }
+  .madrid .b10 { height: calc(1320 * var(--s)); }
+  .madrid .o14 .op__foto { left: calc(112 * var(--s)); top: calc(184 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .madrid .o14 .ficha { left: calc(112 * var(--s)); top: calc(912 * var(--s)); width: calc(360 * var(--s)); }
+  .madrid .o15 .op__foto { left: calc(736 * var(--s)); top: calc(184 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .madrid .o15 .ficha { left: calc(736 * var(--s)); top: calc(912 * var(--s)); width: calc(360 * var(--s)); }
+  .madrid .b11 { height: calc(1320 * var(--s)); }
+  .madrid .o16 .op__foto { left: calc(112 * var(--s)); top: calc(184 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .madrid .o16 .ficha { left: calc(112 * var(--s)); top: calc(912 * var(--s)); width: calc(360 * var(--s)); }
+  .madrid .o17 .op__foto { left: calc(736 * var(--s)); top: calc(184 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .madrid .o17 .ficha { left: calc(736 * var(--s)); top: calc(912 * var(--s)); width: calc(360 * var(--s)); }
+  .madrid .b12 { height: calc(944 * var(--s)); }
+  .madrid .o18 .op__foto { left: calc(320 * var(--s)); top: calc(133 * var(--s)); width: calc(384 * var(--s)); height: calc(320 * var(--s)); }
+  .madrid .o18 .ficha { left: calc(112 * var(--s)); top: calc(133 * var(--s)); width: calc(176 * var(--s)); }
+  .madrid .o19 .op__foto { left: calc(736 * var(--s)); top: calc(133 * var(--s)); width: calc(384 * var(--s)); height: calc(320 * var(--s)); }
+  .madrid .o19 .ficha { left: calc(1152 * var(--s)); top: calc(133 * var(--s)); width: calc(176 * var(--s)); }
+  .madrid .o20 .op__foto { left: calc(320 * var(--s)); top: calc(502 * var(--s)); width: calc(384 * var(--s)); height: calc(320 * var(--s)); }
+  .madrid .o20 .ficha { left: calc(116 * var(--s)); top: calc(502 * var(--s)); width: calc(172 * var(--s)); }
+  .madrid .o21 .op__foto { left: calc(736 * var(--s)); top: calc(502 * var(--s)); width: calc(384 * var(--s)); height: calc(320 * var(--s)); }
+  .madrid .o21 .ficha { left: calc(1152 * var(--s)); top: calc(502 * var(--s)); width: calc(176 * var(--s)); }
+  .madrid .b13 { height: calc(944 * var(--s)); }
+  .madrid .o22 .op__foto { left: calc(320 * var(--s)); top: calc(133 * var(--s)); width: calc(384 * var(--s)); height: calc(320 * var(--s)); }
+  .madrid .o22 .ficha { left: calc(112 * var(--s)); top: calc(133 * var(--s)); width: calc(176 * var(--s)); }
+  .madrid .o23 .op__foto { left: calc(736 * var(--s)); top: calc(133 * var(--s)); width: calc(384 * var(--s)); height: calc(320 * var(--s)); }
+  .madrid .o23 .ficha { left: calc(1152 * var(--s)); top: calc(133 * var(--s)); width: calc(176 * var(--s)); }
+  .madrid .o24 .op__foto { left: calc(320 * var(--s)); top: calc(502 * var(--s)); width: calc(384 * var(--s)); height: calc(320 * var(--s)); }
+  .madrid .o24 .ficha { left: calc(116 * var(--s)); top: calc(502 * var(--s)); width: calc(172 * var(--s)); }
+  .madrid .o25 .op__foto { left: calc(736 * var(--s)); top: calc(502 * var(--s)); width: calc(384 * var(--s)); height: calc(320 * var(--s)); }
+  .madrid .o25 .ficha { left: calc(1152 * var(--s)); top: calc(502 * var(--s)); width: calc(176 * var(--s)); }
+  .madrid .b14 { height: calc(944 * var(--s)); }
+  .madrid .o26 .op__foto { left: calc(320 * var(--s)); top: calc(133 * var(--s)); width: calc(384 * var(--s)); height: calc(320 * var(--s)); }
+  .madrid .o26 .ficha { left: calc(112 * var(--s)); top: calc(133 * var(--s)); width: calc(176 * var(--s)); }
+  .madrid .o27 .op__foto { left: calc(736 * var(--s)); top: calc(133 * var(--s)); width: calc(384 * var(--s)); height: calc(320 * var(--s)); }
+  .madrid .o27 .ficha { left: calc(1152 * var(--s)); top: calc(133 * var(--s)); width: calc(176 * var(--s)); }
+  .madrid .o28 .op__foto { left: calc(320 * var(--s)); top: calc(502 * var(--s)); width: calc(384 * var(--s)); height: calc(320 * var(--s)); }
+  .madrid .o28 .ficha { left: calc(116 * var(--s)); top: calc(502 * var(--s)); width: calc(172 * var(--s)); }
+  .madrid .o29 .op__foto { left: calc(736 * var(--s)); top: calc(502 * var(--s)); width: calc(384 * var(--s)); height: calc(320 * var(--s)); }
+  .madrid .o29 .ficha { left: calc(1152 * var(--s)); top: calc(502 * var(--s)); width: calc(176 * var(--s)); }
+}
+/* <<< madrid */

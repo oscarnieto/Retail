@@ -41,11 +41,20 @@
 - Efectos que no estén en el kit solo si se piden expresamente; anotarlos aquí.
 - De momento la landing va sin efectos (maqueta fiel a Figma). El smooth scroll (E01) está desactivado con `data-sk-no-smooth` en `<html>` hasta que se pida.
 
+## Páginas de ciudad
+
+- Cada ciudad es una página propia (`madrid.html`, …): en Figma, cada apertura de ciudad lleva su cabecera, como la portada. La fila del índice de la portada enlaza a su página (`<a class="fila">`).
+- Se generan con `python3 -I .claude/herramientas/generar_ciudad.py <slug>` a partir de `.claude/herramientas/datos/<slug>.json` (posiciones y textos de los bloques, exportados de Figma con la API de plugins) y `<slug>-apertura.json` (textos de la apertura). El script escribe `<slug>.html` y el bloque de CSS de esa ciudad al final de `css/estilos.css` (entre `/* >>> slug */` y `/* <<< slug */`; no editarlo a mano, regenerar). Toma la versión `?v=` de `index.html`: subirla allí antes de regenerar.
+- Escritorio: cada bloque de Figma (XL A, XL B, XL C, MD, SM) se maqueta con las posiciones exactas de Figma (absolutas, en `--s`). Móvil: fotos y fichas apiladas según M07 (XL/MD: foto 338 × 423, margen 32) y M08 (SM: margen 22, foto con la proporción de escritorio); 100 px entre operaciones y 144/104 de relleno por bloque, como los frames de Figma.
+- Fotos: el recorte de Figma a 2x (frame «Foto · pXX_X» exportado) en `img/<slug>/NN.avif` + `.jpg`. Apertura: `fondo` y `recorte` (PNG con transparencia: el edificio tapa el nombre de la ciudad).
+- En móvil Figma resume los textos de las fichas: se usan los textos completos de escritorio.
+
 ### Pendientes de contenido
 
 - Enlaces de «Inglés» y «PDF» de la cabecera (sin `href`).
 - Operaciones de Portugal, Lisboa y Oporto: en Figma figuran como `[PLACEHOLDER]` / `[PH]` y se mantienen así.
-- Las filas del índice aún no enlazan a las páginas de cada ciudad.
+- Solo Madrid enlaza desde el índice; el resto de filas, cuando se maqueten sus ciudades.
+- Madrid: operador de la 10 («[PLACEHOLDER: ¿Legends o Real Madrid?]») y superficie de la 22 («[PLACEHOLDER m²]»), tal cual en Figma.
 
 ### Lecciones aprendidas en otros proyectos
 
