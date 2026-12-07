@@ -23,6 +23,10 @@
 - Diseño de Figma (archivo «Residential New Developments», página Retail): landing en escritorio https://www.figma.com/design/jdwx4oQaPNUSJVW76JAmQG/Residential-New-Developments?node-id=282-2319 (sección «Web Completa»), móvil en la sección «Responsive» (282-4626, frames M01–M08) y sistema de diseño en https://www.figma.com/design/jdwx4oQaPNUSJVW76JAmQG/Residential-New-Developments?node-id=282-2228. Tipografías reales: Playfair Display y Montserrat (la guía del sistema dice Newsreader/Inter, pero los nodos usan Playfair/Montserrat). Colores: papel #eee8e3, tinta #25273a, tinta-2 #79828c, cifra clara #cad4de, amarillo #ffdf00.
 - Leer Figma: el MCP de Figma tiene un límite de llamadas muy bajo (asiento View). Alternativa que funciona: abrir el archivo en el navegador del panel (sesión iniciada por el usuario) y usar la API de plugins con `javascript_tool` (`figma.getNodeById(...)`, `getStyledTextSegments`, `exportAsync`, `getImageByHash`). Las imágenes se pasan al disco con un receptor local (`scratchpad/receptor.py`, `fetch` POST a `http://127.0.0.1:<puerto>`).
 
+## Regla común: portadas al 100 % de alto
+
+- **Todas las portadas** (la de la landing, las aperturas de país y las de cada ciudad, y las que vengan) miden el 100 % del alto de la pantalla (`height: 100vh; height: 100svh;`), pedido expresamente como regla general. Textos anclados arriba y cifra/foto principal anclada abajo; en escritorio, escala `--f` = mín(`--s`, 100vh / alto del frame de Figma) para que en pantallas bajas no se solapen; en móvil, los textos suben lo que falte de alto con un tope.
+
 ## Responsive
 
 - Escritorio (≥ 1024 px): la maqueta de Figma a 1440 escalada con `--s` (`calc(N * var(--s))`, 1 px de Figma = `--s`, tope a 2560 px de ancho). Las etiquetas pequeñas llevan `max(9px, …)` para no bajar de 9 px.
