@@ -43,13 +43,17 @@
 - No modificar los archivos del kit salvo petición expresa. El diseño va en el CSS del proyecto.
 - Toda página HTML nueva parte de `.claude/skills/scrollkit/plantilla.html`.
 - Efectos que no estén en el kit solo si se piden expresamente; anotarlos aquí.
-- De momento la landing va sin efectos (maqueta fiel a Figma). El smooth scroll (E01) está desactivado con `data-sk-no-smooth` en `<html>` hasta que se pida.
+- La landing va sin efectos (maqueta fiel a Figma). El smooth scroll (E01) está desactivado con `data-sk-no-smooth` en `<html>` hasta que se pida.
+
+### Efectos aplicados en las páginas de ciudad
+
+- Fotos de las operaciones: E16 + E17 + E18 con los valores de la demo del kit (pedido expresamente: `data-image-move="25"`, `data-zoom="1.35"`, `data-reveal="clip"`; la foto de la derecha de cada fila con `data-delay="0.2"`, como en la demo). Una capa por efecto para que no se pisen: `.op__foto` (E18, recorta y escala su primer `[data-media]`) › `.op__zoom` (`data-media` + E17, escala su hijo) › `.op__mueve` (`data-media` + E16, mueve el `<picture>`). Valores en las constantes de `generar_ciudad.py`.
 
 ## Páginas de ciudad
 
 - Cada ciudad es una página propia (`madrid.html`, …): en Figma, cada apertura de ciudad lleva su cabecera, como la portada. La fila del índice de la portada enlaza a su página (`<a class="fila">`).
 - Se generan con `python3 -I .claude/herramientas/generar_ciudad.py <slug>` a partir de `.claude/herramientas/datos/<slug>.json` (posiciones y textos de los bloques, exportados de Figma con la API de plugins) y `<slug>-apertura.json` (textos de la apertura). El script escribe `<slug>.html` y el bloque de CSS de esa ciudad al final de `css/estilos.css` (entre `/* >>> slug */` y `/* <<< slug */`; no editarlo a mano, regenerar). Toma la versión `?v=` de `index.html`: subirla allí antes de regenerar.
-- Escritorio: cada bloque de Figma (XL A, XL B, XL C, MD, SM) se maqueta con las posiciones exactas de Figma (absolutas, en `--s`). Móvil: fotos y fichas apiladas según M07 (XL/MD: foto 338 × 423, margen 32) y M08 (SM: margen 22, foto con la proporción de escritorio); 100 px entre operaciones y 144/104 de relleno por bloque, como los frames de Figma.
+- Escritorio: cada bloque de Figma (XL A, XL B, XL C, MD, SM) se maqueta con las posiciones exactas de Figma (absolutas, en `--s`), salvo el espacio entre grupos de operaciones, que es el mismo para todos (pedido expresamente): 300 px a 1440 (`ENTRE_GRUPOS` en el generador; en Figma variaba de 216 a 412). Antes del primer grupo y tras el último se mantiene Figma. Móvil: fotos y fichas apiladas según M07 (XL/MD: foto 338 × 423, margen 32) y M08 (SM: margen 22, foto con la proporción de escritorio); 100 px entre operaciones y 144/104 de relleno por bloque, como los frames de Figma.
 - Fotos: el recorte de Figma a 2x (frame «Foto · pXX_X» exportado) en `img/<slug>/NN.avif` + `.jpg`. Apertura: `fondo` y `recorte` (PNG con transparencia: el edificio tapa el nombre de la ciudad).
 - En móvil Figma resume los textos de las fichas: se usan los textos completos de escritorio.
 

@@ -21,6 +21,17 @@ import re
 import sys
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
+
+# Espacio entre grupos de operaciones en escritorio (px de Figma a 1440),
+# igual para todos (pedido expresamente). En Figma variaba de 216 a 412;
+# 300 es la mediana. Antes del primer grupo y tras el último se mantiene Figma.
+ENTRE_GRUPOS = 300
+
+# Efectos de ScrollKit en las fotos (valores de la demo del kit, pedidos
+# expresamente): E16 data-image-move="25", E17 data-zoom="1.35", E18 cortina.
+E16_MOVE = "25"
+E17_ZOOM = "1.35"
+E18_RETRASO = "0.2"  # segunda foto de una misma fila
 slug = sys.argv[1]
 datos = json.load(open(os.path.join(RAIZ, ".claude/herramientas/datos", f"{slug}.json"), encoding="utf-8"))
 ap = json.load(open(os.path.join(RAIZ, ".claude/herramientas/datos", f"{slug}-apertura.json"), encoding="utf-8"))
@@ -53,7 +64,16 @@ for bi, f in enumerate(datos, 1):
     sm = any(fi["comp"] == "Formato=Web S" for fi in fichas)
     tipo = "sm" if sm else "xl"
     b = f"b{bi:02d}"
-    css.append(f"  .{slug} .{b} {{ height: {S(f['h'])}; }}")
+
+    # Mismo espacio entre grupos: se recoloca el contenido del bloque
+    arriba = min(it["y"] for it in f["items"])
+    abajo = max(it["y"] + it["h"] for it in f["items"])
+    primero, ultimo = bi == 1, bi == len(datos)
+    pad_arriba = arriba if primero else ENTRE_GRUPOS / 2
+    pad_abajo = (f["h"] - abajo) if ultimo else ENTRE_GRUPOS / 2
+    dy = pad_arriba - arriba
+    alto = (abajo - arriba) + pad_arriba + pad_abajo
+    css.append(f"  .{slug} .{b} {{ height: {S(alto)}; }}")
 
     # Emparejar cada foto con su ficha (la más cercana)
     pares = []
@@ -75,15 +95,25 @@ for bi, f in enumerate(datos, 1):
         texto = t["Texto"]["chars"]
         o = f"o{n}"
         variante = "s" if fi["comp"] == "Formato=Web S" else "l"
-        css.append(f"  .{slug} .{o} .op__foto {{ left: {S(fo['x'])}; top: {S(fo['y'])}; width: {S(fo['w'])}; height: {S(fo['h'])}; }}")
-        css.append(f"  .{slug} .{o} .ficha {{ left: {S(fi['x'])}; top: {S(fi['y'])}; width: {S(fi['w'])}; }}")
-        ancho, alto = round(fo["w"] * 2), round(fo["h"] * 2)
+        css.append(f"  .{slug} .{o} .op__foto {{ left: {S(fo['x'])}; top: {S(fo['y'] + dy)}; width: {S(fo['w'])}; height: {S(fo['h'])}; }}")
+        css.append(f"  .{slug} .{o} .ficha {{ left: {S(fi['x'])}; top: {S(fi['y'] + dy)}; width: {S(fi['w'])}; }}")
+        ancho_img, alto_img = round(fo["w"] * 2), round(fo["h"] * 2)
         alt = f"{operador}, {direccion}"
+        # E18: la foto de la derecha de una fila entra 0,2 s después
+        segunda = any(o2 is not fo and abs(o2["y"] - fo["y"]) < 1 and o2["x"] < fo["x"] for o2, _ in pares)
+        retraso = f' data-delay="{E18_RETRASO}"' if segunda else ""
         arts.append(f"""      <article class="op {o}" id="{slug}-{n}">
-        <picture class="op__foto">
-          <source srcset="img/{slug}/{n}.avif" type="image/avif">
-          <img src="img/{slug}/{n}.jpg" alt="{e(alt)}" width="{ancho}" height="{alto}" loading="lazy">
-        </picture>
+        <!-- E18 (cortina) › E17 (zoom) › E16 (desplazamiento): una capa por efecto -->
+        <div class="op__foto" data-reveal="clip"{retraso}>
+          <div class="op__zoom" data-media data-zoom="{E17_ZOOM}">
+            <div class="op__mueve" data-media data-image-move="{E16_MOVE}">
+              <picture>
+                <source srcset="img/{slug}/{n}.avif" type="image/avif">
+                <img src="img/{slug}/{n}.jpg" alt="{e(alt)}" width="{ancho_img}" height="{alto_img}" loading="lazy">
+              </picture>
+            </div>
+          </div>
+        </div>
         <div class="ficha ficha--{variante}">
           <p class="ficha__etiqueta">{e(etiqueta)}</p>
           <h3 class="ficha__direccion">{e(direccion)}</h3>
