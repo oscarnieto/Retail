@@ -1,0 +1,24 @@
+/* Estilos del proyecto Retail. Los efectos de scroll van en scroll-kit/. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #111;
+  background: #fff;
+}
+
+img, picture, video { display: block; max-width: 100%; }
+
+/* Hueco provisional hasta tener el diseño de Figma */
+.pendiente {
+  min-height: 100vh;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 8px;
+}
+.pendiente h1 { margin: 0; font-size: 48px; }
+.pendiente p { margin: 0; color: #c00; font-weight: 600; }
