@@ -153,6 +153,14 @@ css.append(f"/* <<< {slug} */")
 
 total_ops = sum(1 for f in datos for it in f["items"] if it["type"] == "INSTANCE")
 
+# Índice al final de la página (pedido expresamente): el mismo de index.html,
+# con la ciudad de la página marcada (negrita, aria-current)
+m = re.search(r"    <!-- 00 · Índice.*?</section>", index, re.S)
+indice_html = m.group(0).replace("<!-- 00 · Índice", "<!-- Índice (copia del de index.html; generado)", 1)
+activa = f'<a class="fila" href="{slug}.html">'
+assert indice_html.count(activa) == 1, f"no está {slug} en el índice"
+indice_html = indice_html.replace(activa, f'<a class="fila fila--activa" href="{slug}.html" aria-current="page">')
+
 if ap.get("fondo", True):
     apertura_fotos = f"""    <section class="ciudad">
       <picture class="ciudad__fondo">
@@ -186,7 +194,7 @@ pagina = f"""<!doctype html>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
 
   <!-- CSS del proyecto (diseño) -->
   <link rel="stylesheet" href="css/estilos.css?v={ver_css}">
@@ -201,7 +209,7 @@ pagina = f"""<!doctype html>
       <!-- PENDIENTE: enlaces de INGLÉS y PDF -->
       <a class="cabecera__enlace">Inglés</a>
       <a class="cabecera__enlace">PDF</a>
-      <a class="cabecera__enlace" href="index.html#indice">Índice</a>
+      <a class="cabecera__enlace" href="#indice">Índice</a>
     </nav>
   </header>
 
@@ -217,6 +225,8 @@ pagina = f"""<!doctype html>
     </section>
 
 {chr(10).join(bloques_html)}
+
+{indice_html}
 
   </main>
 

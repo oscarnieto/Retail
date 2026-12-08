@@ -596,6 +596,8 @@ picture { display: block; }
 
 /* Filas del índice que ya enlazan a su ciudad */
 a.fila { color: inherit; text-decoration: none; }
+/* Ciudad de la página en el índice del final (pedido expresamente) */
+.fila--activa .fila__ciudad { font-weight: 700; }
 
 @media (min-width: 1024px) {
   /* Apertura · Portugal 1440 × 900: cifra pendiente (texto amarillo de Figma) y
