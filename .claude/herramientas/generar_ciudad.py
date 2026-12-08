@@ -23,9 +23,10 @@ import sys
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 
 # Espacio entre grupos de operaciones en escritorio (px de Figma a 1440),
-# igual para todos (pedido expresamente). En Figma variaba de 216 a 412;
-# 300 es la mediana. Antes del primer grupo y tras el último se mantiene Figma.
-ENTRE_GRUPOS = 300
+# igual para todos (pedido expresamente). Tras reducirlo en Figma (8-12-2026)
+# quedó entre 52 y 216 (mediana 107): se usa 104. Antes del primer grupo y
+# tras el último se mantiene Figma.
+ENTRE_GRUPOS = 104
 
 # Efectos de ScrollKit en las fotos (valores de la demo del kit, pedidos
 # expresamente): E16 data-image-move="25", E17 data-zoom="1.35", E18 cortina.
