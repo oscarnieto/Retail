@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="es" data-sk-no-smooth>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-CwWbBf7jQqvh/bJnN8zix/pIAcILUmqMV5j4DXi/Lmo='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Pamplona · Retail High Street · Savills</title>
+
+  <!-- ScrollKit: siempre primero en el head -->
+  <script>document.documentElement.classList.add('sk-js');try{var s=sessionStorage,d=document.documentElement;if(s.getItem('sk-intro'))d.classList.add('sk-intro-seen');if(s.getItem('sk-transition'))d.classList.add('sk-arriving')}catch(e){}</script>
+  <link rel="stylesheet" href="scroll-kit/css/scroll-kit.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
+
+  <!-- CSS del proyecto (diseño) -->
+  <link rel="stylesheet" href="css/estilos.css?v=202612091000">
+  <link rel="icon" href="img/logo-savills.svg" type="image/svg+xml">
+</head>
+<body class="pamplona">
+
+  <header class="cabecera cabecera--tinta">
+    <a class="cabecera__logo" href="index.html"><img src="img/logo-savills.svg" alt="Savills · volver a la portada" width="64" height="64"></a>
+    <p class="cabecera__lugar">IBERIA RETAIL HIGH STREET</p>
+    <nav class="cabecera__nav" aria-label="Herramientas">
+      <!-- PENDIENTE: enlaces de INGLÉS y PDF -->
+      <a class="cabecera__enlace">Inglés</a>
+      <a class="cabecera__enlace">PDF</a>
+      <a class="cabecera__enlace" href="index.html#indice">Índice</a>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- Pamplona · Apertura (Figma 282-2867 · móvil 282-4407) -->
+    <section class="ciudad ciudad--sin-foto">
+      <!-- PENDIENTE: foto de apertura y recorte del edificio (PNG con transparencia) -->
+      <h1 class="ciudad__nombre">Pamplona</h1>
+      <div class="ciudad__datos">
+        <div class="ciudad__dato"><p class="ciudad__etiqueta">Operaciones</p><p class="ciudad__cifra">2</p></div>
+        <div class="ciudad__dato"><p class="ciudad__etiqueta">Superficie</p><p class="ciudad__cifra">2.030 m²</p></div>
+      </div>
+      <p class="ciudad__marcas">Popeyes · Basic-Fit.</p>
+    </section>
+
+    <!-- 15 · Pamplona · 01 + Pamplona · 02 (MD) (Figma 282-2880) -->
+    <section class="bloque bloque--xl b01">
+      <article class="op o01" id="pamplona-01">
+        <!-- E18 (cortina) › E17 (zoom) › E16 (desplazamiento): una capa por efecto -->
+        <div class="op__foto" data-reveal="clip">
+          <div class="op__zoom" data-media data-zoom="1.35">
+            <div class="op__mueve" data-media data-image-move="25">
+              <picture>
+                <source srcset="img/pamplona/01.avif?v=202612091000" type="image/avif">
+                <img src="img/pamplona/01.jpg?v=202612091000" alt="Popeyes, Carlos III 53" width="1184" height="1360" loading="lazy">
+              </picture>
+            </div>
+          </div>
+        </div>
+        <div class="ficha ficha--l">
+          <p class="ficha__etiqueta">Pamplona · 01</p>
+          <h3 class="ficha__direccion">Carlos III 53</h3>
+          <p class="ficha__datos"><span class="ficha__operador">Popeyes</span> <span class="ficha__superficie">230 m²</span></p>
+          <p class="ficha__texto">Popeyes alcanza los cuatro restaurantes en Navarra —donde desembarcó en 2023— tras inaugurar un nuevo local en el número 53 de la avenida Carlos III, en Pamplona.</p>
+        </div>
+      </article>
+      <article class="op o02" id="pamplona-02">
+        <!-- E18 (cortina) › E17 (zoom) › E16 (desplazamiento): una capa por efecto -->
+        <div class="op__foto" data-reveal="clip" data-delay="0.2">
+          <div class="op__zoom" data-media data-zoom="1.35">
+            <div class="op__mueve" data-media data-image-move="25">
+              <picture>
+                <source srcset="img/pamplona/02.avif?v=202612091000" type="image/avif">
+                <img src="img/pamplona/02.jpg?v=202612091000" alt="Basic-Fit, Avenida de Cataluña" width="1184" height="1360" loading="lazy">
+              </picture>
+            </div>
+          </div>
+        </div>
+        <div class="ficha ficha--l">
+          <p class="ficha__etiqueta">Pamplona · 02</p>
+          <h3 class="ficha__direccion">Avenida de Cataluña</h3>
+          <p class="ficha__datos"><span class="ficha__operador">Basic-Fit</span> <span class="ficha__superficie">1.800 m²</span></p>
+          <p class="ficha__texto">Impulsamos el crecimiento de la enseña en Pamplona con esta apertura, clave en su estrategia de consolidación nacional.</p>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <!-- ScrollKit: librerías al final, en este orden -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+  <script src="scroll-kit/js/scroll-kit.js"></script>
+  <script src="js/main.js?v=202612071430"></script>
+</body>
+</html>

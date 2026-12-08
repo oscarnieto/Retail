@@ -581,10 +581,27 @@ picture { display: block; }
    #79828c del rectángulo de Figma (pedido expresamente, hasta tener la foto). */
 .ciudad.ciudad--sin-foto { background: var(--tinta-2); }
 
+/* Hueco de foto sin imagen (Lisboa, Oporto…): en Figma, rectángulo blanco */
+.op__foto--vacia { background: var(--blanco); }
+
+/* ---------- 21 · Apertura · Portugal (móvil, como España M05) ---------- */
+.portugal__cifra {
+  position: absolute;
+  left: var(--m);
+  bottom: 185px; /* por encima del texto vertical (15–161 px) */
+  font: 500 16px/1.3 var(--sans);
+  color: var(--amarillo);
+}
+.portugal__vertical { left: 190px; bottom: 15px; width: 14px; height: 146px; }
+
 /* Filas del índice que ya enlazan a su ciudad */
 a.fila { color: inherit; text-decoration: none; }
 
 @media (min-width: 1024px) {
+  /* Apertura · Portugal 1440 × 900: cifra pendiente (texto amarillo de Figma) y
+     texto vertical, anclados abajo como la cifra de España */
+  .portugal__cifra { left: calc(515 * var(--s)); bottom: calc(212.3 * var(--f)); font-size: calc(20 * var(--f)); }
+  .portugal__vertical { left: calc(939 * var(--s)); bottom: calc(63 * var(--f)); width: calc(18 * var(--f)); height: calc(206 * var(--f)); }
   .cabecera__lugar {
     display: block;
     font: 500 max(9px, calc(12.5 * var(--s)))/1.15 var(--sans);
@@ -803,3 +820,284 @@ a.fila { color: inherit; text-decoration: none; }
   .barcelona .o24 .ficha { left: calc(1152 * var(--s)); top: calc(421 * var(--s)); width: calc(176 * var(--s)); }
 }
 /* <<< barcelona */
+
+/* >>> valencia (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
+.valencia .ciudad__nombre { font-size: 124.16px; width: 136.58px; height: 453.68px; }
+@media (min-width: 1024px) {
+  .valencia .ciudad__nombre { font-size: calc(332.79 * var(--f)); width: auto; height: auto; }
+  .valencia .b01 { height: calc(823 * var(--s)); }
+  .valencia .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
+  .valencia .o01 .ficha { left: calc(944 * var(--s)); top: calc(591 * var(--s)); width: calc(384 * var(--s)); }
+  .valencia .b02 { height: calc(1090 * var(--s)); }
+  .valencia .o02 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .valencia .o02 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .valencia .o03 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .valencia .o03 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .valencia .b03 { height: calc(728 * var(--s)); }
+  .valencia .o04 .op__foto { left: calc(528 * var(--s)); top: calc(52 * var(--s)); width: calc(800 * var(--s)); height: calc(624 * var(--s)); }
+  .valencia .o04 .ficha { left: calc(112 * var(--s)); top: calc(235 * var(--s)); width: calc(280 * var(--s)); }
+  .valencia .b04 { height: calc(958 * var(--s)); }
+  .valencia .o05 .op__foto { left: calc(320 * var(--s)); top: calc(52 * var(--s)); width: calc(800 * var(--s)); height: calc(600 * var(--s)); }
+  .valencia .o05 .ficha { left: calc(320 * var(--s)); top: calc(700 * var(--s)); width: calc(592 * var(--s)); }
+  .valencia .b05 { height: calc(1188 * var(--s)); }
+  .valencia .o06 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .valencia .o06 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .valencia .o07 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .valencia .o07 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+}
+/* <<< valencia */
+
+/* >>> malaga (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
+.malaga .ciudad__nombre { font-size: 141.11px; width: 155px; height: 466px; }
+@media (min-width: 1024px) {
+  .malaga .ciudad__nombre { font-size: calc(378.22 * var(--f)); width: auto; height: auto; }
+  .malaga .b01 { height: calc(823 * var(--s)); }
+  .malaga .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
+  .malaga .o01 .ficha { left: calc(944 * var(--s)); top: calc(565 * var(--s)); width: calc(384 * var(--s)); }
+  .malaga .b02 { height: calc(728 * var(--s)); }
+  .malaga .o02 .op__foto { left: calc(528 * var(--s)); top: calc(52 * var(--s)); width: calc(800 * var(--s)); height: calc(624 * var(--s)); }
+  .malaga .o02 .ficha { left: calc(112 * var(--s)); top: calc(243 * var(--s)); width: calc(280 * var(--s)); }
+  .malaga .b03 { height: calc(932 * var(--s)); }
+  .malaga .o03 .op__foto { left: calc(320 * var(--s)); top: calc(52 * var(--s)); width: calc(800 * var(--s)); height: calc(600 * var(--s)); }
+  .malaga .o03 .ficha { left: calc(320 * var(--s)); top: calc(700 * var(--s)); width: calc(592 * var(--s)); }
+  .malaga .b04 { height: calc(1012 * var(--s)); }
+  .malaga .o04 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .malaga .o04 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .malaga .o05 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .malaga .o05 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .malaga .b05 { height: calc(1012 * var(--s)); }
+  .malaga .o06 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .malaga .o06 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .malaga .o07 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .malaga .o07 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .malaga .b06 { height: calc(863 * var(--s)); }
+  .malaga .o08 .op__foto { left: calc(320 * var(--s)); top: calc(52 * var(--s)); width: calc(384 * var(--s)); height: calc(320 * var(--s)); }
+  .malaga .o08 .ficha { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(176 * var(--s)); }
+  .malaga .o09 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(384 * var(--s)); height: calc(320 * var(--s)); }
+  .malaga .o09 .ficha { left: calc(1152 * var(--s)); top: calc(52 * var(--s)); width: calc(176 * var(--s)); }
+  .malaga .o10 .op__foto { left: calc(320 * var(--s)); top: calc(421 * var(--s)); width: calc(384 * var(--s)); height: calc(320 * var(--s)); }
+  .malaga .o10 .ficha { left: calc(116 * var(--s)); top: calc(421 * var(--s)); width: calc(172 * var(--s)); }
+  .malaga .o11 .op__foto { left: calc(736 * var(--s)); top: calc(421 * var(--s)); width: calc(384 * var(--s)); height: calc(320 * var(--s)); }
+  .malaga .o11 .ficha { left: calc(1152 * var(--s)); top: calc(421 * var(--s)); width: calc(176 * var(--s)); }
+}
+/* <<< malaga */
+
+/* >>> las-palmas (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
+.las-palmas .ciudad__nombre { font-size: 92.8px; width: 102.08px; height: 453.68px; }
+@media (min-width: 1024px) {
+  .las-palmas .ciudad__nombre { font-size: calc(248.74 * var(--f)); width: auto; height: auto; }
+  .las-palmas .b01 { height: calc(896 * var(--s)); }
+  .las-palmas .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
+  .las-palmas .o01 .ficha { left: calc(944 * var(--s)); top: calc(591 * var(--s)); width: calc(384 * var(--s)); }
+}
+/* <<< las-palmas */
+
+/* >>> san-sebastian (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
+.san-sebastian .ciudad__nombre { font-size: 74.86px; width: 82.35px; height: 453.68px; }
+@media (min-width: 1024px) {
+  .san-sebastian .ciudad__nombre { font-size: calc(200.66 * var(--f)); width: auto; height: auto; }
+  .san-sebastian .b01 { height: calc(823 * var(--s)); }
+  .san-sebastian .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
+  .san-sebastian .o01 .ficha { left: calc(944 * var(--s)); top: calc(565 * var(--s)); width: calc(384 * var(--s)); }
+  .san-sebastian .b02 { height: calc(788 * var(--s)); }
+  .san-sebastian .o02 .op__foto { left: calc(528 * var(--s)); top: calc(52 * var(--s)); width: calc(800 * var(--s)); height: calc(624 * var(--s)); }
+  .san-sebastian .o02 .ficha { left: calc(112 * var(--s)); top: calc(261 * var(--s)); width: calc(280 * var(--s)); }
+}
+/* <<< san-sebastian */
+
+/* >>> sevilla (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
+.sevilla .ciudad__nombre { font-size: 141.11px; width: 155px; height: 466px; }
+@media (min-width: 1024px) {
+  .sevilla .ciudad__nombre { font-size: calc(378.22 * var(--f)); width: auto; height: auto; }
+  .sevilla .b01 { height: calc(823 * var(--s)); }
+  .sevilla .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
+  .sevilla .o01 .ficha { left: calc(944 * var(--s)); top: calc(539 * var(--s)); width: calc(384 * var(--s)); }
+  .sevilla .b02 { height: calc(728 * var(--s)); }
+  .sevilla .o02 .op__foto { left: calc(528 * var(--s)); top: calc(52 * var(--s)); width: calc(800 * var(--s)); height: calc(624 * var(--s)); }
+  .sevilla .o02 .ficha { left: calc(112 * var(--s)); top: calc(248 * var(--s)); width: calc(280 * var(--s)); }
+  .sevilla .b03 { height: calc(1188 * var(--s)); }
+  .sevilla .o03 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .sevilla .o03 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .sevilla .o04 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .sevilla .o04 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+}
+/* <<< sevilla */
+
+/* >>> a-coruna (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
+.a-coruna .ciudad__nombre { font-size: 108.88px; width: 119.76px; height: 453.68px; }
+@media (min-width: 1024px) {
+  .a-coruna .ciudad__nombre { font-size: calc(291.82 * var(--f)); width: auto; height: auto; }
+  .a-coruna .b01 { height: calc(896 * var(--s)); }
+  .a-coruna .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
+  .a-coruna .o01 .ficha { left: calc(944 * var(--s)); top: calc(513 * var(--s)); width: calc(384 * var(--s)); }
+}
+/* <<< a-coruna */
+
+/* >>> murcia (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
+.murcia .ciudad__nombre { font-size: 141.11px; width: 155px; height: 466px; }
+@media (min-width: 1024px) {
+  .murcia .ciudad__nombre { font-size: calc(378.22 * var(--f)); width: auto; height: auto; }
+  .murcia .b01 { height: calc(823 * var(--s)); }
+  .murcia .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
+  .murcia .o01 .ficha { left: calc(944 * var(--s)); top: calc(591 * var(--s)); width: calc(384 * var(--s)); }
+  .murcia .b02 { height: calc(1075 * var(--s)); }
+  .murcia .o02 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .murcia .o02 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .murcia .o03 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .murcia .o03 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .murcia .b03 { height: calc(1188 * var(--s)); }
+  .murcia .o04 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .murcia .o04 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .murcia .o05 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .murcia .o05 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+}
+/* <<< murcia */
+
+/* >>> salamanca (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
+.salamanca .ciudad__nombre { font-size: 96.29px; width: 105.92px; height: 453.68px; }
+@media (min-width: 1024px) {
+  .salamanca .ciudad__nombre { font-size: calc(258.09 * var(--f)); width: auto; height: auto; }
+  .salamanca .b01 { height: calc(896 * var(--s)); }
+  .salamanca .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
+  .salamanca .o01 .ficha { left: calc(944 * var(--s)); top: calc(565 * var(--s)); width: calc(384 * var(--s)); }
+}
+/* <<< salamanca */
+
+/* >>> alicante (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
+.alicante .ciudad__nombre { font-size: 126.73px; width: 139.4px; height: 453.68px; }
+@media (min-width: 1024px) {
+  .alicante .ciudad__nombre { font-size: calc(339.67 * var(--f)); width: auto; height: auto; }
+  .alicante .b01 { height: calc(823 * var(--s)); }
+  .alicante .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
+  .alicante .o01 .ficha { left: calc(944 * var(--s)); top: calc(539 * var(--s)); width: calc(384 * var(--s)); }
+  .alicante .b02 { height: calc(1064 * var(--s)); }
+  .alicante .o02 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .alicante .o02 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .alicante .o03 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .alicante .o03 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .alicante .b03 { height: calc(1188 * var(--s)); }
+  .alicante .o04 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .alicante .o04 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .alicante .o05 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .alicante .o05 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+}
+/* <<< alicante */
+
+/* >>> castellon (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
+.castellon .ciudad__nombre { font-size: 110.07px; width: 121.07px; height: 453.68px; }
+@media (min-width: 1024px) {
+  .castellon .ciudad__nombre { font-size: calc(295.01 * var(--f)); width: auto; height: auto; }
+  .castellon .b01 { height: calc(896 * var(--s)); }
+  .castellon .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
+  .castellon .o01 .ficha { left: calc(944 * var(--s)); top: calc(565 * var(--s)); width: calc(384 * var(--s)); }
+}
+/* <<< castellon */
+
+/* >>> valladolid (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
+.valladolid .ciudad__nombre { font-size: 104.82px; width: 115.3px; height: 453.68px; }
+@media (min-width: 1024px) {
+  .valladolid .ciudad__nombre { font-size: calc(280.95 * var(--f)); width: auto; height: auto; }
+  .valladolid .b01 { height: calc(896 * var(--s)); }
+  .valladolid .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
+  .valladolid .o01 .ficha { left: calc(944 * var(--s)); top: calc(565 * var(--s)); width: calc(384 * var(--s)); }
+}
+/* <<< valladolid */
+
+/* >>> oviedo (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
+.oviedo .ciudad__nombre { font-size: 141.11px; width: 155px; height: 466px; }
+@media (min-width: 1024px) {
+  .oviedo .ciudad__nombre { font-size: calc(378.22 * var(--f)); width: auto; height: auto; }
+  .oviedo .b01 { height: calc(896 * var(--s)); }
+  .oviedo .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
+  .oviedo .o01 .ficha { left: calc(944 * var(--s)); top: calc(513 * var(--s)); width: calc(384 * var(--s)); }
+}
+/* <<< oviedo */
+
+/* >>> pamplona (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
+.pamplona .ciudad__nombre { font-size: 103.24px; width: 113.57px; height: 453.68px; }
+@media (min-width: 1024px) {
+  .pamplona .ciudad__nombre { font-size: calc(276.72 * var(--f)); width: auto; height: auto; }
+  .pamplona .b01 { height: calc(1320 * var(--s)); }
+  .pamplona .o01 .op__foto { left: calc(112 * var(--s)); top: calc(184 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .pamplona .o01 .ficha { left: calc(112 * var(--s)); top: calc(912 * var(--s)); width: calc(360 * var(--s)); }
+  .pamplona .o02 .op__foto { left: calc(736 * var(--s)); top: calc(184 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .pamplona .o02 .ficha { left: calc(736 * var(--s)); top: calc(912 * var(--s)); width: calc(360 * var(--s)); }
+}
+/* <<< pamplona */
+
+/* >>> cordoba (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
+.cordoba .ciudad__nombre { font-size: 119.58px; width: 131.53px; height: 453.68px; }
+@media (min-width: 1024px) {
+  .cordoba .ciudad__nombre { font-size: calc(320.5 * var(--f)); width: auto; height: auto; }
+  .cordoba .b01 { height: calc(823 * var(--s)); }
+  .cordoba .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
+  .cordoba .o01 .ficha { left: calc(944 * var(--s)); top: calc(617 * var(--s)); width: calc(384 * var(--s)); }
+  .cordoba .b02 { height: calc(788 * var(--s)); }
+  .cordoba .o02 .op__foto { left: calc(528 * var(--s)); top: calc(52 * var(--s)); width: calc(800 * var(--s)); height: calc(624 * var(--s)); }
+  .cordoba .o02 .ficha { left: calc(112 * var(--s)); top: calc(274 * var(--s)); width: calc(280 * var(--s)); }
+}
+/* <<< cordoba */
+
+/* >>> huelva (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
+.huelva .ciudad__nombre { font-size: 141.11px; width: 155px; height: 466px; }
+@media (min-width: 1024px) {
+  .huelva .ciudad__nombre { font-size: calc(378.22 * var(--f)); width: auto; height: auto; }
+  .huelva .b01 { height: calc(896 * var(--s)); }
+  .huelva .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
+  .huelva .o01 .ficha { left: calc(944 * var(--s)); top: calc(591 * var(--s)); width: calc(384 * var(--s)); }
+}
+/* <<< huelva */
+
+/* >>> palma (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
+.palma .ciudad__nombre { font-size: 141.11px; width: 155px; height: 466px; }
+@media (min-width: 1024px) {
+  .palma .ciudad__nombre { font-size: calc(378.22 * var(--f)); width: auto; height: auto; }
+  .palma .b01 { height: calc(896 * var(--s)); }
+  .palma .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
+  .palma .o01 .ficha { left: calc(944 * var(--s)); top: calc(565 * var(--s)); width: calc(384 * var(--s)); }
+}
+/* <<< palma */
+
+/* >>> bilbao (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
+.bilbao .ciudad__nombre { font-size: 141.11px; width: 155px; height: 466px; }
+@media (min-width: 1024px) {
+  .bilbao .ciudad__nombre { font-size: calc(378.22 * var(--f)); width: auto; height: auto; }
+  .bilbao .b01 { height: calc(896 * var(--s)); }
+  .bilbao .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
+  .bilbao .o01 .ficha { left: calc(944 * var(--s)); top: calc(539 * var(--s)); width: calc(384 * var(--s)); }
+}
+/* <<< bilbao */
+
+/* >>> vitoria (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
+.vitoria .ciudad__nombre { font-size: 141.11px; width: 155px; height: 466px; }
+@media (min-width: 1024px) {
+  .vitoria .ciudad__nombre { font-size: calc(378.22 * var(--f)); width: auto; height: auto; }
+  .vitoria .b01 { height: calc(896 * var(--s)); }
+  .vitoria .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
+  .vitoria .o01 .ficha { left: calc(944 * var(--s)); top: calc(591 * var(--s)); width: calc(384 * var(--s)); }
+}
+/* <<< vitoria */
+
+/* >>> lisboa (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
+.lisboa .ciudad__nombre { font-size: 141.11px; width: 155px; height: 466px; }
+@media (min-width: 1024px) {
+  .lisboa .ciudad__nombre { font-size: calc(378.22 * var(--f)); width: auto; height: auto; }
+  .lisboa .b01 { height: calc(1320 * var(--s)); }
+  .lisboa .o01 .op__foto { left: calc(112 * var(--s)); top: calc(184 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .lisboa .o01 .ficha { left: calc(112 * var(--s)); top: calc(912 * var(--s)); width: calc(360 * var(--s)); }
+  .lisboa .o02 .op__foto { left: calc(736 * var(--s)); top: calc(184 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .lisboa .o02 .ficha { left: calc(736 * var(--s)); top: calc(912 * var(--s)); width: calc(360 * var(--s)); }
+}
+/* <<< lisboa */
+
+/* >>> oporto (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
+.oporto .ciudad__nombre { font-size: 141.11px; width: 155px; height: 466px; }
+@media (min-width: 1024px) {
+  .oporto .ciudad__nombre { font-size: calc(378.22 * var(--f)); width: auto; height: auto; }
+  .oporto .b01 { height: calc(1320 * var(--s)); }
+  .oporto .o01 .op__foto { left: calc(112 * var(--s)); top: calc(184 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .oporto .o01 .ficha { left: calc(112 * var(--s)); top: calc(912 * var(--s)); width: calc(360 * var(--s)); }
+  .oporto .o02 .op__foto { left: calc(736 * var(--s)); top: calc(184 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .oporto .o02 .ficha { left: calc(736 * var(--s)); top: calc(912 * var(--s)); width: calc(360 * var(--s)); }
+}
+/* <<< oporto */

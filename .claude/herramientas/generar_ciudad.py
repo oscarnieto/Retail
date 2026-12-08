@@ -70,9 +70,12 @@ css = [f"/* >>> {slug} (generado por .claude/herramientas/generar_ciudad.py; no 
        f"  .{slug} .ciudad__nombre {{ font-size: calc({num(NOMBRE_PX)} * var(--f)); width: auto; height: auto; }}"]
 
 for bi, f in enumerate(datos, 1):
-    fichas = [it for it in f["items"] if it["type"] == "INSTANCE"]
+    # Fichas: solo el componente «Ficha de operación» (Formato=…); se ignoran
+    # cabeceras u otras instancias sueltas dentro del bloque
+    fichas = [it for it in f["items"] if it["type"] == "INSTANCE" and it.get("comp", "").startswith("Formato")]
     # Fotos: los marcos de Figma (FRAME «Foto · pXX_X»); se ignoran rectángulos sueltos
-    fotos = [it for it in f["items"] if it["type"] == "FRAME"]
+    fotos = [it for it in f["items"] if it["type"] == "FRAME"
+             or (it["type"] == "RECTANGLE" and it.get("name", "").startswith("Foto"))]
     f = dict(f, items=fichas + fotos)
     sm = any(fi["comp"] == "Formato=Web S" for fi in fichas)
     tipo = "sm" if sm else "xl"
@@ -115,8 +118,8 @@ for bi, f in enumerate(datos, 1):
         # E18: la foto de la derecha de una fila entra 0,2 s después
         segunda = any(o2 is not fo and abs(o2["y"] - fo["y"]) < 1 and o2["x"] < fo["x"] for o2, _ in pares)
         retraso = f' data-delay="{E18_RETRASO}"' if segunda else ""
-        arts.append(f"""      <article class="op {o}" id="{slug}-{n}">
-        <!-- E18 (cortina) › E17 (zoom) › E16 (desplazamiento): una capa por efecto -->
+        if os.path.exists(os.path.join(RAIZ, "img", slug, f"{n}.jpg")):
+            foto = f"""        <!-- E18 (cortina) › E17 (zoom) › E16 (desplazamiento): una capa por efecto -->
         <div class="op__foto" data-reveal="clip"{retraso}>
           <div class="op__zoom" data-media data-zoom="{E17_ZOOM}">
             <div class="op__mueve" data-media data-image-move="{E16_MOVE}">
@@ -126,7 +129,13 @@ for bi, f in enumerate(datos, 1):
               </picture>
             </div>
           </div>
-        </div>
+        </div>"""
+        else:
+            # Sin foto (en Figma, hueco blanco «Foto · … [PLACEHOLDER]»)
+            foto = """        <!-- PENDIENTE: foto de la operación -->
+        <div class="op__foto op__foto--vacia" aria-hidden="true"></div>"""
+        arts.append(f"""      <article class="op {o}" id="{slug}-{n}">
+{foto}
         <div class="ficha ficha--{variante}">
           <p class="ficha__etiqueta">{e(etiqueta)}</p>
           <h3 class="ficha__direccion">{e(direccion)}</h3>
