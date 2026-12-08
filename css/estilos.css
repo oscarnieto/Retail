@@ -577,24 +577,14 @@ picture { display: block; }
   color: var(--tinta-2);
 }
 
-/* Apertura sin foto todavía (Barcelona): en Figma, rectángulo gris #79828c
-   y recorte pendiente. Hueco visible marcado como PENDIENTE. */
-.ciudad.ciudad--pendiente { background: var(--tinta-2); }
-.ciudad__pendiente {
-  position: absolute;
-  left: 22px;
-  bottom: 24px;
-  font: 500 10px/1.4 var(--sans);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--amarillo);
-}
+/* Apertura sin foto todavía (Barcelona): fondo de color sólido, el gris
+   #79828c del rectángulo de Figma (pedido expresamente, hasta tener la foto). */
+.ciudad.ciudad--sin-foto { background: var(--tinta-2); }
 
 /* Filas del índice que ya enlazan a su ciudad */
 a.fila { color: inherit; text-decoration: none; }
 
 @media (min-width: 1024px) {
-  .ciudad__pendiente { left: calc(112 * var(--s)); bottom: calc(40 * var(--f)); font-size: max(9px, calc(12 * var(--f))); }
   .cabecera__lugar {
     display: block;
     font: 500 max(9px, calc(12.5 * var(--s)))/1.15 var(--sans);

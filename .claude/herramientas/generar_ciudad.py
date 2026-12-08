@@ -156,11 +156,11 @@ if ap.get("fondo", True):
         <img src="img/{slug}/recorte.png" alt="" width="1752" height="1238">
       </picture>"""
 else:
-    # En Figma la foto es un rectángulo gris y el recorte está pendiente
-    apertura_fotos = f"""    <section class="ciudad ciudad--pendiente">
+    # Sin foto todavía: fondo de color sólido (pedido expresamente), el gris
+    # del rectángulo de Figma, hasta que llegue la foto y el recorte
+    apertura_fotos = f"""    <section class="ciudad ciudad--sin-foto">
       <!-- PENDIENTE: foto de apertura y recorte del edificio (PNG con transparencia) -->
-      <h1 class="ciudad__nombre">{e(ap['nombre'])}</h1>
-      <p class="ciudad__pendiente">PENDIENTE · foto de apertura y recorte del edificio</p>"""
+      <h1 class="ciudad__nombre">{e(ap['nombre'])}</h1>"""
 
 pagina = f"""<!doctype html>
 <html lang="es" data-sk-no-smooth>

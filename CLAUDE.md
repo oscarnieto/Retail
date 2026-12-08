@@ -62,7 +62,7 @@
 - Enlaces de «Inglés» y «PDF» de la cabecera (sin `href`).
 - Operaciones de Portugal, Lisboa y Oporto: en Figma figuran como `[PLACEHOLDER]` / `[PH]` y se mantienen así.
 - Madrid y Barcelona enlazan desde el índice; el resto de filas, cuando se maqueten sus ciudades.
-- Barcelona: en Figma la apertura no tiene foto (rectángulo gris «Fondo · Barcelona · p19_1») y el recorte del edificio está oculto como «pendiente: PNG con transparencia». Se maqueta en gris con el aviso «PENDIENTE · foto de apertura y recorte del edificio» (`"fondo": false` en `barcelona-apertura.json`). Al llegar las imágenes: `img/barcelona/fondo.*` y `recorte.*`, quitar `"fondo": false` y regenerar.
+- Barcelona: en Figma la apertura no tiene foto (rectángulo gris «Fondo · Barcelona · p19_1») y el recorte del edificio está oculto como «pendiente: PNG con transparencia». De momento lleva un fondo de color sólido, el gris #79828c de ese rectángulo, sin aviso visible (pedido expresamente; el usuario pasará la foto en Figma) (`"fondo": false` en `barcelona-apertura.json`). Al llegar las imágenes: `img/barcelona/fondo.*` y `recorte.*`, quitar `"fondo": false` y regenerar.
 - Barcelona 22 (Ferran 38, Tapa Tapa): el texto es «[PLACEHOLDER: el texto original habla de Castañer en Málaga]», tal cual en Figma (el PowerPoint de origen también trae el texto equivocado).
 - Madrid: operador de la 10 («[PLACEHOLDER: ¿Legends o Real Madrid?]») y superficie de la 22 («[PLACEHOLDER m²]»), tal cual en Figma.
 
