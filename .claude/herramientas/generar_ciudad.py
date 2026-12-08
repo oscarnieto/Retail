@@ -121,8 +121,8 @@ for bi, f in enumerate(datos, 1):
           <div class="op__zoom" data-media data-zoom="{E17_ZOOM}">
             <div class="op__mueve" data-media data-image-move="{E16_MOVE}">
               <picture>
-                <source srcset="img/{slug}/{n}.avif" type="image/avif">
-                <img src="img/{slug}/{n}.jpg" alt="{e(alt)}" width="{ancho_img}" height="{alto_img}" loading="lazy">
+                <source srcset="img/{slug}/{n}.avif?v={ver_css}" type="image/avif">
+                <img src="img/{slug}/{n}.jpg?v={ver_css}" alt="{e(alt)}" width="{ancho_img}" height="{alto_img}" loading="lazy">
               </picture>
             </div>
           </div>
