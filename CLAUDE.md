@@ -52,7 +52,7 @@
 ## Páginas de ciudad
 
 - Cada ciudad es una página propia (`madrid.html`, …): en Figma, cada apertura de ciudad lleva su cabecera, como la portada. La fila del índice de la portada enlaza a su página (`<a class="fila">`).
-- Se generan con `python3 -I .claude/herramientas/generar_ciudad.py <slug>` a partir de `.claude/herramientas/datos/<slug>.json` (posiciones y textos de los bloques, exportados de Figma con la API de plugins) y `<slug>-apertura.json` (textos de la apertura). El script escribe `<slug>.html` y el bloque de CSS de esa ciudad al final de `css/estilos.css` (entre `/* >>> slug */` y `/* <<< slug */`; no editarlo a mano, regenerar). Toma la versión `?v=` de `index.html`: subirla allí antes de regenerar.
+- Se generan con `python3 -I .claude/herramientas/generar_ciudad.py <slug>` (hechas: madrid, barcelona) a partir de `.claude/herramientas/datos/<slug>.json` (posiciones y textos de los bloques, exportados de Figma con la API de plugins; solo cuentan como fotos los FRAME «Foto · …») y `<slug>-apertura.json` (textos de la apertura, `nombre_px` = tamaño del nombre en Figma escritorio, y `fondo: false` si aún no hay foto). En móvil el nombre usa la proporción de Madrid (M06: 141,11 px para 378,22), porque Figma solo tiene el móvil de Madrid. El script escribe `<slug>.html` y el bloque de CSS de esa ciudad al final de `css/estilos.css` (entre `/* >>> slug */` y `/* <<< slug */`; no editarlo a mano, regenerar). Toma la versión `?v=` de `index.html`: subirla allí antes de regenerar.
 - Escritorio: cada bloque de Figma (XL A, XL B, XL C, MD, SM) se maqueta con las posiciones exactas de Figma (absolutas, en `--s`), salvo el espacio entre grupos de operaciones, que es el mismo para todos (pedido expresamente): 104 px a 1440 (`ENTRE_GRUPOS` en el generador). El usuario lo redujo en Figma el 8-12-2026 (quedó entre 52 y 216, mediana 107) y pidió igualarlo. Antes del primer grupo y tras el último se mantiene Figma. Al reexportar de Figma, el generador recoloca el contenido de cada bloque con ese espacio. Móvil: fotos y fichas apiladas según M07 (XL/MD: foto 338 × 423, margen 32) y M08 (SM: margen 22, foto con la proporción de escritorio); 100 px entre todas las operaciones, también entre grupos (pedido expresamente), y 144 / 104 antes de la primera y tras la última.
 - Fotos: el recorte de Figma a 2x (frame «Foto · pXX_X» exportado) en `img/<slug>/NN.avif` + `.jpg`. Apertura: `fondo` y `recorte` (PNG con transparencia: el edificio tapa el nombre de la ciudad).
 - En móvil Figma resume los textos de las fichas: se usan los textos completos de escritorio.
@@ -61,7 +61,9 @@
 
 - Enlaces de «Inglés» y «PDF» de la cabecera (sin `href`).
 - Operaciones de Portugal, Lisboa y Oporto: en Figma figuran como `[PLACEHOLDER]` / `[PH]` y se mantienen así.
-- Solo Madrid enlaza desde el índice; el resto de filas, cuando se maqueten sus ciudades.
+- Madrid y Barcelona enlazan desde el índice; el resto de filas, cuando se maqueten sus ciudades.
+- Barcelona: en Figma la apertura no tiene foto (rectángulo gris «Fondo · Barcelona · p19_1») y el recorte del edificio está oculto como «pendiente: PNG con transparencia». Se maqueta en gris con el aviso «PENDIENTE · foto de apertura y recorte del edificio» (`"fondo": false` en `barcelona-apertura.json`). Al llegar las imágenes: `img/barcelona/fondo.*` y `recorte.*`, quitar `"fondo": false` y regenerar.
+- Barcelona 22 (Ferran 38, Tapa Tapa): el texto es «[PLACEHOLDER: el texto original habla de Castañer en Málaga]», tal cual en Figma (el PowerPoint de origen también trae el texto equivocado).
 - Madrid: operador de la 10 («[PLACEHOLDER: ¿Legends o Real Madrid?]») y superficie de la 22 («[PLACEHOLDER m²]»), tal cual en Figma.
 
 ### Lecciones aprendidas en otros proyectos

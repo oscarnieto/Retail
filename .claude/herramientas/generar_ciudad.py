@@ -56,12 +56,24 @@ ver_js = re.search(r"main\.js\?v=(\d+)", index).group(1)
 
 # ---------- HTML ----------
 bloques_html = []
+# Nombre de la ciudad: tamaño de Figma en escritorio (caja de 1216 de ancho)
+# y, en móvil, la misma proporción que Madrid (M06: 141,11 px para 378,22).
+NOMBRE_PX = float(ap.get("nombre_px", 378.22))
+k = 141.11 / 378.22
+if abs(NOMBRE_PX - 378.22) < 0.01:      # Madrid: caja exacta de M06
+    nm_px, nm_ancho, nm_alto = 141.11, 155, 466
+else:
+    nm_px, nm_ancho, nm_alto = NOMBRE_PX * k, NOMBRE_PX * k * 1.1, 1216 * k
 css = [f"/* >>> {slug} (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */",
-       "@media (min-width: 1024px) {"]
+       f".{slug} .ciudad__nombre {{ font-size: {num(nm_px)}px; width: {num(nm_ancho)}px; height: {num(nm_alto)}px; }}",
+       "@media (min-width: 1024px) {",
+       f"  .{slug} .ciudad__nombre {{ font-size: calc({num(NOMBRE_PX)} * var(--f)); width: auto; height: auto; }}"]
 
 for bi, f in enumerate(datos, 1):
     fichas = [it for it in f["items"] if it["type"] == "INSTANCE"]
-    fotos = [it for it in f["items"] if it["type"] != "INSTANCE"]
+    # Fotos: los marcos de Figma (FRAME «Foto · pXX_X»); se ignoran rectángulos sueltos
+    fotos = [it for it in f["items"] if it["type"] == "FRAME"]
+    f = dict(f, items=fichas + fotos)
     sm = any(fi["comp"] == "Formato=Web S" for fi in fichas)
     tipo = "sm" if sm else "xl"
     b = f"b{bi:02d}"
@@ -132,6 +144,24 @@ css.append(f"/* <<< {slug} */")
 
 total_ops = sum(1 for f in datos for it in f["items"] if it["type"] == "INSTANCE")
 
+if ap.get("fondo", True):
+    apertura_fotos = f"""    <section class="ciudad">
+      <picture class="ciudad__fondo">
+        <source srcset="img/{slug}/fondo.avif" type="image/avif">
+        <img src="img/{slug}/fondo.jpg" alt="" width="3504" height="2476" fetchpriority="high">
+      </picture>
+      <h1 class="ciudad__nombre">{e(ap['nombre'])}</h1>
+      <picture class="ciudad__recorte">
+        <source srcset="img/{slug}/recorte.avif" type="image/avif">
+        <img src="img/{slug}/recorte.png" alt="" width="1752" height="1238">
+      </picture>"""
+else:
+    # En Figma la foto es un rectángulo gris y el recorte está pendiente
+    apertura_fotos = f"""    <section class="ciudad ciudad--pendiente">
+      <!-- PENDIENTE: foto de apertura y recorte del edificio (PNG con transparencia) -->
+      <h1 class="ciudad__nombre">{e(ap['nombre'])}</h1>
+      <p class="ciudad__pendiente">PENDIENTE · foto de apertura y recorte del edificio</p>"""
+
 pagina = f"""<!doctype html>
 <html lang="es" data-sk-no-smooth>
 <head>
@@ -169,16 +199,7 @@ pagina = f"""<!doctype html>
   <main id="top">
 
     <!-- {e(ap['nombre'])} · Apertura (Figma {ap['figma']} · móvil 282-4407) -->
-    <section class="ciudad">
-      <picture class="ciudad__fondo">
-        <source srcset="img/{slug}/fondo.avif" type="image/avif">
-        <img src="img/{slug}/fondo.jpg" alt="" width="3504" height="2476" fetchpriority="high">
-      </picture>
-      <h1 class="ciudad__nombre">{e(ap['nombre'])}</h1>
-      <picture class="ciudad__recorte">
-        <source srcset="img/{slug}/recorte.avif" type="image/avif">
-        <img src="img/{slug}/recorte.png" alt="" width="1752" height="1238">
-      </picture>
+{apertura_fotos}
       <div class="ciudad__datos">
         <div class="ciudad__dato"><p class="ciudad__etiqueta">Operaciones</p><p class="ciudad__cifra">{e(ap['operaciones'])}</p></div>
         <div class="ciudad__dato"><p class="ciudad__etiqueta">Superficie</p><p class="ciudad__cifra">{e(ap['superficie'])}</p></div>
