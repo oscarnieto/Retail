@@ -593,7 +593,9 @@ picture { display: block; }
 .v2__foto { position: relative; flex: 1 1 auto; min-height: 200px; }
 .v2__foto picture,
 .v2__foto img { position: absolute; inset: 0; width: 100%; height: 100%; }
-.v2__foto img { object-fit: cover; }
+/* Anclada arriba: en pantallas anchas la foto se recorta en vertical y, si
+   va centrada, se corta la torre Glòries (pedido expresamente) */
+.v2__foto img { object-fit: cover; object-position: 50% 0%; }
 .v2__datos {
   position: absolute;
   left: 22px;
