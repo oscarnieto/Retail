@@ -60,7 +60,7 @@
 
 ### Efectos aplicados en las páginas de ciudad
 
-- Fotos de las operaciones: E16 + E17 + E18 con los valores de la demo del kit (pedido expresamente: `data-image-move="25"`, `data-zoom="1.35"`, `data-reveal="clip"`; la foto de la derecha de cada fila con `data-delay="0.2"`, como en la demo). Una capa por efecto para que no se pisen: `.op__foto` (E18, recorta y escala su primer `[data-media]`) › `.op__zoom` (`data-media` + E17, escala su hijo) › `.op__mueve` (`data-media` + E16, mueve el `<picture>`). Valores en las constantes de `generar_ciudad.py`. La primera foto de cada ciudad lleva `data-start="top 60%"` (las demás, el «top 85%» del kit): tras la portada a pantalla completa asoma por la esquina inferior izquierda, bajo el aviso de cookies, y su cortina se veía entera tapada (el usuario dijo que no tenía animación de entrada).
+- Fotos de las operaciones: E16 + E17 + E18 con los valores de la demo del kit (pedido expresamente: `data-image-move="25"`, `data-zoom="1.35"`, `data-reveal="clip"`; la foto de la derecha de cada fila con `data-delay="0.2"`, como en la demo). Una capa por efecto para que no se pisen: `.op__foto` (E18, recorta y escala su primer `[data-media]`) › `.op__zoom` (`data-media` + E17, escala su hijo) › `.op__mueve` (`data-media` + E16, mueve el `<picture>`). Valores en las constantes de `generar_ciudad.py`. La primera foto de cada ciudad NO lleva cortina de entrada (E18), solo E17 y E16: visible desde el principio, porque tras la portada a pantalla completa parecía que no había nada al bajar (pedido expresamente).
 
 ## Páginas de ciudad
 

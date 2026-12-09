@@ -33,7 +33,6 @@ ENTRE_GRUPOS = 104
 E16_MOVE = "25"
 E17_ZOOM = "1.35"
 E18_RETRASO = "0.2"  # segunda foto de una misma fila
-E18_INICIO_PRIMERA = "top 60%"  # primera foto de la página (el resto, «top 85%» del kit)
 slug = sys.argv[1]
 datos = json.load(open(os.path.join(RAIZ, ".claude/herramientas/datos", f"{slug}.json"), encoding="utf-8"))
 ap = json.load(open(os.path.join(RAIZ, ".claude/herramientas/datos", f"{slug}-apertura.json"), encoding="utf-8"))
@@ -120,14 +119,15 @@ for bi, f in enumerate(datos, 1):
         # E18: la foto de la derecha de una fila entra 0,2 s después
         segunda = any(o2 is not fo and abs(o2["y"] - fo["y"]) < 1 and o2["x"] < fo["x"] for o2, _ in pares)
         retraso = f' data-delay="{E18_RETRASO}"' if segunda else ""
-        # Primera foto de la página: tras la portada a pantalla completa asoma por
-        # la esquina inferior izquierda (bajo el aviso de cookies) y su cortina se
-        # veía entera tapada; arranca algo más arriba para que se vea (pedido)
+        # Primera foto de la página: sin cortina de entrada (E18), visible desde el
+        # principio, porque tras la portada a pantalla completa parecía que no había
+        # nada (pedido expresamente). Mantiene E17 y E16.
+        entrada = ' data-reveal="clip"'
         if bi == 1 and (fo, fi) == pares[0]:
-            retraso += f' data-start="{E18_INICIO_PRIMERA}"'
+            entrada, retraso = "", ""
         if os.path.exists(os.path.join(RAIZ, "img", slug, f"{n}.jpg")):
             foto = f"""        <!-- E18 (cortina) › E17 (zoom) › E16 (desplazamiento): una capa por efecto -->
-        <div class="op__foto" data-reveal="clip"{retraso}>
+        <div class="op__foto"{entrada}{retraso}>
           <div class="op__zoom" data-media data-zoom="{E17_ZOOM}">
             <div class="op__mueve" data-media data-image-move="{E16_MOVE}">
               <picture>
