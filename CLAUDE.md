@@ -32,6 +32,7 @@
 - Escritorio (≥ 1024 px): la maqueta de Figma a 1440 escalada con `--s` (`calc(N * var(--s))`, 1 px de Figma = `--s`, tope a 2560 px de ancho). Las etiquetas pequeñas llevan `max(9px, …)` para no bajar de 9 px.
 - Móvil (< 1024 px): diseño «Responsive» de Figma (402 px de ancho) en px. Las cifras gigantes (160, 101) son SVG exportados de Figma en móvil y texto Playfair en escritorio.
 - Portada y apertura de España miden el 100 % del alto de la pantalla (pedido expresamente; en Figma, 900 en escritorio y 874 en móvil). Textos anclados arriba y cifra gigante abajo. En escritorio usan `--f` = mín(`--s`, 100vh/900): a 1440 × 900 es Figma exacto y en pantallas más bajas todo lo vertical y los tamaños se reducen en proporción para que el «160»/«101» no pisen los textos. En móvil, el bloque de España se ancla a 640 px del fondo (como en Figma) y no sube de 72 px.
+- Espacio entre la carta y el índice reducido a petición (escritorio): la carta pasa de 135 a 104 de relleno inferior y sin alto mínimo; el índice, de 248 a 112 de relleno superior (también en el índice de las ciudades).
 - En móvil, Figma abrevia contenidos (la carta solo trae el primer párrafo y el índice corta la lista con «…»): se muestra el contenido completo de escritorio.
 
 ## Animaciones y efectos de scroll
@@ -50,7 +51,12 @@
 - El pie está en `index.html` y el generador lo copia en todas las ciudades (regenerar si cambia). Sin móvil en Figma: logo, menú y enlaces en filas que se reparten y la frase al ancho de la pantalla (6,42vw, misma proporción que a 1440).
 - E24 (pedido expresamente): `<div class="pila" data-stack data-shade="0.5">` fuera de `<main>` con la última sección y el pie; el pie sube sobre el índice (ciudades) o sobre la apertura de Portugal (portada), que quedan fijos y se oscurecen.
 - «IBERIA RETAIL HIGH STREET» (#cad4de al 6 %): entra letra a letra con E10 (`data-reveal="chars"`, `data-start="top bottom"` por estar al final de la página, `data-stagger="0.03"`) y lleva el foco de luz del lema del pie de Residential V2 (pedidos expresamente): degradado radial recortado al texto que sigue al ratón (suavizado 0,1) y vuelve al centro al salir; en táctil, quieto en el centro. Como SplitText divide la frase en letras, el degradado va en cada letra (`.pie__letra`, `--x`/`--y` por letra, en `js/main.js`); radios menores que en Residential (0,9em / 2,6em) porque aquí las letras son mucho más grandes.
-- Enlaces: «Ir a Savills.es» → savills.es; «Volver arriba» → `#top`; «Política de cookies» y «Protección de datos» → savills.es/footer/proteccion-de-datos-y-cookies.aspx (como en Residential V2). PENDIENTES: «Descargar PDF» y «Configurar cookies» (sin `href`).
+- Enlaces: «Ir a Savills.es» → savills.es; «Volver arriba» → `#top`; «Política de cookies» → `politica-de-cookies.html`; «Configurar cookies» → botón `data-cookie-settings` (abre el aviso); «Protección de datos» → savills.es/footer/proteccion-de-datos-y-cookies.aspx. PENDIENTE: «Descargar PDF» (sin `href`).
+
+### Cookies (adaptado de la web Visión, pedido expresamente)
+
+- La web no instala cookies. Aviso de consentimiento en `js/cookies.js` (cargado en todas las páginas tras `main.js`, misma versión `?v=`): guarda `retail-consent` en localStorage 12 meses; «Rechazar» y «Aceptar» con el mismo peso (AEPD) y segunda capa «Configurar». API `window.RetailConsent` (`get`, `onChange`, `open`): cualquier analítica futura debe cargarse solo con `RetailConsent.get().analytics` y actualizar la política.
+- Página `politica-de-cookies.html` (texto de Visión adaptado a Retail), generada con `python3 -I .claude/herramientas/generar_legal.py`, que toma la cabecera de `madrid.html` y el pie de `index.html`: regenerarla si cambian. Imagen de Retail: aviso azul marino con título en Playfair cursiva y botones papel de esquinas de 4 px.
 
 ### Efectos aplicados en las páginas de ciudad
 

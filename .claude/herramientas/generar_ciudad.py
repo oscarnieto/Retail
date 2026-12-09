@@ -272,6 +272,7 @@ pagina = f"""<!doctype html>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
   <script src="scroll-kit/js/scroll-kit.js"></script>
   <script src="js/main.js?v={ver_js}"></script>
+  <script src="js/cookies.js?v={ver_js}"></script>
 </body>
 </html>
 """
