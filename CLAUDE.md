@@ -60,6 +60,15 @@
 
 ### Efectos aplicados en las páginas de ciudad
 
+- Portada de cada ciudad (pedido expresamente, 9-12-2026), en todas las variantes (con foto, sin foto y hero-v2):
+  - **Cabecera:** baja desde arriba con E13 (`data-reveal="up" data-distance="-60"`).
+  - **Textos y cifras:** suben escalonados con E13 `up`: cifras 0,2 s, marcas 0,3 s y nombre 0,4 s; en la v2, cifras 0,2 s, nombre 0,3 s y marcas 0,4 s. Todos llevan `data-start="top bottom"` para que se vean al cargar aunque queden por debajo del 85 % de la pantalla.
+  - **Nombre:** el E13 va en `.ciudad__capa`, una capa del tamaño de la portada, para no pisar su posición ni el giro de 180° en móvil.
+  - **Foto:** zoom E17 (`.ciudad__fondo`, `.ciudad__recorte` o `.v2__zoom`, de 1 a 1,1 con `data-start="top top"`, para que al cargar se vea como en Figma) › parallax E16 (`.ciudad__mueve` o `.v2__mueve`, `data-image-move="12"`) › `<picture>`. El fondo y el recorte de Madrid llevan las mismas capas y se mueven a la vez.
+  - **Valores:** en las constantes `CABECERA_BAJA`, `HERO_MOVE` y `HERO_ZOOM` de `generar_ciudad.py`.
+  - **Página de cookies:** `generar_legal.py` quita la entrada de la cabecera que copia de Madrid.
+  - **Portada de la landing:** sigue sin efectos.
+
 - Fotos de las operaciones: E16 + E17 + E18 con los valores de la demo del kit (pedido expresamente: `data-image-move="25"`, `data-zoom="1.35"`, `data-reveal="clip"`; la foto de la derecha de cada fila con `data-delay="0.2"`, como en la demo). Una capa por efecto para que no se pisen: `.op__foto` (E18, recorta y escala su primer `[data-media]`) › `.op__zoom` (`data-media` + E17, escala su hijo) › `.op__mueve` (`data-media` + E16, mueve el `<picture>`). Valores en las constantes de `generar_ciudad.py`. La primera foto de cada ciudad NO lleva cortina de entrada (E18), solo E17 y E16: visible desde el principio, porque tras la portada a pantalla completa parecía que no había nada al bajar (pedido expresamente).
 
 ## Páginas de ciudad

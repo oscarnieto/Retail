@@ -16,12 +16,12 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
 
   <!-- CSS del proyecto (diseño) -->
-  <link rel="stylesheet" href="css/estilos.css?v=202612091610">
+  <link rel="stylesheet" href="css/estilos.css?v=202612091700">
   <link rel="icon" href="img/logo-savills.svg" type="image/svg+xml">
 </head>
 <body class="barcelona">
 
-  <header class="cabecera cabecera--tinta cabecera--v2">
+  <header class="cabecera cabecera--tinta cabecera--v2" data-reveal="up" data-distance="-60" data-start="top bottom">
     <a class="cabecera__logo" href="index.html"><img src="img/logo-savills.svg" alt="Savills · volver a la portada" width="64" height="64"></a>
     <p class="cabecera__lugar">IBERIA RETAIL HIGH STREET</p>
     <nav class="cabecera__nav" aria-label="Herramientas">
@@ -37,18 +37,22 @@
     <!-- Barcelona · Apertura (Figma 282-2488 · móvil 282-4407) -->
     <section class="ciudad ciudad--v2">
       <div class="v2__foto">
-        <picture>
-          <source srcset="img/barcelona/hero-1440.avif?v=202612091610 1440w, img/barcelona/hero.avif?v=202612091610 2880w" sizes="100vw" type="image/avif">
-          <img src="img/barcelona/hero.jpg?v=202612091610" srcset="img/barcelona/hero-1440.jpg?v=202612091610 1440w, img/barcelona/hero.jpg?v=202612091610 2880w" sizes="100vw" alt="" width="2880" height="1530" fetchpriority="high">
-        </picture>
-        <div class="v2__datos">
+        <div class="v2__zoom" data-zoom="1" data-to="1.1" data-start="top top">
+          <div class="v2__mueve" data-media data-image-move="12">
+            <picture>
+              <source srcset="img/barcelona/hero-1440.avif?v=202612091700 1440w, img/barcelona/hero.avif?v=202612091700 2880w" sizes="100vw" type="image/avif">
+              <img src="img/barcelona/hero.jpg?v=202612091700" srcset="img/barcelona/hero-1440.jpg?v=202612091700 1440w, img/barcelona/hero.jpg?v=202612091700 2880w" sizes="100vw" alt="" width="2880" height="1530" fetchpriority="high">
+            </picture>
+          </div>
+        </div>
+        <div class="v2__datos" data-reveal="up" data-delay="0.2" data-start="top bottom">
           <div class="v2__dato"><p class="v2__etiqueta">Operaciones</p><p class="v2__cifra">24</p></div>
           <span class="v2__linea" aria-hidden="true"></span>
           <div class="v2__dato"><p class="v2__etiqueta">Superficie</p><p class="v2__cifra">19.455 m²</p></div>
         </div>
       </div>
-      <h1 class="v2__nombre">Barcelona</h1>
-      <p class="v2__marcas">Brandy Melville · Orange · Telefónica · Cortefiel · Snipes · Tissot · Swarovski · Levi’s · New Era · Dan John · IZIPIZI · Natura · Rivera · Marella · Vicio · Pasture · Aldi · Ametller Origen · Bauhaus · On Air · Party Fiesta · Tapa Tapa · 365 Obrador · Racine.</p>
+      <h1 class="v2__nombre" data-reveal="up" data-delay="0.3" data-start="top bottom">Barcelona</h1>
+      <p class="v2__marcas" data-reveal="up" data-delay="0.4" data-start="top bottom">Brandy Melville · Orange · Telefónica · Cortefiel · Snipes · Tissot · Swarovski · Levi’s · New Era · Dan John · IZIPIZI · Natura · Rivera · Marella · Vicio · Pasture · Aldi · Ametller Origen · Bauhaus · On Air · Party Fiesta · Tapa Tapa · 365 Obrador · Racine.</p>
 
     </section>
 
@@ -60,8 +64,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/barcelona/01.avif?v=202612091610" type="image/avif">
-                <img src="img/barcelona/01.jpg?v=202612091610" alt="Brandy Melville, Paseo de Gracia 55" width="1392" height="1260" loading="lazy">
+                <source srcset="img/barcelona/01.avif?v=202612091700" type="image/avif">
+                <img src="img/barcelona/01.jpg?v=202612091700" alt="Brandy Melville, Paseo de Gracia 55" width="1392" height="1260" loading="lazy">
               </picture>
             </div>
           </div>
@@ -82,8 +86,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/barcelona/02.avif?v=202612091610" type="image/avif">
-                <img src="img/barcelona/02.jpg?v=202612091610" alt="Orange, Portal del Ángel 36" width="1600" height="1248" loading="lazy">
+                <source srcset="img/barcelona/02.avif?v=202612091700" type="image/avif">
+                <img src="img/barcelona/02.jpg?v=202612091700" alt="Orange, Portal del Ángel 36" width="1600" height="1248" loading="lazy">
               </picture>
             </div>
           </div>
@@ -104,8 +108,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/barcelona/03.avif?v=202612091610" type="image/avif">
-                <img src="img/barcelona/03.jpg?v=202612091610" alt="Telefónica, Plaza Catalunya 9" width="1600" height="1200" loading="lazy">
+                <source srcset="img/barcelona/03.avif?v=202612091700" type="image/avif">
+                <img src="img/barcelona/03.jpg?v=202612091700" alt="Telefónica, Plaza Catalunya 9" width="1600" height="1200" loading="lazy">
               </picture>
             </div>
           </div>
@@ -126,8 +130,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/barcelona/04.avif?v=202612091610" type="image/avif">
-                <img src="img/barcelona/04.jpg?v=202612091610" alt="Cortefiel, Portal del Ángel 38" width="1392" height="1260" loading="lazy">
+                <source srcset="img/barcelona/04.avif?v=202612091700" type="image/avif">
+                <img src="img/barcelona/04.jpg?v=202612091700" alt="Cortefiel, Portal del Ángel 38" width="1392" height="1260" loading="lazy">
               </picture>
             </div>
           </div>
@@ -148,8 +152,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/barcelona/05.avif?v=202612091610" type="image/avif">
-                <img src="img/barcelona/05.jpg?v=202612091610" alt="Snipes, La Rambla 120" width="1600" height="1248" loading="lazy">
+                <source srcset="img/barcelona/05.avif?v=202612091700" type="image/avif">
+                <img src="img/barcelona/05.jpg?v=202612091700" alt="Snipes, La Rambla 120" width="1600" height="1248" loading="lazy">
               </picture>
             </div>
           </div>
@@ -170,8 +174,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/barcelona/06.avif?v=202612091610" type="image/avif">
-                <img src="img/barcelona/06.jpg?v=202612091610" alt="Tissot, Paseo de Gracia 6" width="1600" height="1200" loading="lazy">
+                <source srcset="img/barcelona/06.avif?v=202612091700" type="image/avif">
+                <img src="img/barcelona/06.jpg?v=202612091700" alt="Tissot, Paseo de Gracia 6" width="1600" height="1200" loading="lazy">
               </picture>
             </div>
           </div>
@@ -192,8 +196,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/barcelona/07.avif?v=202612091610" type="image/avif">
-                <img src="img/barcelona/07.jpg?v=202612091610" alt="Swarovski, Portal del Ángel 23" width="1184" height="1360" loading="lazy">
+                <source srcset="img/barcelona/07.avif?v=202612091700" type="image/avif">
+                <img src="img/barcelona/07.jpg?v=202612091700" alt="Swarovski, Portal del Ángel 23" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
@@ -211,8 +215,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/barcelona/08.avif?v=202612091610" type="image/avif">
-                <img src="img/barcelona/08.jpg?v=202612091610" alt="Levi’s, Portal del Ángel 23" width="1184" height="1360" loading="lazy">
+                <source srcset="img/barcelona/08.avif?v=202612091700" type="image/avif">
+                <img src="img/barcelona/08.jpg?v=202612091700" alt="Levi’s, Portal del Ángel 23" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
@@ -233,8 +237,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/barcelona/09.avif?v=202612091610" type="image/avif">
-                <img src="img/barcelona/09.jpg?v=202612091610" alt="New Era, Portal del Ángel 36" width="1184" height="1360" loading="lazy">
+                <source srcset="img/barcelona/09.avif?v=202612091700" type="image/avif">
+                <img src="img/barcelona/09.jpg?v=202612091700" alt="New Era, Portal del Ángel 36" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
@@ -252,8 +256,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/barcelona/10.avif?v=202612091610" type="image/avif">
-                <img src="img/barcelona/10.jpg?v=202612091610" alt="Dan John, Portal del Ángel 16" width="1184" height="1360" loading="lazy">
+                <source srcset="img/barcelona/10.avif?v=202612091700" type="image/avif">
+                <img src="img/barcelona/10.jpg?v=202612091700" alt="Dan John, Portal del Ángel 16" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
@@ -274,8 +278,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/barcelona/11.avif?v=202612091610" type="image/avif">
-                <img src="img/barcelona/11.jpg?v=202612091610" alt="IZIPIZI, Portal del Ángel 7" width="1184" height="1360" loading="lazy">
+                <source srcset="img/barcelona/11.avif?v=202612091700" type="image/avif">
+                <img src="img/barcelona/11.jpg?v=202612091700" alt="IZIPIZI, Portal del Ángel 7" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
@@ -293,8 +297,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/barcelona/12.avif?v=202612091610" type="image/avif">
-                <img src="img/barcelona/12.jpg?v=202612091610" alt="Natura, Pelayo 42" width="1184" height="1360" loading="lazy">
+                <source srcset="img/barcelona/12.avif?v=202612091700" type="image/avif">
+                <img src="img/barcelona/12.jpg?v=202612091700" alt="Natura, Pelayo 42" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
@@ -315,8 +319,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/barcelona/13.avif?v=202612091610" type="image/avif">
-                <img src="img/barcelona/13.jpg?v=202612091610" alt="Rivera, Francesc Macià 2" width="1184" height="1360" loading="lazy">
+                <source srcset="img/barcelona/13.avif?v=202612091700" type="image/avif">
+                <img src="img/barcelona/13.jpg?v=202612091700" alt="Rivera, Francesc Macià 2" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
@@ -334,8 +338,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/barcelona/14.avif?v=202612091610" type="image/avif">
-                <img src="img/barcelona/14.jpg?v=202612091610" alt="Marella, Rambla de Catalunya 114" width="1184" height="1360" loading="lazy">
+                <source srcset="img/barcelona/14.avif?v=202612091700" type="image/avif">
+                <img src="img/barcelona/14.jpg?v=202612091700" alt="Marella, Rambla de Catalunya 114" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
@@ -356,8 +360,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/barcelona/15.avif?v=202612091610" type="image/avif">
-                <img src="img/barcelona/15.jpg?v=202612091610" alt="Vicio, Pelayo 1" width="1184" height="1360" loading="lazy">
+                <source srcset="img/barcelona/15.avif?v=202612091700" type="image/avif">
+                <img src="img/barcelona/15.jpg?v=202612091700" alt="Vicio, Pelayo 1" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
@@ -375,8 +379,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/barcelona/16.avif?v=202612091610" type="image/avif">
-                <img src="img/barcelona/16.jpg?v=202612091610" alt="Pasture, Aragón 283" width="1184" height="1360" loading="lazy">
+                <source srcset="img/barcelona/16.avif?v=202612091700" type="image/avif">
+                <img src="img/barcelona/16.jpg?v=202612091700" alt="Pasture, Aragón 283" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
@@ -397,8 +401,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/barcelona/17.avif?v=202612091610" type="image/avif">
-                <img src="img/barcelona/17.jpg?v=202612091610" alt="Aldi, Rosselló 188" width="768" height="640" loading="lazy">
+                <source srcset="img/barcelona/17.avif?v=202612091700" type="image/avif">
+                <img src="img/barcelona/17.jpg?v=202612091700" alt="Aldi, Rosselló 188" width="768" height="640" loading="lazy">
               </picture>
             </div>
           </div>
@@ -416,8 +420,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/barcelona/18.avif?v=202612091610" type="image/avif">
-                <img src="img/barcelona/18.jpg?v=202612091610" alt="Ametller Origen, Via Laietana 36" width="768" height="640" loading="lazy">
+                <source srcset="img/barcelona/18.avif?v=202612091700" type="image/avif">
+                <img src="img/barcelona/18.jpg?v=202612091700" alt="Ametller Origen, Via Laietana 36" width="768" height="640" loading="lazy">
               </picture>
             </div>
           </div>
@@ -435,8 +439,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/barcelona/19.avif?v=202612091610" type="image/avif">
-                <img src="img/barcelona/19.jpg?v=202612091610" alt="Bauhaus, Meridiana 350" width="768" height="640" loading="lazy">
+                <source srcset="img/barcelona/19.avif?v=202612091700" type="image/avif">
+                <img src="img/barcelona/19.jpg?v=202612091700" alt="Bauhaus, Meridiana 350" width="768" height="640" loading="lazy">
               </picture>
             </div>
           </div>
@@ -454,8 +458,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/barcelona/20.avif?v=202612091610" type="image/avif">
-                <img src="img/barcelona/20.jpg?v=202612091610" alt="On Air, Via Laietana 53" width="768" height="640" loading="lazy">
+                <source srcset="img/barcelona/20.avif?v=202612091700" type="image/avif">
+                <img src="img/barcelona/20.jpg?v=202612091700" alt="On Air, Via Laietana 53" width="768" height="640" loading="lazy">
               </picture>
             </div>
           </div>
@@ -476,8 +480,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/barcelona/21.avif?v=202612091610" type="image/avif">
-                <img src="img/barcelona/21.jpg?v=202612091610" alt="Party Fiesta, Córcega 302" width="768" height="640" loading="lazy">
+                <source srcset="img/barcelona/21.avif?v=202612091700" type="image/avif">
+                <img src="img/barcelona/21.jpg?v=202612091700" alt="Party Fiesta, Córcega 302" width="768" height="640" loading="lazy">
               </picture>
             </div>
           </div>
@@ -495,8 +499,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/barcelona/22.avif?v=202612091610" type="image/avif">
-                <img src="img/barcelona/22.jpg?v=202612091610" alt="Tapa Tapa, Ferran 38" width="768" height="640" loading="lazy">
+                <source srcset="img/barcelona/22.avif?v=202612091700" type="image/avif">
+                <img src="img/barcelona/22.jpg?v=202612091700" alt="Tapa Tapa, Ferran 38" width="768" height="640" loading="lazy">
               </picture>
             </div>
           </div>
@@ -514,8 +518,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/barcelona/23.avif?v=202612091610" type="image/avif">
-                <img src="img/barcelona/23.jpg?v=202612091610" alt="365 Obrador, Pº Zona Franca 182" width="768" height="640" loading="lazy">
+                <source srcset="img/barcelona/23.avif?v=202612091700" type="image/avif">
+                <img src="img/barcelona/23.jpg?v=202612091700" alt="365 Obrador, Pº Zona Franca 182" width="768" height="640" loading="lazy">
               </picture>
             </div>
           </div>
@@ -533,8 +537,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/barcelona/24.avif?v=202612091610" type="image/avif">
-                <img src="img/barcelona/24.jpg?v=202612091610" alt="Racine, Diputació 260" width="768" height="640" loading="lazy">
+                <source srcset="img/barcelona/24.avif?v=202612091700" type="image/avif">
+                <img src="img/barcelona/24.jpg?v=202612091700" alt="Racine, Diputació 260" width="768" height="640" loading="lazy">
               </picture>
             </div>
           </div>

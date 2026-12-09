@@ -33,6 +33,29 @@ ENTRE_GRUPOS = 104
 E16_MOVE = "25"
 E17_ZOOM = "1.35"
 E18_RETRASO = "0.2"  # segunda foto de una misma fila
+
+# Efectos de la portada de cada ciudad (pedidos expresamente, 9-12-2026):
+# la cabecera baja desde arriba (E13 «up» con recorrido negativo), textos y
+# cifras suben escalonados (E13 «up») y la foto lleva parallax suave (E16) y
+# zoom al hacer scroll (E17 de 1 a HERO_ZOOM desde arriba del todo, para que
+# al cargar la foto se vea a su tamaño, como en Figma).
+CABECERA_BAJA = "-60"
+HERO_MOVE = "12"
+HERO_ZOOM = "1.1"
+# data-start="top bottom": todo lo de la portada está a la vista al cargar, y
+# lo que queda por debajo del 85 % de la pantalla no entraría hasta hacer scroll
+def sube(retraso):
+    return f' data-reveal="up" data-delay="{retraso}" data-start="top bottom"'
+def foto_hero(clase, picture, sangria=6):
+    """Capas de la foto de portada: zoom (E17) › parallax (E16) › picture."""
+    s = " " * sangria
+    picture = "\n".join(s + "    " + l.strip() if i in (0, 3) else s + "      " + l.strip()
+                         for i, l in enumerate(picture.strip().splitlines()))
+    return (f'<div class="{clase}" data-zoom="1" data-to="{HERO_ZOOM}" data-start="top top">\n'
+            f'{s}  <div class="{clase.split("__")[0]}__mueve" data-media data-image-move="{HERO_MOVE}">\n'
+            f'{picture}\n'
+            f'{s}  </div>\n'
+            f'{s}</div>')
 slug = sys.argv[1]
 datos = json.load(open(os.path.join(RAIZ, ".claude/herramientas/datos", f"{slug}.json"), encoding="utf-8"))
 ap = json.load(open(os.path.join(RAIZ, ".claude/herramientas/datos", f"{slug}-apertura.json"), encoding="utf-8"))
@@ -172,11 +195,11 @@ indice_html = indice_html.replace(activa, f'<a class="fila fila--activa" href="{
 m = re.search(r"    <!-- Pie \(Figma.*?</footer>", index, re.S)
 pie_html = m.group(0).replace("Se copia tal cual en las páginas de ciudad", "Copia del de index.html; generado", 1)
 
-apertura_resto = f"""      <div class="ciudad__datos">
+apertura_resto = f"""      <div class="ciudad__datos"{sube("0.2")}>
         <div class="ciudad__dato"><p class="ciudad__etiqueta">Operaciones</p><p class="ciudad__cifra">{e(ap['operaciones'])}</p></div>
         <div class="ciudad__dato"><p class="ciudad__etiqueta">Superficie</p><p class="ciudad__cifra">{e(ap['superficie'])}</p></div>
       </div>
-      <p class="ciudad__marcas">{e(ap['marcas'])}</p>
+      <p class="ciudad__marcas"{sube("0.3")}>{e(ap['marcas'])}</p>
     </section>"""
 clase_cabecera = "cabecera cabecera--tinta"
 if ap.get("hero") == "v2":
@@ -186,37 +209,37 @@ if ap.get("hero") == "v2":
     hw, hh = ap.get("hero_img", [2880, 1530])
     apertura_fotos = f"""    <section class="ciudad ciudad--v2">
       <div class="v2__foto">
-        <picture>
-          <source srcset="img/{slug}/hero-1440.avif?v={ver_css} 1440w, img/{slug}/hero.avif?v={ver_css} {hw}w" sizes="100vw" type="image/avif">
-          <img src="img/{slug}/hero.jpg?v={ver_css}" srcset="img/{slug}/hero-1440.jpg?v={ver_css} 1440w, img/{slug}/hero.jpg?v={ver_css} {hw}w" sizes="100vw" alt="" width="{hw}" height="{hh}" fetchpriority="high">
-        </picture>
-        <div class="v2__datos">
+        {foto_hero("v2__zoom", f'''          <picture>
+            <source srcset="img/{slug}/hero-1440.avif?v={ver_css} 1440w, img/{slug}/hero.avif?v={ver_css} {hw}w" sizes="100vw" type="image/avif">
+            <img src="img/{slug}/hero.jpg?v={ver_css}" srcset="img/{slug}/hero-1440.jpg?v={ver_css} 1440w, img/{slug}/hero.jpg?v={ver_css} {hw}w" sizes="100vw" alt="" width="{hw}" height="{hh}" fetchpriority="high">
+          </picture>''', 8)}
+        <div class="v2__datos"{sube("0.2")}>
           <div class="v2__dato"><p class="v2__etiqueta">Operaciones</p><p class="v2__cifra">{e(ap['operaciones'])}</p></div>
           <span class="v2__linea" aria-hidden="true"></span>
           <div class="v2__dato"><p class="v2__etiqueta">Superficie</p><p class="v2__cifra">{e(ap['superficie'])}</p></div>
         </div>
       </div>
-      <h1 class="v2__nombre">{e(ap['nombre'])}</h1>
-      <p class="v2__marcas">{e(ap['marcas'])}</p>
+      <h1 class="v2__nombre"{sube("0.3")}>{e(ap['nombre'])}</h1>
+      <p class="v2__marcas"{sube("0.4")}>{e(ap['marcas'])}</p>
 """
     apertura_resto = "    </section>"
 elif ap.get("fondo", True):
     apertura_fotos = f"""    <section class="ciudad">
-      <picture class="ciudad__fondo">
-        <source srcset="img/{slug}/fondo.avif" type="image/avif">
-        <img src="img/{slug}/fondo.jpg" alt="" width="3504" height="2476" fetchpriority="high">
-      </picture>
-      <h1 class="ciudad__nombre">{e(ap['nombre'])}</h1>
-      <picture class="ciudad__recorte">
-        <source srcset="img/{slug}/recorte.avif" type="image/avif">
-        <img src="img/{slug}/recorte.png" alt="" width="1752" height="1238">
-      </picture>"""
+      {foto_hero("ciudad__fondo", f'''          <picture>
+            <source srcset="img/{slug}/fondo.avif" type="image/avif">
+            <img src="img/{slug}/fondo.jpg" alt="" width="3504" height="2476" fetchpriority="high">
+          </picture>''')}
+      <div class="ciudad__capa"{sube("0.4")}><h1 class="ciudad__nombre">{e(ap['nombre'])}</h1></div>
+      {foto_hero("ciudad__recorte", f'''          <picture>
+            <source srcset="img/{slug}/recorte.avif" type="image/avif">
+            <img src="img/{slug}/recorte.png" alt="" width="1752" height="1238">
+          </picture>''')}"""
 else:
     # Sin foto todavía: fondo de color sólido (pedido expresamente), el gris
     # del rectángulo de Figma, hasta que llegue la foto y el recorte
     apertura_fotos = f"""    <section class="ciudad ciudad--sin-foto">
       <!-- PENDIENTE: foto de apertura y recorte del edificio (PNG con transparencia) -->
-      <h1 class="ciudad__nombre">{e(ap['nombre'])}</h1>"""
+      <div class="ciudad__capa"{sube("0.4")}><h1 class="ciudad__nombre">{e(ap['nombre'])}</h1></div>"""
 
 pagina = f"""<!doctype html>
 <html lang="es" data-sk-no-smooth>
@@ -241,7 +264,7 @@ pagina = f"""<!doctype html>
 </head>
 <body class="{slug}">
 
-  <header class="{clase_cabecera}">
+  <header class="{clase_cabecera}" data-reveal="up" data-distance="{CABECERA_BAJA}" data-start="top bottom">
     <a class="cabecera__logo" href="index.html"><img src="img/logo-savills.svg" alt="Savills · volver a la portada" width="64" height="64"></a>
     <p class="cabecera__lugar">IBERIA RETAIL HIGH STREET</p>
     <nav class="cabecera__nav" aria-label="Herramientas">

@@ -474,6 +474,14 @@ picture { display: block; }
 }
 .ciudad__fondo img,
 .ciudad__recorte img { width: 100%; height: 100%; object-fit: cover; }
+/* Capas de la foto de portada (E17 › E16, como las fotos de las operaciones):
+   sin transform propio sobre ellas. La foto llena su marco también sin JS. */
+.ciudad__mueve,
+.v2__mueve { width: 100%; height: 100%; }
+:where(.ciudad__mueve, .v2__mueve) > picture { display: block; height: 100%; }
+/* El nombre entra con E13 en una capa del tamaño de la portada: así su
+   posición y su giro (en móvil) no cambian */
+.ciudad__capa { position: absolute; inset: 0; }
 /* Nombre girado 90° a la izquierda: se lee de abajo arriba, detrás del recorte */
 .ciudad__nombre {
   position: absolute;
@@ -596,8 +604,8 @@ picture { display: block; }
   background: var(--papel);
 }
 .v2__foto { position: relative; flex: 1 1 auto; min-height: 200px; }
-.v2__foto picture,
-.v2__foto img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.v2__zoom { position: absolute; inset: 0; }
+.v2__foto img { width: 100%; height: 100%; }
 /* Anclada arriba: en pantallas anchas la foto se recorta en vertical y, si
    va centrada, se corta la torre Glòries (pedido expresamente) */
 .v2__foto img { object-fit: cover; object-position: 50% 0%; }
