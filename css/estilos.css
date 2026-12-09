@@ -637,6 +637,63 @@ picture { display: block; }
   color: #000;
 }
 
+/* ---------- Pie (Figma 296-6061, 1440 × 335; sin móvil en Figma) ---------- */
+.pie {
+  position: relative;
+  overflow: clip;
+  padding: 0 22px;
+  background: var(--tinta);
+  color: var(--cifra-clara);
+}
+.pie__logo { display: block; width: 56px; height: 56px; }
+.pie__menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 30px;
+  margin-top: 28px;
+  font: 400 12.5px/1.15 var(--sans);
+}
+.pie__menu a { color: var(--cifra-clara); text-decoration: none; }
+.pie__menu a:not([href]) { cursor: default; }
+.pie__menu .pie__savills { font-weight: 600; color: #ffdf07; }
+.pie__legal {
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 0.5px solid rgb(255 255 255 / 0.4);
+  font: 400 9.5px/1.15 var(--sans);
+  color: var(--blanco);
+}
+.pie__legal p + p { margin-top: 1.15em; } /* línea en blanco entre párrafos, como en Figma */
+.pie__enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 29px;
+  margin-top: 16px;
+  font: 400 9.5px/1.15 var(--sans);
+}
+.pie__enlaces a { color: var(--cifra-clara); text-decoration: underline; }
+.pie__enlaces a:not([href]) { cursor: default; }
+/* Frase grande: #cad4de al 6 %, cortada por abajo como en Figma */
+.pie__marca {
+  margin: 24px -22px -0.22em;
+  font: 600 6.42vw/1.15 var(--sans);
+  letter-spacing: 0.05em;
+  text-align: center;
+  white-space: nowrap;
+  color: rgb(202 212 222 / 0.06);
+}
+/* Foco de luz (como el lema del pie de Residential V2): cada letra lleva el
+   mismo degradado radial, centrado en el ratón (--x, --y por letra, en js/main.js) */
+.pie__letra {
+  background: radial-gradient(circle at var(--x, -999px) var(--y, -999px),
+    rgb(239 232 227 / 0.95) 0,
+    rgb(230 219 211 / 0.4) 0.9em,
+    rgb(202 212 222 / 0.06) 2.6em); /* radios menores que en Residential V2: aquí las letras son mucho más grandes */
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
 /* Hueco de foto sin imagen (Lisboa, Oporto…): en Figma, rectángulo blanco */
 .op__foto--vacia { background: var(--blanco); }
 
@@ -699,6 +756,43 @@ a.fila { color: inherit; text-decoration: none; }
   .cabecera--v2 .cabecera__logo img { width: calc(72 * var(--s)); height: calc(73 * var(--s)); }
   .cabecera--v2 .cabecera__lugar { margin: calc(23.1 * var(--s)) calc(48 * var(--s)) 0 auto; font-weight: 600; }
   .cabecera--v2 .cabecera__nav { margin-top: calc(21 * var(--s)); }
+
+  /* Pie 1440 × 335: posiciones de Figma (en --s) */
+  .pie { height: calc(335 * var(--s)); padding: 0; }
+  .pie__logo { position: absolute; left: calc(112 * var(--s)); top: 0; width: calc(72 * var(--s)); height: calc(73 * var(--s)); }
+  .pie__menu {
+    position: absolute;
+    right: calc(112 * var(--s));
+    top: calc(54 * var(--s));
+    margin: 0;
+    gap: calc(30 * var(--s));
+    font-size: max(9px, calc(12.5 * var(--s)));
+  }
+  .pie__legal {
+    position: absolute;
+    left: calc(110.5 * var(--s));
+    top: calc(100.8 * var(--s));
+    width: calc(1217.5 * var(--s));
+    margin: 0;
+    padding: calc(18.3 * var(--s)) 0 0 calc(1.5 * var(--s));
+    font-size: max(8px, calc(9.5 * var(--s)));
+  }
+  .pie__enlaces {
+    position: absolute;
+    left: calc(110.5 * var(--s));
+    top: calc(212.3 * var(--s));
+    margin: 0;
+    gap: calc(29 * var(--s));
+    font-size: max(8px, calc(9.5 * var(--s)));
+  }
+  .pie__marca {
+    position: absolute;
+    left: calc(-12.5 * var(--s));
+    top: calc(249 * var(--s));
+    width: calc(1464 * var(--s));
+    margin: 0;
+    font-size: calc(92.5 * var(--s));
+  }
 
   .cabecera__lugar {
     display: block;

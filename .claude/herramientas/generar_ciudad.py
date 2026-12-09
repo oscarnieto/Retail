@@ -162,6 +162,10 @@ activa = f'<a class="fila" href="{slug}.html">'
 assert indice_html.count(activa) == 1, f"no está {slug} en el índice"
 indice_html = indice_html.replace(activa, f'<a class="fila fila--activa" href="{slug}.html" aria-current="page">')
 
+# Pie: el mismo de index.html (pedido expresamente; Figma 296-6061)
+m = re.search(r"    <!-- Pie \(Figma.*?</footer>", index, re.S)
+pie_html = m.group(0).replace("Se copia tal cual en las páginas de ciudad", "Copia del de index.html; generado", 1)
+
 apertura_resto = f"""      <div class="ciudad__datos">
         <div class="ciudad__dato"><p class="ciudad__etiqueta">Operaciones</p><p class="ciudad__cifra">{e(ap['operaciones'])}</p></div>
         <div class="ciudad__dato"><p class="ciudad__etiqueta">Superficie</p><p class="ciudad__cifra">{e(ap['superficie'])}</p></div>
@@ -250,9 +254,16 @@ pagina = f"""<!doctype html>
 
 {chr(10).join(bloques_html)}
 
+  </main>
+
+  <!-- E24: el pie sube por encima del índice, que queda fijo y se oscurece -->
+  <div class="pila" data-stack data-shade="0.5">
+
 {indice_html}
 
-  </main>
+{pie_html}
+
+  </div>
 
   <!-- ScrollKit: librerías al final, en este orden -->
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>

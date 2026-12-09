@@ -45,6 +45,13 @@
 - Efectos que no estén en el kit solo si se piden expresamente; anotarlos aquí.
 - La landing va sin efectos (maqueta fiel a Figma). El smooth scroll (E01) está desactivado con `data-sk-no-smooth` en `<html>` hasta que se pida.
 
+### Pie (Figma 296-6061)
+
+- El pie está en `index.html` y el generador lo copia en todas las ciudades (regenerar si cambia). Sin móvil en Figma: logo, menú y enlaces en filas que se reparten y la frase al ancho de la pantalla (6,42vw, misma proporción que a 1440).
+- E24 (pedido expresamente): `<div class="pila" data-stack data-shade="0.5">` fuera de `<main>` con la última sección y el pie; el pie sube sobre el índice (ciudades) o sobre la apertura de Portugal (portada), que quedan fijos y se oscurecen.
+- «IBERIA RETAIL HIGH STREET» (#cad4de al 6 %): entra letra a letra con E10 (`data-reveal="chars"`, `data-start="top bottom"` por estar al final de la página, `data-stagger="0.03"`) y lleva el foco de luz del lema del pie de Residential V2 (pedidos expresamente): degradado radial recortado al texto que sigue al ratón (suavizado 0,1) y vuelve al centro al salir; en táctil, quieto en el centro. Como SplitText divide la frase en letras, el degradado va en cada letra (`.pie__letra`, `--x`/`--y` por letra, en `js/main.js`); radios menores que en Residential (0,9em / 2,6em) porque aquí las letras son mucho más grandes.
+- Enlaces: «Ir a Savills.es» → savills.es; «Volver arriba» → `#top`; «Política de cookies» y «Protección de datos» → savills.es/footer/proteccion-de-datos-y-cookies.aspx (como en Residential V2). PENDIENTES: «Descargar PDF» y «Configurar cookies» (sin `href`).
+
 ### Efectos aplicados en las páginas de ciudad
 
 - Fotos de las operaciones: E16 + E17 + E18 con los valores de la demo del kit (pedido expresamente: `data-image-move="25"`, `data-zoom="1.35"`, `data-reveal="clip"`; la foto de la derecha de cada fila con `data-delay="0.2"`, como en la demo). Una capa por efecto para que no se pisen: `.op__foto` (E18, recorta y escala su primer `[data-media]`) › `.op__zoom` (`data-media` + E17, escala su hijo) › `.op__mueve` (`data-media` + E16, mueve el `<picture>`). Valores en las constantes de `generar_ciudad.py`.
