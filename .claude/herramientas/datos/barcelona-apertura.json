@@ -6,5 +6,11 @@
   "superficie": "19.455 m²",
   "marcas": "Brandy Melville · Orange · Telefónica · Cortefiel · Snipes · Tissot · Swarovski · Levi’s · New Era · Dan John · IZIPIZI · Natura · Rivera · Marella · Vicio · Pasture · Aldi · Ametller Origen · Bauhaus · On Air · Party Fiesta · Tapa Tapa · 365 Obrador · Racine.",
   "figma": "282-2488",
-  "fondo": false
+  "fondo": false,
+  "hero": "v2",
+  "hero_img": [
+    2880,
+    1530
+  ],
+  "hero_figma": "292-5996"
 }

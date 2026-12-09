@@ -66,6 +66,7 @@ else:
     nm_px, nm_ancho, nm_alto = NOMBRE_PX * k, NOMBRE_PX * k * 1.1, 1216 * k
 css = [f"/* >>> {slug} (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */",
        f".{slug} .ciudad__nombre {{ font-size: {num(nm_px)}px; width: {num(nm_ancho)}px; height: {num(nm_alto)}px; }}",
+       f".{slug} .v2__nombre {{ --np: {num(NOMBRE_PX)}; }}",
        "@media (min-width: 1024px) {",
        f"  .{slug} .ciudad__nombre {{ font-size: calc({num(NOMBRE_PX)} * var(--f)); width: auto; height: auto; }}"]
 
@@ -161,7 +162,35 @@ activa = f'<a class="fila" href="{slug}.html">'
 assert indice_html.count(activa) == 1, f"no está {slug} en el índice"
 indice_html = indice_html.replace(activa, f'<a class="fila fila--activa" href="{slug}.html" aria-current="page">')
 
-if ap.get("fondo", True):
+apertura_resto = f"""      <div class="ciudad__datos">
+        <div class="ciudad__dato"><p class="ciudad__etiqueta">Operaciones</p><p class="ciudad__cifra">{e(ap['operaciones'])}</p></div>
+        <div class="ciudad__dato"><p class="ciudad__etiqueta">Superficie</p><p class="ciudad__cifra">{e(ap['superficie'])}</p></div>
+      </div>
+      <p class="ciudad__marcas">{e(ap['marcas'])}</p>
+    </section>"""
+clase_cabecera = "cabecera cabecera--tinta"
+if ap.get("hero") == "v2":
+    # Portada «hero-v2» (Figma 292-5996, de prueba en Barcelona): foto arriba a
+    # todo lo ancho, cifras en una caja sobre la foto, nombre y marcas debajo
+    clase_cabecera += " cabecera--v2"
+    hw, hh = ap.get("hero_img", [2880, 1530])
+    apertura_fotos = f"""    <section class="ciudad ciudad--v2">
+      <div class="v2__foto">
+        <picture>
+          <source srcset="img/{slug}/hero-1440.avif?v={ver_css} 1440w, img/{slug}/hero.avif?v={ver_css} {hw}w" sizes="100vw" type="image/avif">
+          <img src="img/{slug}/hero.jpg?v={ver_css}" srcset="img/{slug}/hero-1440.jpg?v={ver_css} 1440w, img/{slug}/hero.jpg?v={ver_css} {hw}w" sizes="100vw" alt="" width="{hw}" height="{hh}" fetchpriority="high">
+        </picture>
+        <div class="v2__datos">
+          <div class="v2__dato"><p class="v2__etiqueta">Operaciones</p><p class="v2__cifra">{e(ap['operaciones'])}</p></div>
+          <span class="v2__linea" aria-hidden="true"></span>
+          <div class="v2__dato"><p class="v2__etiqueta">Superficie</p><p class="v2__cifra">{e(ap['superficie'])}</p></div>
+        </div>
+      </div>
+      <h1 class="v2__nombre">{e(ap['nombre'])}</h1>
+      <p class="v2__marcas">{e(ap['marcas'])}</p>
+"""
+    apertura_resto = "    </section>"
+elif ap.get("fondo", True):
     apertura_fotos = f"""    <section class="ciudad">
       <picture class="ciudad__fondo">
         <source srcset="img/{slug}/fondo.avif" type="image/avif">
@@ -194,7 +223,7 @@ pagina = f"""<!doctype html>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
 
   <!-- CSS del proyecto (diseño) -->
   <link rel="stylesheet" href="css/estilos.css?v={ver_css}">
@@ -202,7 +231,7 @@ pagina = f"""<!doctype html>
 </head>
 <body class="{slug}">
 
-  <header class="cabecera cabecera--tinta">
+  <header class="{clase_cabecera}">
     <a class="cabecera__logo" href="index.html"><img src="img/logo-savills.svg" alt="Savills · volver a la portada" width="64" height="64"></a>
     <p class="cabecera__lugar">IBERIA RETAIL HIGH STREET</p>
     <nav class="cabecera__nav" aria-label="Herramientas">
@@ -217,12 +246,7 @@ pagina = f"""<!doctype html>
 
     <!-- {e(ap['nombre'])} · Apertura (Figma {ap['figma']} · móvil 282-4407) -->
 {apertura_fotos}
-      <div class="ciudad__datos">
-        <div class="ciudad__dato"><p class="ciudad__etiqueta">Operaciones</p><p class="ciudad__cifra">{e(ap['operaciones'])}</p></div>
-        <div class="ciudad__dato"><p class="ciudad__etiqueta">Superficie</p><p class="ciudad__cifra">{e(ap['superficie'])}</p></div>
-      </div>
-      <p class="ciudad__marcas">{e(ap['marcas'])}</p>
-    </section>
+{apertura_resto}
 
 {chr(10).join(bloques_html)}
 
