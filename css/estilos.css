@@ -295,7 +295,11 @@ picture { display: block; }
   /* Portada y apertura: 100 % del alto de la pantalla. --f es la escala de
      Figma limitada por el alto (900 de Figma = alto de pantalla) para que la
      composición no se monte en pantallas bajas. Lo horizontal sigue a --s. */
-  .portada, .apertura { --f: min(var(--s), calc(100vh / 900)); }
+  .portada { --f: min(var(--s), calc(100vh / 900)); }
+  /* Aperturas de país: frames nuevos de Figma (España 296-6091, 1440 × 781;
+     Portugal 296-6099, 1440 × 785), al 100 % del alto como todas las portadas */
+  .apertura { --f: min(var(--s), calc(100vh / 781)); }
+  .apertura--portugal { --f: min(var(--s), calc(100vh / 785)); }
 
   /* Portada 1440 × 900 */
   .portada__velo,
@@ -409,7 +413,7 @@ picture { display: block; }
   /* Apertura · España 1440 × 900 */
   .apertura__parte {
     left: calc(216 * var(--s));
-    top: calc(151 * var(--f));
+    top: calc(33.9 * var(--f)); /* antes 151 */
     width: calc(752 * var(--f));
     gap: calc(40 * var(--f));
   }
@@ -422,7 +426,7 @@ picture { display: block; }
   .apertura__texto { font-size: calc(21 * var(--f)); }
 
   /* En Figma, top 247 de 900 con caja de 761,3 de alto */
-  .cifra--apertura { left: calc(552 * var(--s)); bottom: calc(-108.29 * var(--f)); }
+  .cifra--apertura { left: calc(552 * var(--s)); bottom: calc(-110.19 * var(--f)); }
   .cifra--apertura .cifra__num {
     font-size: calc(692.08 * var(--f));
     letter-spacing: -0.1em;
@@ -836,13 +840,21 @@ picture { display: block; }
 /* Hueco de foto sin imagen (Lisboa, Oporto…): en Figma, rectángulo blanco */
 .op__foto--vacia { background: var(--blanco); }
 
-/* ---------- 21 · Apertura · Portugal (móvil, como España M05) ---------- */
+/* ---------- Apertura · Portugal (Figma 296-6099): fondo #cad4de, título y
+   cifra en #2d2e45, textos en negro. En Figma los textos son una copia de los
+   de España; se mantienen los de Portugal y la cifra sigue pendiente. Sin móvil
+   en Figma: como España M05. ---------- */
+.apertura.apertura--portugal { background: var(--cifra-clara); }
+.apertura--portugal .apertura__meta,
+.apertura--portugal .apertura__texto { color: #000; }
+.apertura--portugal .apertura__titulo { color: #2d2e45; }
+.apertura--portugal .cifra__vertical { color: var(--tinta); }
 .portugal__cifra {
   position: absolute;
   left: var(--m);
   bottom: 185px; /* por encima del texto vertical (15–161 px) */
   font: 500 16px/1.3 var(--sans);
-  color: var(--amarillo);
+  color: #2d2e45;
 }
 .portugal__vertical { left: 190px; bottom: 15px; width: 14px; height: 146px; }
 
@@ -854,8 +866,10 @@ a.fila { color: inherit; text-decoration: none; }
 @media (min-width: 1024px) {
   /* Apertura · Portugal 1440 × 900: cifra pendiente (texto amarillo de Figma) y
      texto vertical, anclados abajo como la cifra de España */
-  .portugal__cifra { left: calc(515 * var(--s)); bottom: calc(212.3 * var(--f)); font-size: calc(20 * var(--f)); }
-  .portugal__vertical { left: calc(939 * var(--s)); bottom: calc(63 * var(--f)); width: calc(18 * var(--f)); height: calc(206 * var(--f)); }
+  /* Cifra pendiente donde Figma pone el número (101 copiado de España) y texto vertical */
+  .apertura--portugal .apertura__parte { top: calc(44 * var(--f)); }
+  .portugal__cifra { left: calc(216 * var(--s)); bottom: calc(156 * var(--f)); font-size: calc(20 * var(--f)); } /* alineada con la columna de texto, sin pisar el texto vertical */
+  .portugal__vertical { left: calc(933 * var(--s)); bottom: calc(55 * var(--f)); width: calc(18 * var(--f)); height: calc(206 * var(--f)); }
   /* Portada «hero-v2» 1440 × 1126 al 100 % del alto (--f como las demás) */
   .ciudad.ciudad--v2 { display: block; }
   .v2__foto { position: absolute; left: 0; top: 0; width: 100%; height: calc(765.1 * var(--f)); min-height: 0; }
