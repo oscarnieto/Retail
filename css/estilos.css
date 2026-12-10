@@ -441,92 +441,13 @@ picture { display: block; }
 }
 
 /* =========================================================
-   Páginas de ciudad (Figma «Web Completa» › Madrid 282-2373;
-   móvil: M06 apertura, M07 operación XL/MD, M08 retícula SM)
+   Páginas de ciudad (Figma «Web Completa» › Madrid 282-2373 y portadas
+   en «Heros» 302-6204; móvil: M07 operación XL/MD, M08 retícula SM)
    ========================================================= */
 
 /* Cabecera sobre fondo claro (Figma: Cabecera web, Fondo=Papel) */
 .cabecera--tinta .cabecera__enlace { color: var(--tinta); }
 .cabecera__lugar { display: none; }
-
-/* ---------- Apertura de ciudad (móvil 402 × 874) ----------
-   Alto: 100 % de la pantalla, como todas las portadas (pedido expresamente).
-   El edificio va anclado abajo; en pantallas más bajas que el diseño,
-   los textos suben lo mismo (--sube, hasta 160 px: datos a 72 px). */
-.ciudad {
-  --sube: clamp(0px, calc(874px - 100vh), 160px);
-  position: relative;
-  height: 100vh;
-  height: 100svh;
-  overflow: clip;
-  background: linear-gradient(to right, #c9d3dd, #c0c9da);
-}
-@supports (height: 100svh) {
-  .ciudad { --sube: clamp(0px, calc(874px - 100svh), 160px); }
-}
-.ciudad__fondo,
-.ciudad__recorte {
-  position: absolute;
-  left: calc(50% - 270px); /* en Figma, -69 a 402 de ancho */
-  bottom: -1px;
-  width: 540px;
-  height: 382px;
-}
-.ciudad__fondo img,
-.ciudad__recorte img { width: 100%; height: 100%; object-fit: cover; }
-/* Capas de la foto de portada (E17 › E16, como las fotos de las operaciones):
-   sin transform propio sobre ellas. La foto llena su marco también sin JS. */
-.ciudad__mueve,
-.v2__mueve { width: 100%; height: 100%; }
-:where(.ciudad__mueve, .v2__mueve) > picture { display: block; height: 100%; }
-/* El nombre entra con E13 en una capa del tamaño de la portada: así su
-   posición y su giro (en móvil) no cambian */
-.ciudad__capa { position: absolute; inset: 0; }
-/* Nombre girado 90° a la izquierda: se lee de abajo arriba, detrás del recorte */
-.ciudad__nombre {
-  position: absolute;
-  right: -19px;
-  top: calc(319px - var(--sube));
-  width: 155px;
-  height: 466px;
-  writing-mode: vertical-rl;
-  transform: rotate(180deg);
-  white-space: nowrap;
-  font: 400 141.11px/1.1 var(--serif);
-  letter-spacing: -0.01em;
-  color: var(--blanco);
-}
-.ciudad__datos {
-  position: absolute;
-  left: 22px;
-  top: calc(232px - var(--sube));
-  display: flex;
-}
-.ciudad__dato:first-child { flex: none; width: 92px; }
-.ciudad__etiqueta {
-  font: 400 9px/1.5 var(--sans);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--tinta);
-}
-.ciudad__dato + .ciudad__dato .ciudad__etiqueta { padding-left: 3px; }
-.ciudad__cifra {
-  margin-top: 10.5px;
-  font: 400 32px/1.1 var(--serif);
-  letter-spacing: -0.01em;
-  color: var(--tinta);
-  white-space: nowrap;
-}
-.ciudad__marcas {
-  position: absolute;
-  left: 23px;
-  top: calc(324px - var(--sube));
-  width: 264px;
-  font: 400 10px/1.5 var(--sans);
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: var(--tinta);
-}
 
 /* ---------- Bloques de operaciones (móvil) ---------- */
 /* Mismo espacio entre todas las operaciones (pedido expresamente): 100 px,
@@ -590,21 +511,29 @@ picture { display: block; }
   color: var(--tinta-2);
 }
 
-/* Apertura sin foto todavía (Barcelona): fondo de color sólido, el gris
-   #79828c del rectángulo de Figma (pedido expresamente, hasta tener la foto). */
-.ciudad.ciudad--sin-foto { background: var(--tinta-2); }
-
-/* ---------- Portada de ciudad «hero-v2» (Figma 292-5996; de prueba en
-   Barcelona, pedido expresamente). Sin móvil en Figma: foto arriba que llena
-   lo que queda de pantalla, cifras en la caja sobre la foto y, debajo, nombre
-   (al ancho de la pantalla) y marcas. ---------- */
-.ciudad.ciudad--v2 {
+/* ---------- Portada de ciudad (Figma: sección «Heros» 302-6204, una por
+   ciudad, con el diseño «hero-v2» 292-5996; pedido expresamente para todas).
+   Alto: 100 % de la pantalla, como todas las portadas. Sin móvil en Figma:
+   foto arriba que llena lo que queda de pantalla, cifras en la caja sobre la
+   foto y, debajo, nombre (al ancho de la pantalla) y marcas. ---------- */
+.ciudad {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  overflow: clip;
   display: flex;
   flex-direction: column;
   background: var(--papel);
 }
 .v2__foto { position: relative; flex: 1 1 auto; min-height: 200px; }
+/* Sin foto todavía: fondo de color sólido, el gris #79828c (pedido
+   expresamente; las fotos llegarán poco a poco) */
+.v2__foto--vacia { background: var(--tinta-2); }
+/* Capas de la foto (E17 › E16, como las fotos de las operaciones): sin
+   transform propio sobre ellas. La foto llena su marco también sin JS. */
 .v2__zoom { position: absolute; inset: 0; }
+.v2__mueve { width: 100%; height: 100%; }
+:where(.v2__mueve) > picture { display: block; height: 100%; }
 .v2__foto img { width: 100%; height: 100%; }
 /* Anclada arriba: en pantallas anchas la foto se recorta en vertical y, si
    va centrada, se corta la torre Glòries (pedido expresamente) */
@@ -878,8 +807,9 @@ a.fila { color: inherit; text-decoration: none; }
   .apertura--portugal .apertura__parte { top: calc(44 * var(--f)); }
   .portugal__cifra { left: calc(216 * var(--s)); bottom: calc(156 * var(--f)); font-size: calc(20 * var(--f)); } /* alineada con la columna de texto, sin pisar el texto vertical */
   .portugal__vertical { left: calc(933 * var(--s)); bottom: calc(55 * var(--f)); width: calc(18 * var(--f)); height: calc(206 * var(--f)); }
-  /* Portada «hero-v2» 1440 × 1126 al 100 % del alto (--f como las demás) */
-  .ciudad.ciudad--v2 { display: block; }
+  /* Portada de ciudad 1440 × 1126 al 100 % del alto: --f, escala de Figma
+     limitada por el alto (1126 de Figma = alto de pantalla), como las demás */
+  .ciudad { --f: min(var(--s), calc(100vh / 1126)); display: block; }
   .v2__foto { position: absolute; left: 0; top: 0; width: 100%; height: calc(765.1 * var(--f)); min-height: 0; }
   .v2__datos {
     left: calc(103.5 * var(--s));
@@ -971,46 +901,6 @@ a.fila { color: inherit; text-decoration: none; }
     opacity: 0.8;
   }
 
-  /* Apertura de ciudad 1440 × 1126, al 100 % del alto de la pantalla.
-     --f: escala de Figma limitada por el alto (1126 de Figma = alto de
-     pantalla), como en la portada. Las fotos (centradas en Figma) van
-     ancladas abajo y cubren siempre todo el ancho y el alto. */
-  .ciudad { --f: min(var(--s), calc(100vh / 1126)); background: var(--tinta); }
-  .ciudad__fondo,
-  .ciudad__recorte {
-    left: 50%;
-    bottom: 0;
-    width: max(calc(1751.9 * var(--f)), 100%);
-    height: max(calc(1238.6 * var(--f)), 100%);
-    transform: translateX(-50%);
-  }
-  .ciudad__fondo img,
-  .ciudad__recorte img { object-position: 50% 100%; }
-  /* Nombre centrado sobre la foto (en Figma, x 112 de 1440 con 1216 de ancho) */
-  .ciudad__nombre {
-    left: calc(50% - 608 * var(--f));
-    top: calc(372.3 * var(--f));
-    right: auto;
-    width: auto;
-    height: auto;
-    writing-mode: horizontal-tb;
-    transform: none;
-    font-size: calc(378.22 * var(--f));
-  }
-  /* Cifras y marcas también respecto al centro de la foto (en Figma, x 320 de 1440) */
-  .ciudad__datos { left: calc(50% - 400 * var(--f)); top: calc(260 * var(--f)); gap: calc(124 * var(--f)); }
-  .ciudad__dato:first-child { width: auto; }
-  .ciudad__etiqueta { font-size: max(9px, calc(10.5 * var(--f))); }
-  .ciudad__dato + .ciudad__dato .ciudad__etiqueta { padding-left: 0; }
-  /* En Figma la cifra empieza 6 px por debajo de la etiqueta (se solapan las cajas) */
-  .ciudad__cifra { margin-top: calc(-9.75 * var(--f)); font-size: calc(56 * var(--f)); }
-  .ciudad__marcas {
-    left: calc(50% - 400 * var(--f));
-    top: calc(352 * var(--f));
-    width: calc(800 * var(--f));
-    font-size: max(9px, calc(10.5 * var(--f)));
-  }
-
   /* Bloques: posiciones exactas de Figma (reglas generadas al final) */
   .bloque,
   .ciudad + .bloque,
@@ -1036,10 +926,11 @@ a.fila { color: inherit; text-decoration: none; }
 }
 
 /* >>> madrid (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
-.madrid .ciudad__nombre { font-size: 141.11px; width: 155px; height: 466px; }
-.madrid .v2__nombre { --np: 378.22; }
+.madrid .v2__nombre { --np: 277.73; }
 @media (min-width: 1024px) {
-  .madrid .ciudad__nombre { font-size: calc(378.22 * var(--f)); width: auto; height: auto; }
+  .madrid .v2__datos { left: calc(112 * var(--s)); top: calc(659.89 * var(--f)); width: calc(358.53 * var(--f)); }
+  .madrid .v2__nombre { top: calc(759.41 * var(--f)); }
+  .madrid .v2__marcas { top: calc(1062.41 * var(--f)); width: calc(1216.35 * var(--f)); }
   .madrid .b01 { height: calc(823 * var(--s)); }
   .madrid .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(728 * var(--s)); height: calc(630 * var(--s)); }
   .madrid .o01 .ficha { left: calc(944 * var(--s)); top: calc(539 * var(--s)); width: calc(384 * var(--s)); }
@@ -1116,10 +1007,11 @@ a.fila { color: inherit; text-decoration: none; }
 /* <<< madrid */
 
 /* >>> barcelona (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
-.barcelona .ciudad__nombre { font-size: 103.61px; width: 113.97px; height: 453.68px; }
-.barcelona .v2__nombre { --np: 277.7; }
+.barcelona .v2__nombre { --np: 277.73; }
 @media (min-width: 1024px) {
-  .barcelona .ciudad__nombre { font-size: calc(277.7 * var(--f)); width: auto; height: auto; }
+  .barcelona .v2__datos { left: calc(103.48 * var(--s)); top: calc(659.89 * var(--f)); width: calc(354.31 * var(--f)); }
+  .barcelona .v2__nombre { top: calc(759.41 * var(--f)); }
+  .barcelona .v2__marcas { top: calc(1062.41 * var(--f)); width: calc(903.7 * var(--f)); }
   .barcelona .b01 { height: calc(823 * var(--s)); }
   .barcelona .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
   .barcelona .o01 .ficha { left: calc(944 * var(--s)); top: calc(513 * var(--s)); width: calc(384 * var(--s)); }
@@ -1185,10 +1077,11 @@ a.fila { color: inherit; text-decoration: none; }
 /* <<< barcelona */
 
 /* >>> valencia (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
-.valencia .ciudad__nombre { font-size: 124.16px; width: 136.58px; height: 453.68px; }
-.valencia .v2__nombre { --np: 332.79; }
+.valencia .v2__nombre { --np: 277.73; }
 @media (min-width: 1024px) {
-  .valencia .ciudad__nombre { font-size: calc(332.79 * var(--f)); width: auto; height: auto; }
+  .valencia .v2__datos { left: calc(112 * var(--s)); top: calc(659.89 * var(--f)); width: calc(358.53 * var(--f)); }
+  .valencia .v2__nombre { top: calc(759.41 * var(--f)); }
+  .valencia .v2__marcas { top: calc(1062.41 * var(--f)); width: calc(1216.35 * var(--f)); }
   .valencia .b01 { height: calc(823 * var(--s)); }
   .valencia .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
   .valencia .o01 .ficha { left: calc(944 * var(--s)); top: calc(591 * var(--s)); width: calc(384 * var(--s)); }
@@ -1212,10 +1105,11 @@ a.fila { color: inherit; text-decoration: none; }
 /* <<< valencia */
 
 /* >>> malaga (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
-.malaga .ciudad__nombre { font-size: 141.11px; width: 155px; height: 466px; }
-.malaga .v2__nombre { --np: 378.22; }
+.malaga .v2__nombre { --np: 277.73; }
 @media (min-width: 1024px) {
-  .malaga .ciudad__nombre { font-size: calc(378.22 * var(--f)); width: auto; height: auto; }
+  .malaga .v2__datos { left: calc(111.65 * var(--s)); top: calc(659.89 * var(--f)); width: calc(358.53 * var(--f)); }
+  .malaga .v2__nombre { top: calc(759.41 * var(--f)); }
+  .malaga .v2__marcas { top: calc(1062.41 * var(--f)); width: calc(1216.35 * var(--f)); }
   .malaga .b01 { height: calc(823 * var(--s)); }
   .malaga .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
   .malaga .o01 .ficha { left: calc(944 * var(--s)); top: calc(565 * var(--s)); width: calc(384 * var(--s)); }
@@ -1248,10 +1142,11 @@ a.fila { color: inherit; text-decoration: none; }
 /* <<< malaga */
 
 /* >>> las-palmas (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
-.las-palmas .ciudad__nombre { font-size: 92.8px; width: 102.08px; height: 453.68px; }
-.las-palmas .v2__nombre { --np: 248.74; }
+.las-palmas .v2__nombre { --np: 247.73; }
 @media (min-width: 1024px) {
-  .las-palmas .ciudad__nombre { font-size: calc(248.74 * var(--f)); width: auto; height: auto; }
+  .las-palmas .v2__datos { left: calc(112 * var(--s)); top: calc(659.89 * var(--f)); width: calc(358.53 * var(--f)); }
+  .las-palmas .v2__nombre { top: calc(759.41 * var(--f)); }
+  .las-palmas .v2__marcas { top: calc(1032.41 * var(--f)); width: calc(1216.35 * var(--f)); }
   .las-palmas .b01 { height: calc(896 * var(--s)); }
   .las-palmas .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
   .las-palmas .o01 .ficha { left: calc(944 * var(--s)); top: calc(591 * var(--s)); width: calc(384 * var(--s)); }
@@ -1259,10 +1154,11 @@ a.fila { color: inherit; text-decoration: none; }
 /* <<< las-palmas */
 
 /* >>> san-sebastian (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
-.san-sebastian .ciudad__nombre { font-size: 74.86px; width: 82.35px; height: 453.68px; }
-.san-sebastian .v2__nombre { --np: 200.66; }
+.san-sebastian .v2__nombre { --np: 196.73; }
 @media (min-width: 1024px) {
-  .san-sebastian .ciudad__nombre { font-size: calc(200.66 * var(--f)); width: auto; height: auto; }
+  .san-sebastian .v2__datos { left: calc(111.65 * var(--s)); top: calc(659.89 * var(--f)); width: calc(358.53 * var(--f)); }
+  .san-sebastian .v2__nombre { top: calc(793.71 * var(--f)); }
+  .san-sebastian .v2__marcas { top: calc(1018.29 * var(--f)); width: calc(1216.35 * var(--f)); }
   .san-sebastian .b01 { height: calc(823 * var(--s)); }
   .san-sebastian .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
   .san-sebastian .o01 .ficha { left: calc(944 * var(--s)); top: calc(565 * var(--s)); width: calc(384 * var(--s)); }
@@ -1273,10 +1169,11 @@ a.fila { color: inherit; text-decoration: none; }
 /* <<< san-sebastian */
 
 /* >>> sevilla (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
-.sevilla .ciudad__nombre { font-size: 141.11px; width: 155px; height: 466px; }
-.sevilla .v2__nombre { --np: 378.22; }
+.sevilla .v2__nombre { --np: 277.73; }
 @media (min-width: 1024px) {
-  .sevilla .ciudad__nombre { font-size: calc(378.22 * var(--f)); width: auto; height: auto; }
+  .sevilla .v2__datos { left: calc(111.65 * var(--s)); top: calc(658.64 * var(--f)); width: calc(358.53 * var(--f)); }
+  .sevilla .v2__nombre { top: calc(759.41 * var(--f)); }
+  .sevilla .v2__marcas { top: calc(1062.41 * var(--f)); width: calc(1216.35 * var(--f)); }
   .sevilla .b01 { height: calc(823 * var(--s)); }
   .sevilla .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
   .sevilla .o01 .ficha { left: calc(944 * var(--s)); top: calc(539 * var(--s)); width: calc(384 * var(--s)); }
@@ -1292,10 +1189,11 @@ a.fila { color: inherit; text-decoration: none; }
 /* <<< sevilla */
 
 /* >>> a-coruna (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
-.a-coruna .ciudad__nombre { font-size: 108.88px; width: 119.76px; height: 453.68px; }
-.a-coruna .v2__nombre { --np: 291.82; }
+.a-coruna .v2__nombre { --np: 277.73; }
 @media (min-width: 1024px) {
-  .a-coruna .ciudad__nombre { font-size: calc(291.82 * var(--f)); width: auto; height: auto; }
+  .a-coruna .v2__datos { left: calc(112 * var(--s)); top: calc(659.89 * var(--f)); width: calc(358.53 * var(--f)); }
+  .a-coruna .v2__nombre { top: calc(759.41 * var(--f)); }
+  .a-coruna .v2__marcas { top: calc(1062.41 * var(--f)); width: calc(1216.35 * var(--f)); }
   .a-coruna .b01 { height: calc(896 * var(--s)); }
   .a-coruna .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
   .a-coruna .o01 .ficha { left: calc(944 * var(--s)); top: calc(513 * var(--s)); width: calc(384 * var(--s)); }
@@ -1303,10 +1201,11 @@ a.fila { color: inherit; text-decoration: none; }
 /* <<< a-coruna */
 
 /* >>> murcia (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
-.murcia .ciudad__nombre { font-size: 141.11px; width: 155px; height: 466px; }
-.murcia .v2__nombre { --np: 378.22; }
+.murcia .v2__nombre { --np: 277.73; }
 @media (min-width: 1024px) {
-  .murcia .ciudad__nombre { font-size: calc(378.22 * var(--f)); width: auto; height: auto; }
+  .murcia .v2__datos { left: calc(111.65 * var(--s)); top: calc(661.15 * var(--f)); width: calc(358.53 * var(--f)); }
+  .murcia .v2__nombre { top: calc(759.41 * var(--f)); }
+  .murcia .v2__marcas { top: calc(1062.41 * var(--f)); width: calc(1216.35 * var(--f)); }
   .murcia .b01 { height: calc(823 * var(--s)); }
   .murcia .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
   .murcia .o01 .ficha { left: calc(944 * var(--s)); top: calc(591 * var(--s)); width: calc(384 * var(--s)); }
@@ -1324,10 +1223,11 @@ a.fila { color: inherit; text-decoration: none; }
 /* <<< murcia */
 
 /* >>> salamanca (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
-.salamanca .ciudad__nombre { font-size: 96.29px; width: 105.92px; height: 453.68px; }
-.salamanca .v2__nombre { --np: 258.09; }
+.salamanca .v2__nombre { --np: 254.73; }
 @media (min-width: 1024px) {
-  .salamanca .ciudad__nombre { font-size: calc(258.09 * var(--f)); width: auto; height: auto; }
+  .salamanca .v2__datos { left: calc(111.65 * var(--s)); top: calc(659.89 * var(--f)); width: calc(358.53 * var(--f)); }
+  .salamanca .v2__nombre { top: calc(759.41 * var(--f)); }
+  .salamanca .v2__marcas { top: calc(1062.41 * var(--f)); width: calc(1216.35 * var(--f)); }
   .salamanca .b01 { height: calc(896 * var(--s)); }
   .salamanca .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
   .salamanca .o01 .ficha { left: calc(944 * var(--s)); top: calc(565 * var(--s)); width: calc(384 * var(--s)); }
@@ -1335,10 +1235,11 @@ a.fila { color: inherit; text-decoration: none; }
 /* <<< salamanca */
 
 /* >>> alicante (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
-.alicante .ciudad__nombre { font-size: 126.73px; width: 139.4px; height: 453.68px; }
-.alicante .v2__nombre { --np: 339.67; }
+.alicante .v2__nombre { --np: 277.73; }
 @media (min-width: 1024px) {
-  .alicante .ciudad__nombre { font-size: calc(339.67 * var(--f)); width: auto; height: auto; }
+  .alicante .v2__datos { left: calc(111.65 * var(--s)); top: calc(659.89 * var(--f)); width: calc(358.53 * var(--f)); }
+  .alicante .v2__nombre { top: calc(759.41 * var(--f)); }
+  .alicante .v2__marcas { top: calc(1062.41 * var(--f)); width: calc(1216.35 * var(--f)); }
   .alicante .b01 { height: calc(823 * var(--s)); }
   .alicante .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
   .alicante .o01 .ficha { left: calc(944 * var(--s)); top: calc(539 * var(--s)); width: calc(384 * var(--s)); }
@@ -1356,10 +1257,11 @@ a.fila { color: inherit; text-decoration: none; }
 /* <<< alicante */
 
 /* >>> castellon (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
-.castellon .ciudad__nombre { font-size: 110.07px; width: 121.07px; height: 453.68px; }
-.castellon .v2__nombre { --np: 295.01; }
+.castellon .v2__nombre { --np: 277.73; }
 @media (min-width: 1024px) {
-  .castellon .ciudad__nombre { font-size: calc(295.01 * var(--f)); width: auto; height: auto; }
+  .castellon .v2__datos { left: calc(111.65 * var(--s)); top: calc(659.89 * var(--f)); width: calc(358.53 * var(--f)); }
+  .castellon .v2__nombre { top: calc(759.41 * var(--f)); }
+  .castellon .v2__marcas { top: calc(1062.41 * var(--f)); width: calc(1216.35 * var(--f)); }
   .castellon .b01 { height: calc(896 * var(--s)); }
   .castellon .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
   .castellon .o01 .ficha { left: calc(944 * var(--s)); top: calc(565 * var(--s)); width: calc(384 * var(--s)); }
@@ -1367,10 +1269,11 @@ a.fila { color: inherit; text-decoration: none; }
 /* <<< castellon */
 
 /* >>> valladolid (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
-.valladolid .ciudad__nombre { font-size: 104.82px; width: 115.3px; height: 453.68px; }
-.valladolid .v2__nombre { --np: 280.95; }
+.valladolid .v2__nombre { --np: 277.73; }
 @media (min-width: 1024px) {
-  .valladolid .ciudad__nombre { font-size: calc(280.95 * var(--f)); width: auto; height: auto; }
+  .valladolid .v2__datos { left: calc(111.65 * var(--s)); top: calc(659.89 * var(--f)); width: calc(358.53 * var(--f)); }
+  .valladolid .v2__nombre { top: calc(759.41 * var(--f)); }
+  .valladolid .v2__marcas { top: calc(1062.41 * var(--f)); width: calc(1216.35 * var(--f)); }
   .valladolid .b01 { height: calc(896 * var(--s)); }
   .valladolid .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
   .valladolid .o01 .ficha { left: calc(944 * var(--s)); top: calc(565 * var(--s)); width: calc(384 * var(--s)); }
@@ -1378,10 +1281,11 @@ a.fila { color: inherit; text-decoration: none; }
 /* <<< valladolid */
 
 /* >>> oviedo (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
-.oviedo .ciudad__nombre { font-size: 141.11px; width: 155px; height: 466px; }
-.oviedo .v2__nombre { --np: 378.22; }
+.oviedo .v2__nombre { --np: 277.73; }
 @media (min-width: 1024px) {
-  .oviedo .ciudad__nombre { font-size: calc(378.22 * var(--f)); width: auto; height: auto; }
+  .oviedo .v2__datos { left: calc(111.65 * var(--s)); top: calc(659.89 * var(--f)); width: calc(358.53 * var(--f)); }
+  .oviedo .v2__nombre { top: calc(759.41 * var(--f)); }
+  .oviedo .v2__marcas { top: calc(1062.41 * var(--f)); width: calc(1216.35 * var(--f)); }
   .oviedo .b01 { height: calc(896 * var(--s)); }
   .oviedo .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
   .oviedo .o01 .ficha { left: calc(944 * var(--s)); top: calc(513 * var(--s)); width: calc(384 * var(--s)); }
@@ -1389,10 +1293,11 @@ a.fila { color: inherit; text-decoration: none; }
 /* <<< oviedo */
 
 /* >>> pamplona (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
-.pamplona .ciudad__nombre { font-size: 103.24px; width: 113.57px; height: 453.68px; }
-.pamplona .v2__nombre { --np: 276.72; }
+.pamplona .v2__nombre { --np: 275.73; }
 @media (min-width: 1024px) {
-  .pamplona .ciudad__nombre { font-size: calc(276.72 * var(--f)); width: auto; height: auto; }
+  .pamplona .v2__datos { left: calc(111.65 * var(--s)); top: calc(659.89 * var(--f)); width: calc(358.53 * var(--f)); }
+  .pamplona .v2__nombre { top: calc(759.41 * var(--f)); }
+  .pamplona .v2__marcas { top: calc(1062.41 * var(--f)); width: calc(1216.35 * var(--f)); }
   .pamplona .b01 { height: calc(1320 * var(--s)); }
   .pamplona .o01 .op__foto { left: calc(112 * var(--s)); top: calc(184 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
   .pamplona .o01 .ficha { left: calc(112 * var(--s)); top: calc(912 * var(--s)); width: calc(360 * var(--s)); }
@@ -1402,10 +1307,11 @@ a.fila { color: inherit; text-decoration: none; }
 /* <<< pamplona */
 
 /* >>> cordoba (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
-.cordoba .ciudad__nombre { font-size: 119.58px; width: 131.53px; height: 453.68px; }
-.cordoba .v2__nombre { --np: 320.5; }
+.cordoba .v2__nombre { --np: 277.73; }
 @media (min-width: 1024px) {
-  .cordoba .ciudad__nombre { font-size: calc(320.5 * var(--f)); width: auto; height: auto; }
+  .cordoba .v2__datos { left: calc(111.65 * var(--s)); top: calc(659.89 * var(--f)); width: calc(358.53 * var(--f)); }
+  .cordoba .v2__nombre { top: calc(759.41 * var(--f)); }
+  .cordoba .v2__marcas { top: calc(1062.41 * var(--f)); width: calc(1216.35 * var(--f)); }
   .cordoba .b01 { height: calc(823 * var(--s)); }
   .cordoba .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
   .cordoba .o01 .ficha { left: calc(944 * var(--s)); top: calc(617 * var(--s)); width: calc(384 * var(--s)); }
@@ -1416,10 +1322,11 @@ a.fila { color: inherit; text-decoration: none; }
 /* <<< cordoba */
 
 /* >>> huelva (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
-.huelva .ciudad__nombre { font-size: 141.11px; width: 155px; height: 466px; }
-.huelva .v2__nombre { --np: 378.22; }
+.huelva .v2__nombre { --np: 277.73; }
 @media (min-width: 1024px) {
-  .huelva .ciudad__nombre { font-size: calc(378.22 * var(--f)); width: auto; height: auto; }
+  .huelva .v2__datos { left: calc(111.65 * var(--s)); top: calc(659.89 * var(--f)); width: calc(358.53 * var(--f)); }
+  .huelva .v2__nombre { top: calc(759.41 * var(--f)); }
+  .huelva .v2__marcas { top: calc(1062.41 * var(--f)); width: calc(1216.35 * var(--f)); }
   .huelva .b01 { height: calc(896 * var(--s)); }
   .huelva .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
   .huelva .o01 .ficha { left: calc(944 * var(--s)); top: calc(591 * var(--s)); width: calc(384 * var(--s)); }
@@ -1427,10 +1334,11 @@ a.fila { color: inherit; text-decoration: none; }
 /* <<< huelva */
 
 /* >>> palma (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
-.palma .ciudad__nombre { font-size: 141.11px; width: 155px; height: 466px; }
-.palma .v2__nombre { --np: 378.22; }
+.palma .v2__nombre { --np: 277.73; }
 @media (min-width: 1024px) {
-  .palma .ciudad__nombre { font-size: calc(378.22 * var(--f)); width: auto; height: auto; }
+  .palma .v2__datos { left: calc(111.65 * var(--s)); top: calc(659.89 * var(--f)); width: calc(358.53 * var(--f)); }
+  .palma .v2__nombre { top: calc(759.41 * var(--f)); }
+  .palma .v2__marcas { top: calc(1062.41 * var(--f)); width: calc(1216.35 * var(--f)); }
   .palma .b01 { height: calc(896 * var(--s)); }
   .palma .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
   .palma .o01 .ficha { left: calc(944 * var(--s)); top: calc(565 * var(--s)); width: calc(384 * var(--s)); }
@@ -1438,10 +1346,11 @@ a.fila { color: inherit; text-decoration: none; }
 /* <<< palma */
 
 /* >>> bilbao (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
-.bilbao .ciudad__nombre { font-size: 141.11px; width: 155px; height: 466px; }
-.bilbao .v2__nombre { --np: 378.22; }
+.bilbao .v2__nombre { --np: 277.73; }
 @media (min-width: 1024px) {
-  .bilbao .ciudad__nombre { font-size: calc(378.22 * var(--f)); width: auto; height: auto; }
+  .bilbao .v2__datos { left: calc(111.65 * var(--s)); top: calc(659.89 * var(--f)); width: calc(358.53 * var(--f)); }
+  .bilbao .v2__nombre { top: calc(759.41 * var(--f)); }
+  .bilbao .v2__marcas { top: calc(1062.41 * var(--f)); width: calc(1216.35 * var(--f)); }
   .bilbao .b01 { height: calc(896 * var(--s)); }
   .bilbao .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
   .bilbao .o01 .ficha { left: calc(944 * var(--s)); top: calc(539 * var(--s)); width: calc(384 * var(--s)); }
@@ -1449,10 +1358,11 @@ a.fila { color: inherit; text-decoration: none; }
 /* <<< bilbao */
 
 /* >>> vitoria (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
-.vitoria .ciudad__nombre { font-size: 141.11px; width: 155px; height: 466px; }
-.vitoria .v2__nombre { --np: 378.22; }
+.vitoria .v2__nombre { --np: 277.73; }
 @media (min-width: 1024px) {
-  .vitoria .ciudad__nombre { font-size: calc(378.22 * var(--f)); width: auto; height: auto; }
+  .vitoria .v2__datos { left: calc(111.65 * var(--s)); top: calc(659.89 * var(--f)); width: calc(358.53 * var(--f)); }
+  .vitoria .v2__nombre { top: calc(759.41 * var(--f)); }
+  .vitoria .v2__marcas { top: calc(1062.41 * var(--f)); width: calc(1216.35 * var(--f)); }
   .vitoria .b01 { height: calc(896 * var(--s)); }
   .vitoria .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
   .vitoria .o01 .ficha { left: calc(944 * var(--s)); top: calc(591 * var(--s)); width: calc(384 * var(--s)); }
@@ -1460,10 +1370,11 @@ a.fila { color: inherit; text-decoration: none; }
 /* <<< vitoria */
 
 /* >>> lisboa (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
-.lisboa .ciudad__nombre { font-size: 141.11px; width: 155px; height: 466px; }
-.lisboa .v2__nombre { --np: 378.22; }
+.lisboa .v2__nombre { --np: 277.73; }
 @media (min-width: 1024px) {
-  .lisboa .ciudad__nombre { font-size: calc(378.22 * var(--f)); width: auto; height: auto; }
+  .lisboa .v2__datos { left: calc(111.65 * var(--s)); top: calc(659.89 * var(--f)); width: calc(358.53 * var(--f)); }
+  .lisboa .v2__nombre { top: calc(759.41 * var(--f)); }
+  .lisboa .v2__marcas { top: calc(1062.41 * var(--f)); width: calc(1216.35 * var(--f)); }
   .lisboa .b01 { height: calc(1320 * var(--s)); }
   .lisboa .o01 .op__foto { left: calc(112 * var(--s)); top: calc(184 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
   .lisboa .o01 .ficha { left: calc(112 * var(--s)); top: calc(912 * var(--s)); width: calc(360 * var(--s)); }
@@ -1473,10 +1384,11 @@ a.fila { color: inherit; text-decoration: none; }
 /* <<< lisboa */
 
 /* >>> oporto (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */
-.oporto .ciudad__nombre { font-size: 141.11px; width: 155px; height: 466px; }
-.oporto .v2__nombre { --np: 378.22; }
+.oporto .v2__nombre { --np: 277.73; }
 @media (min-width: 1024px) {
-  .oporto .ciudad__nombre { font-size: calc(378.22 * var(--f)); width: auto; height: auto; }
+  .oporto .v2__datos { left: calc(111.65 * var(--s)); top: calc(659.89 * var(--f)); width: calc(358.53 * var(--f)); }
+  .oporto .v2__nombre { top: calc(759.41 * var(--f)); }
+  .oporto .v2__marcas { top: calc(1062.41 * var(--f)); width: calc(1216.35 * var(--f)); }
   .oporto .b01 { height: calc(1320 * var(--s)); }
   .oporto .o01 .op__foto { left: calc(112 * var(--s)); top: calc(184 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
   .oporto .o01 .ficha { left: calc(112 * var(--s)); top: calc(912 * var(--s)); width: calc(360 * var(--s)); }

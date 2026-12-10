@@ -1,10 +1,18 @@
 {
   "slug": "valladolid",
   "nombre": "Valladolid",
-  "nombre_px": 280.95,
+  "nombre_px": 277.73,
   "operaciones": "1",
   "superficie": "1.100 m²",
   "marcas": "Supermercado DIA.",
   "figma": "282-2833",
-  "fondo": false
+  "portada": {
+    "figma": "302-6567",
+    "nombre_y": 759.41,
+    "marcas_y": 1062.41,
+    "marcas_ancho": 1216.35,
+    "caja_x": 111.65,
+    "caja_y": 659.89,
+    "caja_ancho": 358.53
+  }
 }

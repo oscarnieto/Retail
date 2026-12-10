@@ -50,7 +50,6 @@ ap = exp["apertura"]
 nombre = next(i for i in ap["items"] if i["type"] == "TEXT" and i["fs"].startswith("Regular") and float(i["fs"].split()[-1]) > 100)
 marcas = next(i for i in ap["items"] if i["type"] == "TEXT" and i["y"] == 352)
 datos_ap = next(i for i in ap["items"] if i["type"] in ("FRAME", "GROUP"))
-fondo = next(i for i in ap["items"] if i["type"] == "RECTANGLE" and i["name"].startswith("Fondo"))
 apertura = {
     "slug": slug,
     "nombre": nombre["chars"],
@@ -59,8 +58,6 @@ apertura = {
     "superficie": datos_ap["textos"][2].strip(),
     "marcas": marcas["chars"],
     "figma": ap["id"].replace(":", "-"),
-    # En Figma el fondo es un hueco gris y el recorte está pendiente: color sólido
-    "fondo": bool(fondo.get("img") and fondo["img"].get("hash")),
 }
 json.dump(apertura, open(os.path.join(DATOS, f"{slug}-apertura.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
 json.dump(exp["bloques"], open(os.path.join(DATOS, f"{slug}.json"), "w", encoding="utf-8"), ensure_ascii=False)

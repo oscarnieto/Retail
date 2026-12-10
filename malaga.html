@@ -16,12 +16,12 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
 
   <!-- CSS del proyecto (diseño) -->
-  <link rel="stylesheet" href="css/estilos.css?v=202612091700">
+  <link rel="stylesheet" href="css/estilos.css?v=202612101000">
   <link rel="icon" href="img/logo-savills.svg" type="image/svg+xml">
 </head>
 <body class="malaga">
 
-  <header class="cabecera cabecera--tinta" data-reveal="up" data-distance="-60" data-start="top bottom">
+  <header class="cabecera cabecera--tinta cabecera--v2" data-reveal="up" data-distance="-60" data-start="top bottom">
     <a class="cabecera__logo" href="index.html"><img src="img/logo-savills.svg" alt="Savills · volver a la portada" width="64" height="64"></a>
     <p class="cabecera__lugar">IBERIA RETAIL HIGH STREET</p>
     <nav class="cabecera__nav" aria-label="Herramientas">
@@ -34,15 +34,25 @@
 
   <main id="top">
 
-    <!-- Málaga · Apertura (Figma 282-2622 · móvil 282-4407) -->
-    <section class="ciudad ciudad--sin-foto">
-      <!-- PENDIENTE: foto de apertura y recorte del edificio (PNG con transparencia) -->
-      <div class="ciudad__capa" data-reveal="up" data-delay="0.4" data-start="top bottom"><h1 class="ciudad__nombre">Málaga</h1></div>
-      <div class="ciudad__datos" data-reveal="up" data-delay="0.2" data-start="top bottom">
-        <div class="ciudad__dato"><p class="ciudad__etiqueta">Operaciones</p><p class="ciudad__cifra">11</p></div>
-        <div class="ciudad__dato"><p class="ciudad__etiqueta">Superficie</p><p class="ciudad__cifra">2.989 m²</p></div>
+    <!-- Málaga · Portada (Figma, sección «Heros» 302-6204) -->
+    <section class="ciudad">
+      <div class="v2__foto">
+        <div class="v2__zoom" data-zoom="1" data-to="1.1" data-start="top top">
+          <div class="v2__mueve" data-media data-image-move="12">
+            <picture>
+              <source srcset="img/malaga/hero-1440.avif?v=202612101000 1440w, img/malaga/hero.avif?v=202612101000 2880w" sizes="100vw" type="image/avif">
+              <img src="img/malaga/hero.jpg?v=202612101000" srcset="img/malaga/hero-1440.jpg?v=202612101000 1440w, img/malaga/hero.jpg?v=202612101000 2880w" sizes="100vw" alt="" width="2880" height="1530" fetchpriority="high">
+            </picture>
+          </div>
+        </div>
+        <div class="v2__datos" data-reveal="up" data-delay="0.2" data-start="top bottom">
+          <div class="v2__dato"><p class="v2__etiqueta">Operaciones</p><p class="v2__cifra">11</p></div>
+          <span class="v2__linea" aria-hidden="true"></span>
+          <div class="v2__dato"><p class="v2__etiqueta">Superficie</p><p class="v2__cifra">2.989 m²</p></div>
+        </div>
       </div>
-      <p class="ciudad__marcas" data-reveal="up" data-delay="0.3" data-start="top bottom">Kiko Milano · Honest Greens · 80 Grados · Moe Sushi · Flabelus · Paco Martínez · Turrones Vicens · Flying Tiger · Décimas · Bijou Brigitte.</p>
+      <h1 class="v2__nombre" data-reveal="up" data-delay="0.3" data-start="top bottom">Málaga</h1>
+      <p class="v2__marcas" data-reveal="up" data-delay="0.4" data-start="top bottom">Kiko Milano · Honest Greens · 80 Grados · Moe Sushi · Flabelus · Paco Martínez · Turrones Vicens · Flying Tiger · Décimas · Bijou Brigitte.</p>
     </section>
 
     <!-- 04 · Málaga · 01 · Marqués de Larios 5 (XL A) (Figma 282-2635) -->
@@ -53,8 +63,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/malaga/01.avif?v=202612091700" type="image/avif">
-                <img src="img/malaga/01.jpg?v=202612091700" alt="Kiko Milano, Marqués de Larios 5" width="1392" height="1260" loading="lazy">
+                <source srcset="img/malaga/01.avif?v=202612101000" type="image/avif">
+                <img src="img/malaga/01.jpg?v=202612101000" alt="Kiko Milano, Marqués de Larios 5" width="1392" height="1260" loading="lazy">
               </picture>
             </div>
           </div>
@@ -88,8 +98,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/malaga/03.avif?v=202612091700" type="image/avif">
-                <img src="img/malaga/03.jpg?v=202612091700" alt="Honest Greens, Tomás Heredia 18" width="1600" height="1200" loading="lazy">
+                <source srcset="img/malaga/03.avif?v=202612101000" type="image/avif">
+                <img src="img/malaga/03.jpg?v=202612101000" alt="Honest Greens, Tomás Heredia 18" width="1600" height="1200" loading="lazy">
               </picture>
             </div>
           </div>
@@ -110,8 +120,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/malaga/04.avif?v=202612091700" type="image/avif">
-                <img src="img/malaga/04.jpg?v=202612091700" alt="80 Grados, Alameda de Colón 18" width="1184" height="1360" loading="lazy">
+                <source srcset="img/malaga/04.avif?v=202612101000" type="image/avif">
+                <img src="img/malaga/04.jpg?v=202612101000" alt="80 Grados, Alameda de Colón 18" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
@@ -129,8 +139,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/malaga/05.avif?v=202612091700" type="image/avif">
-                <img src="img/malaga/05.jpg?v=202612091700" alt="Moe Sushi, Ortega y Gasset 123" width="1184" height="1360" loading="lazy">
+                <source srcset="img/malaga/05.avif?v=202612101000" type="image/avif">
+                <img src="img/malaga/05.jpg?v=202612101000" alt="Moe Sushi, Ortega y Gasset 123" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
@@ -151,8 +161,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/malaga/06.avif?v=202612091700" type="image/avif">
-                <img src="img/malaga/06.jpg?v=202612091700" alt="Flabelus, Marín García 14" width="1184" height="1360" loading="lazy">
+                <source srcset="img/malaga/06.avif?v=202612101000" type="image/avif">
+                <img src="img/malaga/06.jpg?v=202612101000" alt="Flabelus, Marín García 14" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
@@ -170,8 +180,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/malaga/07.avif?v=202612091700" type="image/avif">
-                <img src="img/malaga/07.jpg?v=202612091700" alt="Paco Martínez, Especerías 22" width="1184" height="1360" loading="lazy">
+                <source srcset="img/malaga/07.avif?v=202612101000" type="image/avif">
+                <img src="img/malaga/07.jpg?v=202612101000" alt="Paco Martínez, Especerías 22" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
@@ -192,8 +202,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/malaga/08.avif?v=202612091700" type="image/avif">
-                <img src="img/malaga/08.jpg?v=202612091700" alt="Turrones Vicens, Nueva 20" width="768" height="640" loading="lazy">
+                <source srcset="img/malaga/08.avif?v=202612101000" type="image/avif">
+                <img src="img/malaga/08.jpg?v=202612101000" alt="Turrones Vicens, Nueva 20" width="768" height="640" loading="lazy">
               </picture>
             </div>
           </div>
@@ -211,8 +221,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/malaga/09.avif?v=202612091700" type="image/avif">
-                <img src="img/malaga/09.jpg?v=202612091700" alt="Flying Tiger, Real 90, Estepona" width="768" height="640" loading="lazy">
+                <source srcset="img/malaga/09.avif?v=202612101000" type="image/avif">
+                <img src="img/malaga/09.jpg?v=202612101000" alt="Flying Tiger, Real 90, Estepona" width="768" height="640" loading="lazy">
               </picture>
             </div>
           </div>
@@ -230,8 +240,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/malaga/10.avif?v=202612091700" type="image/avif">
-                <img src="img/malaga/10.jpg?v=202612091700" alt="Décimas, CC Larios" width="768" height="640" loading="lazy">
+                <source srcset="img/malaga/10.avif?v=202612101000" type="image/avif">
+                <img src="img/malaga/10.jpg?v=202612101000" alt="Décimas, CC Larios" width="768" height="640" loading="lazy">
               </picture>
             </div>
           </div>
@@ -249,8 +259,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/malaga/11.avif?v=202612091700" type="image/avif">
-                <img src="img/malaga/11.jpg?v=202612091700" alt="Bijou Brigitte, San Miguel 25, Torremolinos" width="768" height="640" loading="lazy">
+                <source srcset="img/malaga/11.avif?v=202612101000" type="image/avif">
+                <img src="img/malaga/11.jpg?v=202612101000" alt="Bijou Brigitte, San Miguel 25, Torremolinos" width="768" height="640" loading="lazy">
               </picture>
             </div>
           </div>

@@ -1,10 +1,18 @@
 {
   "slug": "malaga",
   "nombre": "Málaga",
-  "nombre_px": 378.22,
+  "nombre_px": 277.73,
   "operaciones": "11",
   "superficie": "2.989 m²",
   "marcas": "Kiko Milano · Honest Greens · 80 Grados · Moe Sushi · Flabelus · Paco Martínez · Turrones Vicens · Flying Tiger · Décimas · Bijou Brigitte.",
   "figma": "282-2622",
-  "fondo": false
+  "portada": {
+    "figma": "302-6296",
+    "nombre_y": 759.41,
+    "marcas_y": 1062.41,
+    "marcas_ancho": 1216.35,
+    "caja_x": 111.65,
+    "caja_y": 659.89,
+    "caja_ancho": 358.53
+  }
 }

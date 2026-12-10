@@ -1,10 +1,18 @@
 {
   "slug": "cordoba",
   "nombre": "Córdoba",
-  "nombre_px": 320.5,
+  "nombre_px": 277.73,
   "operaciones": "2",
   "superficie": "556 m²",
   "marcas": "Mango · La Casa de las Carcasas.",
   "figma": "282-2886",
-  "fondo": false
+  "portada": {
+    "figma": "302-6657",
+    "nombre_y": 759.41,
+    "marcas_y": 1062.41,
+    "marcas_ancho": 1216.35,
+    "caja_x": 111.65,
+    "caja_y": 659.89,
+    "caja_ancho": 358.53
+  }
 }

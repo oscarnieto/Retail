@@ -12,12 +12,14 @@ Escribe:
   css/estilos.css  (sustituye el bloque entre los marcadores de la ciudad)
 
 Las fotos deben estar en img/<slug>/NN.avif + NN.jpg (recorte de Figma a 2x)
-y la apertura en img/<slug>/fondo.* y recorte.*.
+y la de la portada, cuando la haya, en img/<slug>/hero.* (recorte de Figma a
+2x, 2880 × 1530) y hero-1440.*. Sin ella, la portada lleva un gris liso.
 """
 import html
 import json
 import os
 import re
+import subprocess
 import sys
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
@@ -46,16 +48,6 @@ HERO_ZOOM = "1.1"
 # lo que queda por debajo del 85 % de la pantalla no entraría hasta hacer scroll
 def sube(retraso):
     return f' data-reveal="up" data-delay="{retraso}" data-start="top bottom"'
-def foto_hero(clase, picture, sangria=6):
-    """Capas de la foto de portada: zoom (E17) › parallax (E16) › picture."""
-    s = " " * sangria
-    picture = "\n".join(s + "    " + l.strip() if i in (0, 3) else s + "      " + l.strip()
-                         for i, l in enumerate(picture.strip().splitlines()))
-    return (f'<div class="{clase}" data-zoom="1" data-to="{HERO_ZOOM}" data-start="top top">\n'
-            f'{s}  <div class="{clase.split("__")[0]}__mueve" data-media data-image-move="{HERO_MOVE}">\n'
-            f'{picture}\n'
-            f'{s}  </div>\n'
-            f'{s}</div>')
 slug = sys.argv[1]
 datos = json.load(open(os.path.join(RAIZ, ".claude/herramientas/datos", f"{slug}.json"), encoding="utf-8"))
 ap = json.load(open(os.path.join(RAIZ, ".claude/herramientas/datos", f"{slug}-apertura.json"), encoding="utf-8"))
@@ -79,19 +71,20 @@ ver_js = re.search(r"main\.js\?v=(\d+)", index).group(1)
 
 # ---------- HTML ----------
 bloques_html = []
-# Nombre de la ciudad: tamaño de Figma en escritorio (caja de 1216 de ancho)
-# y, en móvil, la misma proporción que Madrid (M06: 141,11 px para 378,22).
+# Nombre de la ciudad: tamaño de Figma en escritorio (en móvil, la misma
+# proporción respecto al ancho de la pantalla)
 NOMBRE_PX = float(ap.get("nombre_px", 378.22))
-k = 141.11 / 378.22
-if abs(NOMBRE_PX - 378.22) < 0.01:      # Madrid: caja exacta de M06
-    nm_px, nm_ancho, nm_alto = 141.11, 155, 466
-else:
-    nm_px, nm_ancho, nm_alto = NOMBRE_PX * k, NOMBRE_PX * k * 1.1, 1216 * k
 css = [f"/* >>> {slug} (generado por .claude/herramientas/generar_ciudad.py; no editar a mano) */",
-       f".{slug} .ciudad__nombre {{ font-size: {num(nm_px)}px; width: {num(nm_ancho)}px; height: {num(nm_alto)}px; }}",
        f".{slug} .v2__nombre {{ --np: {num(NOMBRE_PX)}; }}",
-       "@media (min-width: 1024px) {",
-       f"  .{slug} .ciudad__nombre {{ font-size: calc({num(NOMBRE_PX)} * var(--f)); width: auto; height: auto; }}"]
+       "@media (min-width: 1024px) {"]
+# Posiciones de la portada en escritorio, las de su frame en «Heros»
+pt = ap.get("portada")
+if pt:
+    def F(v):
+        return f"calc({num(v)} * var(--f))"
+    css += [f"  .{slug} .v2__datos {{ left: {S(pt['caja_x'])}; top: {F(pt['caja_y'])}; width: {F(pt['caja_ancho'])}; }}",
+            f"  .{slug} .v2__nombre {{ top: {F(pt['nombre_y'])}; }}",
+            f"  .{slug} .v2__marcas {{ top: {F(pt['marcas_y'])}; width: {F(pt['marcas_ancho'])}; }}"]
 
 for bi, f in enumerate(datos, 1):
     # Fichas: solo el componente «Ficha de operación» (Formato=…); se ignoran
@@ -195,24 +188,31 @@ indice_html = indice_html.replace(activa, f'<a class="fila fila--activa" href="{
 m = re.search(r"    <!-- Pie \(Figma.*?</footer>", index, re.S)
 pie_html = m.group(0).replace("Se copia tal cual en las páginas de ciudad", "Copia del de index.html; generado", 1)
 
-apertura_resto = f"""      <div class="ciudad__datos"{sube("0.2")}>
-        <div class="ciudad__dato"><p class="ciudad__etiqueta">Operaciones</p><p class="ciudad__cifra">{e(ap['operaciones'])}</p></div>
-        <div class="ciudad__dato"><p class="ciudad__etiqueta">Superficie</p><p class="ciudad__cifra">{e(ap['superficie'])}</p></div>
-      </div>
-      <p class="ciudad__marcas"{sube("0.3")}>{e(ap['marcas'])}</p>
-    </section>"""
-clase_cabecera = "cabecera cabecera--tinta"
-if ap.get("hero") == "v2":
-    # Portada «hero-v2» (Figma 292-5996, de prueba en Barcelona): foto arriba a
-    # todo lo ancho, cifras en una caja sobre la foto, nombre y marcas debajo
-    clase_cabecera += " cabecera--v2"
-    hw, hh = ap.get("hero_img", [2880, 1530])
-    apertura_fotos = f"""    <section class="ciudad ciudad--v2">
-      <div class="v2__foto">
-        {foto_hero("v2__zoom", f'''          <picture>
-            <source srcset="img/{slug}/hero-1440.avif?v={ver_css} 1440w, img/{slug}/hero.avif?v={ver_css} {hw}w" sizes="100vw" type="image/avif">
-            <img src="img/{slug}/hero.jpg?v={ver_css}" srcset="img/{slug}/hero-1440.jpg?v={ver_css} 1440w, img/{slug}/hero.jpg?v={ver_css} {hw}w" sizes="100vw" alt="" width="{hw}" height="{hh}" fetchpriority="high">
-          </picture>''', 8)}
+# Portada (Figma: sección «Heros» 302-6204, una por ciudad, con el diseño
+# «hero-v2» 292-5996): foto arriba a todo lo ancho, cifras en una caja sobre
+# la foto, nombre y marcas debajo. La foto lleva zoom (E17) › parallax (E16);
+# mientras no exista img/<slug>/hero.jpg, gris liso (pedido expresamente).
+clase_cabecera = "cabecera cabecera--tinta cabecera--v2"
+ruta_hero = os.path.join(RAIZ, "img", slug, "hero.jpg")
+if os.path.exists(ruta_hero):
+    medidas = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", ruta_hero],
+                             capture_output=True, text=True).stdout
+    hw = re.search(r"pixelWidth: (\d+)", medidas).group(1)
+    hh = re.search(r"pixelHeight: (\d+)", medidas).group(1)
+    foto_portada = f"""      <div class="v2__foto">
+        <div class="v2__zoom" data-zoom="1" data-to="{HERO_ZOOM}" data-start="top top">
+          <div class="v2__mueve" data-media data-image-move="{HERO_MOVE}">
+            <picture>
+              <source srcset="img/{slug}/hero-1440.avif?v={ver_css} 1440w, img/{slug}/hero.avif?v={ver_css} {hw}w" sizes="100vw" type="image/avif">
+              <img src="img/{slug}/hero.jpg?v={ver_css}" srcset="img/{slug}/hero-1440.jpg?v={ver_css} 1440w, img/{slug}/hero.jpg?v={ver_css} {hw}w" sizes="100vw" alt="" width="{hw}" height="{hh}" fetchpriority="high">
+            </picture>
+          </div>
+        </div>"""
+else:
+    foto_portada = """      <!-- PENDIENTE: foto de portada (img/<slug>/hero.* y hero-1440.*) -->
+      <div class="v2__foto v2__foto--vacia">"""
+portada = f"""    <section class="ciudad">
+{foto_portada}
         <div class="v2__datos"{sube("0.2")}>
           <div class="v2__dato"><p class="v2__etiqueta">Operaciones</p><p class="v2__cifra">{e(ap['operaciones'])}</p></div>
           <span class="v2__linea" aria-hidden="true"></span>
@@ -221,25 +221,7 @@ if ap.get("hero") == "v2":
       </div>
       <h1 class="v2__nombre"{sube("0.3")}>{e(ap['nombre'])}</h1>
       <p class="v2__marcas"{sube("0.4")}>{e(ap['marcas'])}</p>
-"""
-    apertura_resto = "    </section>"
-elif ap.get("fondo", True):
-    apertura_fotos = f"""    <section class="ciudad">
-      {foto_hero("ciudad__fondo", f'''          <picture>
-            <source srcset="img/{slug}/fondo.avif" type="image/avif">
-            <img src="img/{slug}/fondo.jpg" alt="" width="3504" height="2476" fetchpriority="high">
-          </picture>''')}
-      <div class="ciudad__capa"{sube("0.4")}><h1 class="ciudad__nombre">{e(ap['nombre'])}</h1></div>
-      {foto_hero("ciudad__recorte", f'''          <picture>
-            <source srcset="img/{slug}/recorte.avif" type="image/avif">
-            <img src="img/{slug}/recorte.png" alt="" width="1752" height="1238">
-          </picture>''')}"""
-else:
-    # Sin foto todavía: fondo de color sólido (pedido expresamente), el gris
-    # del rectángulo de Figma, hasta que llegue la foto y el recorte
-    apertura_fotos = f"""    <section class="ciudad ciudad--sin-foto">
-      <!-- PENDIENTE: foto de apertura y recorte del edificio (PNG con transparencia) -->
-      <div class="ciudad__capa"{sube("0.4")}><h1 class="ciudad__nombre">{e(ap['nombre'])}</h1></div>"""
+    </section>"""
 
 pagina = f"""<!doctype html>
 <html lang="es" data-sk-no-smooth>
@@ -277,9 +259,8 @@ pagina = f"""<!doctype html>
 
   <main id="top">
 
-    <!-- {e(ap['nombre'])} · Apertura (Figma {ap['figma']} · móvil 282-4407) -->
-{apertura_fotos}
-{apertura_resto}
+    <!-- {e(ap['nombre'])} · Portada (Figma, sección «Heros» 302-6204) -->
+{portada}
 
 {chr(10).join(bloques_html)}
 

@@ -1,10 +1,18 @@
 {
   "slug": "oviedo",
   "nombre": "Oviedo",
-  "nombre_px": 378.22,
+  "nombre_px": 277.73,
   "operaciones": "1",
   "superficie": "200 m²",
   "marcas": "Sephora.",
   "figma": "282-2850",
-  "fondo": false
+  "portada": {
+    "figma": "302-6597",
+    "nombre_y": 759.41,
+    "marcas_y": 1062.41,
+    "marcas_ancho": 1216.35,
+    "caja_x": 111.65,
+    "caja_y": 659.89,
+    "caja_ancho": 358.53
+  }
 }

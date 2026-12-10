@@ -1,10 +1,18 @@
 {
   "slug": "salamanca",
   "nombre": "Salamanca",
-  "nombre_px": 258.09,
+  "nombre_px": 254.73,
   "operaciones": "1",
   "superficie": "200 m²",
   "marcas": "Renatta & Go.",
   "figma": "282-2772",
-  "fondo": false
+  "portada": {
+    "figma": "302-6476",
+    "nombre_y": 759.41,
+    "marcas_y": 1062.41,
+    "marcas_ancho": 1216.35,
+    "caja_x": 111.65,
+    "caja_y": 659.89,
+    "caja_ancho": 358.53
+  }
 }

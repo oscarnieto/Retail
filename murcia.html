@@ -16,12 +16,12 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
 
   <!-- CSS del proyecto (diseño) -->
-  <link rel="stylesheet" href="css/estilos.css?v=202612091700">
+  <link rel="stylesheet" href="css/estilos.css?v=202612101000">
   <link rel="icon" href="img/logo-savills.svg" type="image/svg+xml">
 </head>
 <body class="murcia">
 
-  <header class="cabecera cabecera--tinta" data-reveal="up" data-distance="-60" data-start="top bottom">
+  <header class="cabecera cabecera--tinta cabecera--v2" data-reveal="up" data-distance="-60" data-start="top bottom">
     <a class="cabecera__logo" href="index.html"><img src="img/logo-savills.svg" alt="Savills · volver a la portada" width="64" height="64"></a>
     <p class="cabecera__lugar">IBERIA RETAIL HIGH STREET</p>
     <nav class="cabecera__nav" aria-label="Herramientas">
@@ -34,15 +34,18 @@
 
   <main id="top">
 
-    <!-- Murcia · Apertura (Figma 282-2744 · móvil 282-4407) -->
-    <section class="ciudad ciudad--sin-foto">
-      <!-- PENDIENTE: foto de apertura y recorte del edificio (PNG con transparencia) -->
-      <div class="ciudad__capa" data-reveal="up" data-delay="0.4" data-start="top bottom"><h1 class="ciudad__nombre">Murcia</h1></div>
-      <div class="ciudad__datos" data-reveal="up" data-delay="0.2" data-start="top bottom">
-        <div class="ciudad__dato"><p class="ciudad__etiqueta">Operaciones</p><p class="ciudad__cifra">5</p></div>
-        <div class="ciudad__dato"><p class="ciudad__etiqueta">Superficie</p><p class="ciudad__cifra">920 m²</p></div>
+    <!-- Murcia · Portada (Figma, sección «Heros» 302-6204) -->
+    <section class="ciudad">
+      <!-- PENDIENTE: foto de portada (img/<slug>/hero.* y hero-1440.*) -->
+      <div class="v2__foto v2__foto--vacia">
+        <div class="v2__datos" data-reveal="up" data-delay="0.2" data-start="top bottom">
+          <div class="v2__dato"><p class="v2__etiqueta">Operaciones</p><p class="v2__cifra">5</p></div>
+          <span class="v2__linea" aria-hidden="true"></span>
+          <div class="v2__dato"><p class="v2__etiqueta">Superficie</p><p class="v2__cifra">920 m²</p></div>
+        </div>
       </div>
-      <p class="ciudad__marcas" data-reveal="up" data-delay="0.3" data-start="top bottom">Tous · Soloptical · Fermento · Douglas · Celopman.</p>
+      <h1 class="v2__nombre" data-reveal="up" data-delay="0.3" data-start="top bottom">Murcia</h1>
+      <p class="v2__marcas" data-reveal="up" data-delay="0.4" data-start="top bottom">Tous · Soloptical · Fermento · Douglas · Celopman.</p>
     </section>
 
     <!-- 09 · Murcia · 01 · Gran Vía Escultor Salzillo 19 (XL A) (Figma 282-2757) -->
@@ -53,8 +56,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/murcia/01.avif?v=202612091700" type="image/avif">
-                <img src="img/murcia/01.jpg?v=202612091700" alt="Tous, Gran Vía Escultor Salzillo 19" width="1392" height="1260" loading="lazy">
+                <source srcset="img/murcia/01.avif?v=202612101000" type="image/avif">
+                <img src="img/murcia/01.jpg?v=202612101000" alt="Tous, Gran Vía Escultor Salzillo 19" width="1392" height="1260" loading="lazy">
               </picture>
             </div>
           </div>
@@ -75,8 +78,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/murcia/02.avif?v=202612091700" type="image/avif">
-                <img src="img/murcia/02.jpg?v=202612091700" alt="Soloptical, Gran Vía Escultor Salzillo 17" width="1184" height="1360" loading="lazy">
+                <source srcset="img/murcia/02.avif?v=202612101000" type="image/avif">
+                <img src="img/murcia/02.jpg?v=202612101000" alt="Soloptical, Gran Vía Escultor Salzillo 17" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
@@ -94,8 +97,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/murcia/03.avif?v=202612091700" type="image/avif">
-                <img src="img/murcia/03.jpg?v=202612091700" alt="Fermento, Gran Vía Escultor Salzillo 8" width="1184" height="1360" loading="lazy">
+                <source srcset="img/murcia/03.avif?v=202612101000" type="image/avif">
+                <img src="img/murcia/03.jpg?v=202612101000" alt="Fermento, Gran Vía Escultor Salzillo 8" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
@@ -116,8 +119,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/murcia/04.avif?v=202612091700" type="image/avif">
-                <img src="img/murcia/04.jpg?v=202612091700" alt="Douglas, Platería 36" width="1184" height="1360" loading="lazy">
+                <source srcset="img/murcia/04.avif?v=202612101000" type="image/avif">
+                <img src="img/murcia/04.jpg?v=202612101000" alt="Douglas, Platería 36" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
@@ -135,8 +138,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/murcia/05.avif?v=202612091700" type="image/avif">
-                <img src="img/murcia/05.jpg?v=202612091700" alt="Celopman, Plaza Fuensanta 3" width="1184" height="1360" loading="lazy">
+                <source srcset="img/murcia/05.avif?v=202612101000" type="image/avif">
+                <img src="img/murcia/05.jpg?v=202612101000" alt="Celopman, Plaza Fuensanta 3" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>

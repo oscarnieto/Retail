@@ -1,10 +1,18 @@
 {
   "slug": "a-coruna",
   "nombre": "A Coruña",
-  "nombre_px": 291.82,
+  "nombre_px": 277.73,
   "operaciones": "1",
   "superficie": "310 m²",
   "marcas": "Renatta & Go.",
   "figma": "282-2727",
-  "fondo": false
+  "portada": {
+    "figma": "302-6416",
+    "nombre_y": 759.41,
+    "marcas_y": 1062.41,
+    "marcas_ancho": 1216.35,
+    "caja_x": 112,
+    "caja_y": 659.89,
+    "caja_ancho": 358.53
+  }
 }

@@ -1,10 +1,18 @@
 {
   "slug": "castellon",
   "nombre": "Castellón",
-  "nombre_px": 295.01,
+  "nombre_px": 277.73,
   "operaciones": "1",
   "superficie": "350 m²",
   "marcas": "Soloptical.",
   "figma": "282-2816",
-  "fondo": false
+  "portada": {
+    "figma": "302-6537",
+    "nombre_y": 759.41,
+    "marcas_y": 1062.41,
+    "marcas_ancho": 1216.35,
+    "caja_x": 111.65,
+    "caja_y": 659.89,
+    "caja_ancho": 358.53
+  }
 }

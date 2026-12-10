@@ -1,10 +1,18 @@
 {
   "slug": "las-palmas",
   "nombre": "Las Palmas",
-  "nombre_px": 248.74,
+  "nombre_px": 247.73,
   "operaciones": "1",
   "superficie": "300 m²",
   "marcas": "Sephora.",
   "figma": "282-2664",
-  "fondo": false
+  "portada": {
+    "figma": "302-6326",
+    "nombre_y": 759.41,
+    "marcas_y": 1032.41,
+    "marcas_ancho": 1216.35,
+    "caja_x": 112,
+    "caja_y": 659.89,
+    "caja_ancho": 358.53
+  }
 }

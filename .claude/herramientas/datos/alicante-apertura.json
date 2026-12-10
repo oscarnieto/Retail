@@ -1,10 +1,18 @@
 {
   "slug": "alicante",
   "nombre": "Alicante",
-  "nombre_px": 339.67,
+  "nombre_px": 277.73,
   "operaciones": "5",
   "superficie": "2.160 m²",
   "marcas": "Druni · Lola Casademunt · ING · Rossmann · Carrefour Express.",
   "figma": "282-2789",
-  "fondo": false
+  "portada": {
+    "figma": "302-6506",
+    "nombre_y": 759.41,
+    "marcas_y": 1062.41,
+    "marcas_ancho": 1216.35,
+    "caja_x": 111.65,
+    "caja_y": 659.89,
+    "caja_ancho": 358.53
+  }
 }

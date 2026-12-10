@@ -1,16 +1,18 @@
 {
   "slug": "barcelona",
   "nombre": "Barcelona",
-  "nombre_px": 277.7,
+  "nombre_px": 277.73,
   "operaciones": "24",
   "superficie": "19.455 m²",
   "marcas": "Brandy Melville · Orange · Telefónica · Cortefiel · Snipes · Tissot · Swarovski · Levi’s · New Era · Dan John · IZIPIZI · Natura · Rivera · Marella · Vicio · Pasture · Aldi · Ametller Origen · Bauhaus · On Air · Party Fiesta · Tapa Tapa · 365 Obrador · Racine.",
   "figma": "282-2488",
-  "fondo": false,
-  "hero": "v2",
-  "hero_img": [
-    2880,
-    1530
-  ],
-  "hero_figma": "292-5996"
+  "portada": {
+    "figma": "302-6205",
+    "nombre_y": 759.41,
+    "marcas_y": 1062.41,
+    "marcas_ancho": 903.7,
+    "caja_x": 103.48,
+    "caja_y": 659.89,
+    "caja_ancho": 354.31
+  }
 }
