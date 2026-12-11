@@ -224,7 +224,7 @@ portada = f"""    <section class="ciudad">
     </section>"""
 
 pagina = f"""<!doctype html>
-<html lang="es" data-sk-no-smooth>
+<html lang="es">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">

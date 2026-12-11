@@ -46,7 +46,7 @@
 - No modificar los archivos del kit salvo petición expresa. El diseño va en el CSS del proyecto.
 - Toda página HTML nueva parte de `.claude/skills/scrollkit/plantilla.html`.
 - Efectos que no estén en el kit solo si se piden expresamente; anotarlos aquí.
-- La landing solo lleva los efectos pedidos expresamente (portada, índice y pie; ver abajo). El smooth scroll (E01) está desactivado con `data-sk-no-smooth` en `<html>` hasta que se pida.
+- La landing solo lleva los efectos pedidos expresamente (portada, índice y pie; ver abajo). El smooth scroll (E01) está activo en toda la web (pedido expresamente, 11-12-2026), con la inercia por defecto del kit (sin `data-sk-lerp`); no volver a poner `data-sk-no-smooth` en `<html>`. Si se añade un bloque con scroll propio (p. ej. un aviso o una lista desplegable), ponerle `data-lenis-prevent`.
 
 ### Índice: marca amarilla al pasar el ratón (pedido expresamente con un pantallazo, 11-12-2026; no es de ScrollKit)
 
