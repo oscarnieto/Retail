@@ -78,3 +78,45 @@
   window.addEventListener('load', centrar);
   centrar();
 })();
+
+/* ---------- Fondo del rebote al final de la página ----------
+   En la mitad de abajo de la página el lienzo toma el color del pie (.al-final
+   en <html>, ver estilos.css): al pasarse de scroll al final (rebote de macOS
+   e iOS) no asoma el papel bajo el pie. Arriba sigue siendo papel. */
+(function () {
+  var raiz = document.documentElement;
+  var abajo = null;
+  var mirar = function () {
+    var ahora = window.scrollY > (raiz.scrollHeight - window.innerHeight) / 2;
+    if (ahora !== abajo) { abajo = ahora; raiz.classList.toggle('al-final', ahora); }
+  };
+  window.addEventListener('scroll', mirar, { passive: true });
+  window.addEventListener('resize', mirar);
+  window.addEventListener('load', mirar);
+  mirar();
+})();
+
+/* ---------- Índice: negrita letra a letra al pasar el ratón ----------
+   Divide el nombre de cada ciudad enlazada en letras con su orden (--i) para
+   que estilos.css las pase a negrita de izquierda a derecha (pedido
+   expresamente). Los lectores de pantalla leen el nombre entero (.oculto). */
+(function () {
+  Array.prototype.forEach.call(document.querySelectorAll('a.fila .fila__ciudad'), function (ciudad) {
+    var texto = ciudad.textContent;
+    var lector = document.createElement('span');
+    lector.className = 'oculto';
+    lector.textContent = texto;
+    var letras = document.createElement('span');
+    letras.className = 'fila__letras';
+    letras.setAttribute('aria-hidden', 'true');
+    Array.prototype.forEach.call(Array.from(texto), function (letra, i) {
+      var s = document.createElement('span');
+      s.textContent = letra;
+      s.style.setProperty('--i', i);
+      letras.appendChild(s);
+    });
+    ciudad.textContent = '';
+    ciudad.appendChild(lector);
+    ciudad.appendChild(letras);
+  });
+})();

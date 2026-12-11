@@ -36,7 +36,7 @@ pagina = f"""<!doctype html>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
 
   <!-- CSS del proyecto (diseño) -->
   <link rel="stylesheet" href="css/estilos.css?v={ver_css}">
