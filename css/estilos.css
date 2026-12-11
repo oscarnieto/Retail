@@ -113,14 +113,16 @@ picture { display: block; }
   background: var(--tinta);
   color: var(--blanco);
 }
+/* Foto con zoom (E17, de 1 a 1,1 desde arriba del todo) › parallax (E16) ›
+   <picture>, como en las portadas de ciudad (pedido expresamente) */
 .portada__foto,
-.portada__foto img {
+.portada__zoom {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
 }
-.portada__foto img { object-fit: cover; }
+.portada__mueve { width: 100%; height: 100%; }
+:where(.portada__mueve) > picture { display: block; height: 100%; }
+.portada__foto img { width: 100%; height: 100%; object-fit: cover; }
 /* Relleno de Figma: foto + tinta al 51 % */
 .portada__foto::after {
   content: "";

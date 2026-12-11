@@ -16,12 +16,12 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
 
   <!-- CSS del proyecto (diseño) -->
-  <link rel="stylesheet" href="css/estilos.css?v=202612111000">
+  <link rel="stylesheet" href="css/estilos.css?v=202612111200">
   <link rel="icon" href="img/logo-savills.svg" type="image/svg+xml">
 </head>
 <body>
 
-  <header class="cabecera">
+  <header class="cabecera" data-reveal="up" data-distance="-60" data-start="top bottom">
     <a class="cabecera__logo" href="#top"><img src="img/logo-savills.svg" alt="Savills" width="64" height="64"></a>
     <nav class="cabecera__nav" aria-label="Herramientas">
       <!-- PENDIENTE: enlaces de INGLÉS y PDF -->
@@ -35,18 +35,24 @@
 
     <!-- 00 · Portada (Figma 282:2320 · móvil 282:4366) -->
     <section class="portada">
-      <picture class="portada__foto">
-        <source srcset="img/portada.avif" type="image/avif">
-        <img src="img/portada.jpg" alt="" width="1456" height="816" fetchpriority="high">
-      </picture>
+      <div class="portada__foto">
+        <div class="portada__zoom" data-zoom="1" data-to="1.1" data-start="top top">
+          <div class="portada__mueve" data-media data-image-move="12">
+            <picture>
+              <source srcset="img/portada.avif" type="image/avif">
+              <img src="img/portada.jpg" alt="" width="1456" height="816" fetchpriority="high">
+            </picture>
+          </div>
+        </div>
+      </div>
       <div class="portada__velo" aria-hidden="true"></div>
 
-      <div class="portada__cabecera">
+      <div class="portada__cabecera" data-reveal="up" data-delay="0.2" data-start="top bottom">
         <h1 class="portada__titulo">El Retail se <em><span class="ls-3">m</span><span class="ls-9">u</span><span class="ls-3">eve</span></em>,<br><em class="ls-4">nosotros</em><em> </em><em class="ls-4">sabemos</em><br>hacia dónde</h1>
         <p class="portada__meta">Nº 01 · Diciembre 2026 · IBERIA Retail High Street</p>
       </div>
 
-      <div class="cifra cifra--portada" aria-label="160 operaciones firmadas" role="img">
+      <div class="cifra cifra--portada" aria-label="160 operaciones firmadas" role="img" data-reveal="up" data-delay="0.7" data-start="top bottom">
         <span class="cifra__num" aria-hidden="true">160</span>
         <img class="cifra__svg" src="img/cifra-160-movil.svg" alt="" width="417" height="256">
         <span class="cifra__vertical" aria-hidden="true">Operaciones<span class="solo-escritorio">&nbsp;&nbsp;</span> firmadas</span>

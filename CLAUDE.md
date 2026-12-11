@@ -46,7 +46,7 @@
 - No modificar los archivos del kit salvo petición expresa. El diseño va en el CSS del proyecto.
 - Toda página HTML nueva parte de `.claude/skills/scrollkit/plantilla.html`.
 - Efectos que no estén en el kit solo si se piden expresamente; anotarlos aquí.
-- La landing va sin efectos (maqueta fiel a Figma). El smooth scroll (E01) está desactivado con `data-sk-no-smooth` en `<html>` hasta que se pida.
+- La landing solo lleva los efectos pedidos expresamente (portada, índice y pie; ver abajo). El smooth scroll (E01) está desactivado con `data-sk-no-smooth` en `<html>` hasta que se pida.
 
 ### Índice: negrita al pasar el ratón (pedido expresamente, 11-12-2026; no es de ScrollKit)
 
@@ -72,7 +72,12 @@
   - **Foto:** zoom E17 (`.v2__zoom`, de 1 a 1,1 con `data-start="top top"`, para que al cargar se vea como en Figma) › parallax E16 (`.v2__mueve`, `data-image-move="12"`) › `<picture>`. Las portadas sin foto no llevan estas capas.
   - **Valores:** en las constantes `CABECERA_BAJA`, `HERO_MOVE` y `HERO_ZOOM` de `generar_ciudad.py`.
   - **Página de cookies:** `generar_legal.py` quita la entrada de la cabecera que copia de Madrid.
-  - **Portada de la landing:** sigue sin efectos.
+  - **Portada de la landing** (pedido expresamente, 11-12-2026), con los mismos valores que las de ciudad:
+    - cabecera con E13 desde arriba (`data-distance="-60"`);
+    - el título y la línea «Nº 01 · …» (`.portada__cabecera`) suben con E13 `up` a 0,2 s;
+    - la cifra «160 operaciones firmadas» sube igual, 0,5 s después (0,7 s);
+    - todos llevan `data-start="top bottom"`;
+    - la foto lleva zoom E17 (`.portada__zoom`, de 1 a 1,1 con `data-start="top top"`) › parallax E16 (`.portada__mueve`, `data-image-move="12"`) › `<picture>`; el velo de tinta (`.portada__foto::after`) queda por encima.
 
 - Fotos de las operaciones: E16 + E17 + E18 con los valores de la demo del kit (pedido expresamente: `data-image-move="25"`, `data-zoom="1.35"`, `data-reveal="clip"`; la foto de la derecha de cada fila con `data-delay="0.2"`, como en la demo). Una capa por efecto para que no se pisen: `.op__foto` (E18, recorta y escala su primer `[data-media]`) › `.op__zoom` (`data-media` + E17, escala su hijo) › `.op__mueve` (`data-media` + E16, mueve el `<picture>`). Valores en las constantes de `generar_ciudad.py`. La primera foto de cada ciudad NO lleva cortina de entrada (E18), solo E17 y E16: visible desde el principio, porque tras la portada a pantalla completa parecía que no había nada al bajar (pedido expresamente).
 
