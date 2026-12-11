@@ -267,7 +267,7 @@ pagina = f"""<!doctype html>
   </main>
 
   <!-- E24: el pie sube por encima del índice, que queda fijo y se oscurece -->
-  <div class="pila" data-stack data-shade="0.5">
+  <div class="pila" data-stack data-shade="0">
 
 {indice_html}
 

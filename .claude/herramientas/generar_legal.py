@@ -55,7 +55,7 @@ pagina = f"""<!doctype html>
   </main>
 
   <!-- E24: el pie sube por encima del texto de la política, como en el resto de páginas -->
-  <div class="pila" data-stack data-shade="0.5">
+  <div class="pila" data-stack data-shade="0">
 
     <section class="legal__cuerpo">
       <div class="legal__texto">
