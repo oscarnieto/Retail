@@ -95,28 +95,3 @@
   window.addEventListener('load', mirar);
   mirar();
 })();
-
-/* ---------- Índice: negrita letra a letra al pasar el ratón ----------
-   Divide el nombre de cada ciudad enlazada en letras con su orden (--i) para
-   que estilos.css las pase a negrita de izquierda a derecha (pedido
-   expresamente). Los lectores de pantalla leen el nombre entero (.oculto). */
-(function () {
-  Array.prototype.forEach.call(document.querySelectorAll('a.fila .fila__ciudad'), function (ciudad) {
-    var texto = ciudad.textContent;
-    var lector = document.createElement('span');
-    lector.className = 'oculto';
-    lector.textContent = texto;
-    var letras = document.createElement('span');
-    letras.className = 'fila__letras';
-    letras.setAttribute('aria-hidden', 'true');
-    Array.prototype.forEach.call(Array.from(texto), function (letra, i) {
-      var s = document.createElement('span');
-      s.textContent = letra;
-      s.style.setProperty('--i', i);
-      letras.appendChild(s);
-    });
-    ciudad.textContent = '';
-    ciudad.appendChild(lector);
-    ciudad.appendChild(letras);
-  });
-})();

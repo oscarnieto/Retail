@@ -12,8 +12,8 @@
 ## Estructura
 
 - Web estática sin compilación: páginas `.html` en la raíz, estilos en `css/estilos.css`, código en `js/main.js`, imágenes en `img/`.
-- Fondo del lienzo (11-12-2026): papel arriba y tinta en la mitad de abajo de la página (`html.al-final`, que pone `js/main.js` al hacer scroll), para que en el rebote del scroll de macOS e iOS no asome el papel bajo el pie. El `body` sigue en papel. (El «fondo de otro color» del que se quejaba el usuario era en realidad el oscurecido de E24: ver «Pie».)
-- Montserrat se carga como fuente variable (`wght@300..700` en la URL de Google Fonts de todas las páginas y de los generadores) para poder animar el grosor.
+- Fondo del lienzo (11-12-2026): papel arriba y tinta en la mitad de abajo de la página (`html.al-final`, que pone `js/main.js` al hacer scroll), para que en el rebote del scroll de macOS e iOS no asome el papel bajo el pie. El `body` sigue en papel. (El «fondo de otro color» del que se quejaba el usuario era en realidad el oscurecido de E24, ya quitado: ver «Pie».)
+- Montserrat se carga como fuente variable (`wght@300..700` en la URL de Google Fonts de todas las páginas y de los generadores). Se puso para animar el grosor en el índice; ese efecto se quitó, pero la fuente variable se mantiene.
 - `.nojekyll` en la raíz para que GitHub Pages sirva los archivos tal cual. No borrarlo.
 - Cabecera, menú y pie se repiten en cada página HTML: al cambiarlos, actualizar todas las páginas.
 
@@ -48,14 +48,19 @@
 - Efectos que no estén en el kit solo si se piden expresamente; anotarlos aquí.
 - La landing solo lleva los efectos pedidos expresamente (portada, índice y pie; ver abajo). El smooth scroll (E01) está desactivado con `data-sk-no-smooth` en `<html>` hasta que se pida.
 
-### Índice: negrita al pasar el ratón (pedido expresamente, 11-12-2026; no es de ScrollKit)
+### Índice: marca amarilla al pasar el ratón (pedido expresamente con un pantallazo, 11-12-2026; no es de ScrollKit)
 
-- Al pasar el ratón (o con el foco del teclado) por una ciudad del índice, su nombre pasa de 300 a 700 letra a letra, de izquierda a derecha: `js/main.js` divide cada `.fila__ciudad` enlazada en letras (`.fila__letras > span`, con `--i`) y deja el nombre entero en `.oculto` para los lectores de pantalla; en `estilos.css`, `transition: font-weight 0.45s` con `transition-delay: --i × 0,035 s`. Sin animación con movimiento reducido.
+- Sustituye a la negrita letra a letra, que se quitó a petición del usuario.
+- Al pasar el ratón (o con el foco del teclado) por una ciudad, un bloque amarillo #ffde00 cubre el nombre avanzando de izquierda a derecha. Al salir se recoge también hacia la derecha.
+- Cada nombre va en `<span class="fila__marca">` dentro de `.fila__ciudad`, en `index.html`; el generador lo copia a las ciudades.
+- En `estilos.css` es un `linear-gradient` cuyo `background-size` pasa de 0 % a 100 % en 0,45 s.
+- Medidas del pantallazo: sobresale 0,24em a la izquierda y 0,17em a la derecha (compensado con márgenes negativos) y ocupa el 83 % del alto de la letra.
+- El texto se queda en 300. Sin animación con movimiento reducido.
 
 ### Pie (Figma 296-6061)
 
 - El pie está en `index.html` y el generador lo copia en todas las ciudades (regenerar si cambia). Sin móvil en Figma: logo, menú y enlaces en filas que se reparten y la frase al ancho de la pantalla (6,42vw, misma proporción que a 1440).
-- E24 (pedido expresamente): `<div class="pila" data-stack data-shade="0">` fuera de `<main>` con la última sección y el pie; el pie sube sobre el índice (ciudades) o sobre la apertura de Portugal (portada), que quedan fijos. Sin oscurecer (`data-shade="0"`, pedido expresamente el 11-12-2026): el pie es más bajo que la pantalla, así que al final de la página la sección de detrás se quedaba a medio oscurecer, con un tono grisáceo encima del pie.
+- Sin E24 (quitado a petición del usuario el 11-12-2026): el pie va a continuación de la última sección, con scroll normal. Queda el envoltorio `<div class="pila">` fuera de `<main>`, sin atributos ni estilos, con la última sección y el pie. No volver a poner `data-stack` salvo que se pida.
 - «IBERIA RETAIL HIGH STREET» (#cad4de al 6 %): entra letra a letra con E10 (`data-reveal="chars"`, `data-start="top bottom"` por estar al final de la página, `data-stagger="0.03"`) y lleva el foco de luz del lema del pie de Residential V2 (pedidos expresamente): degradado radial recortado al texto que sigue al ratón (suavizado 0,1) y vuelve al centro al salir; en táctil, quieto en el centro. Como SplitText divide la frase en letras, el degradado va en cada letra (`.pie__letra`, `--x`/`--y` por letra, en `js/main.js`); radios menores que en Residential (0,9em / 2,6em) porque aquí las letras son mucho más grandes.
 - Enlaces: «Ir a Savills.es» → savills.es; «Volver arriba» → `#top`; «Política de cookies» → `politica-de-cookies.html` (en pestaña nueva, pedido expresamente, como «Protección de datos»); «Configurar cookies» → botón `data-cookie-settings` (abre el aviso); «Protección de datos» → savills.es/footer/proteccion-de-datos-y-cookies.aspx. PENDIENTE: «Descargar PDF» (sin `href`).
 
