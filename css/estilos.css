@@ -147,24 +147,23 @@ picture { display: block; }
   top: 56px;
   left: 0;
   right: 0;
-  max-height: calc(100vh - 56px);
-  max-height: calc(100svh - 56px);
-  overflow: auto;
+  /* Una columna en el orden del índice, con scroll vertical: se ven 12
+     ciudades y el resto al desplazar (pedido expresamente, 14-12-2026).
+     --fila = relleno de 6 + 6 y línea de 12,5 × 1,15 */
+  --fila: 26.375px;
+  max-height: calc(16px + 12 * var(--fila));
+  overflow-y: auto;
   overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(37, 39, 58, 0.35) transparent;
   padding: 16px var(--m) 24px;
-  /* En el orden del índice, de arriba abajo y en dos columnas */
-  display: grid;
-  grid-template-rows: repeat(10, auto);
-  grid-auto-flow: column;
-  grid-auto-columns: 1fr;
-  column-gap: 24px;
   background: rgba(239, 232, 227, 0.94);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
 }
 .pais__lista[hidden] { display: none; }
-.pais__lista li { padding: 6px 0; white-space: nowrap; }
+.pais__lista li { padding: 6px 0; font-size: 12.5px; line-height: 1.15; white-space: nowrap; }
 /* Al pasar el ratón, la misma marca amarilla que el índice */
 .pais__lista a {
   padding: 0 0.17em 0 0.24em;
@@ -288,8 +287,9 @@ picture { display: block; }
 .carta__texto p + p { margin-top: 18px; }
 
 /* ---------- 00 · Índice (móvil) ---------- */
+/* En móvil el collage va pegado al pie, sin hueco debajo (pedido expresamente) */
 .indice {
-  padding: 144px var(--m) 104px;
+  padding: 144px var(--m) 0;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -332,6 +332,9 @@ picture { display: block; }
   color: var(--tinta);
 }
 .fila__ops { flex: none; }
+/* El PNG tiene 23 px transparentes abajo (de 640): se compensan para que
+   los edificios toquen el pie */
+.indice__collage { margin-bottom: calc(-23 / 1920 * 100%); }
 .indice__collage img { width: 100%; height: auto; }
 
 /* ---------- 00 · Apertura · España (móvil 402 × 874) ----------
@@ -418,13 +421,11 @@ picture { display: block; }
     top: calc(100% + 24.6 * var(--s));
     left: calc(-24 * var(--s));
     right: auto;
-    max-height: none;
-    overflow: visible;
-    padding: calc(18 * var(--s)) calc(24 * var(--s)) calc(22 * var(--s));
-    grid-auto-columns: auto;
-    column-gap: calc(48 * var(--s));
+    --fila: calc(26.375 * var(--s));
+    max-height: calc(18 * var(--s) + 12 * var(--fila));
+    padding: calc(18 * var(--s)) calc(40 * var(--s)) calc(22 * var(--s)) calc(24 * var(--s));
   }
-  .pais__lista li { padding: calc(6 * var(--s)) 0; }
+  .pais__lista li { padding: calc(6 * var(--s)) 0; font-size: max(9px, calc(12.5 * var(--s))); }
   .pais__lista a { font-size: max(9px, calc(12.5 * var(--s))); }
 
   /* Cifras: texto en Playfair (en móvil, SVG de Figma) */
