@@ -706,23 +706,25 @@ picture { display: block; }
   bottom: 16px;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 19px;
   padding: 8px 16px;
 }
+/* Cifras y etiquetas un 20 % mayores que en Figma (pedido expresamente,
+   14-12-2026); la línea y el hueco crecen en proporción */
 .v2__etiqueta {
-  font: 400 9px/1.5 var(--sans);
+  font: 400 10.5px/1.5 var(--sans);
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: #efe8e3;
 }
 .v2__cifra {
-  margin-top: -4px;
-  font: 400 28px/1.1 var(--serif);
+  margin-top: -5px;
+  font: 400 33px/1.1 var(--serif);
   letter-spacing: -0.01em;
   color: #efe8e3;
   white-space: nowrap;
 }
-.v2__linea { flex: none; width: 1px; height: 40px; background: #ffdf07; }
+.v2__linea { flex: none; width: 1px; height: 48px; background: #ffdf07; }
 .v2__nombre {
   margin: 8px 0 0;
   padding: 0 18px;
@@ -1007,13 +1009,13 @@ a.fila:focus-visible .fila__marca { background-position: left 58%; background-si
     bottom: auto;
     width: calc(354.3 * var(--f));
     height: calc(81.1 * var(--f));
-    gap: calc(29 * var(--f));
+    gap: calc(35 * var(--f));
     padding: 0 0 0 calc(20.4 * var(--f));
   }
-  .v2__etiqueta { font-size: max(9px, calc(10.5 * var(--f))); }
+  .v2__etiqueta { font-size: max(10px, calc(12.6 * var(--f))); }
   /* La cifra empieza 6 px por debajo de la etiqueta (cajas solapadas), como en Figma */
-  .v2__cifra { margin-top: calc(-9.75 * var(--f)); font-size: calc(45 * var(--f)); }
-  .v2__linea { height: calc(61.9 * var(--f)); }
+  .v2__cifra { margin-top: calc(-11.7 * var(--f)); font-size: calc(54 * var(--f)); }
+  .v2__linea { height: calc(74.3 * var(--f)); }
   .v2__nombre {
     position: absolute;
     left: calc(103.5 * var(--s));
