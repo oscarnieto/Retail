@@ -12,8 +12,14 @@ Ciudad:  python3 -I .claude/herramientas/preparar_portada.py <slug> [fuente]
   Después, regenerar la ciudad con generar_ciudad.py.
 
 Home:    python3 -I .claude/herramientas/preparar_portada.py portada [fuente]
-  Escribe img/portada.avif / .jpg (al tamaño de la fuente, 1456 × 816) e
-  img/portada-movil.avif / .jpg (recorte central de 3:4 a toda la altura).
+  Con la proporción de la fuente (la foto de Figma, 1456 × 816, ampliada ×4 con
+  superresolucion.swift) escribe en img/:
+    portada.avif / .jpg        2880 de ancho                     AVIF q45 · JPEG q70
+    portada-1920.avif / .jpg   1920 de ancho                     AVIF q55 · JPEG q72
+    portada-1440.avif / .jpg   1440 de ancho                     AVIF q55 · JPEG q72
+    portada-movil.avif / .jpg  recorte central de 3:4 a toda la altura  AVIF q50 · JPEG q72
+  Si la fuente es más pequeña, no se amplía. Después, ajustar width/height y el
+  srcset de la portada en index.html si cambian las medidas.
 
 La fuente es el recorte de Figma a 2x («city-img» del frame hero-<ciudad>, 2880 ×
 1530) o, si no lo hay, la portadilla de la ciudad en el PowerPoint (con otra
@@ -88,14 +94,26 @@ def main():
             fuente = fuente_de(os.path.join(RAIZ, "Assets", "imgs", "portada-fuente"),
                                os.path.join(RAIZ, "img", "portada.jpg"), dada)
             print(f"Fuente: {os.path.relpath(fuente, RAIZ)}")
+            png = os.path.join(tmp, "fuente.png")
+            sips("-s", "format", "png", fuente, "--out", png)
+            ancho, alto = medidas(png)
+            par = lambda v: int(v) - int(v) % 2
+            prop = ancho / alto
+            tw = par(min(2880, ancho))
+            th = par(round(tw / prop))
             base = os.path.join(tmp, "base.png")
-            sips("-s", "format", "png", fuente, "--out", base)
-            ancho, alto = medidas(base)
-            codifica(base, os.path.join(RAIZ, "img", "portada"), 55, 72)
-            recorte = round(alto * 0.75 / 2) * 2
+            sips("-z", str(th), str(tw), png, "--out", base)
+            codifica(base, os.path.join(RAIZ, "img", "portada"), 45, 70)
+            for objetivo in (1920, 1440):
+                w = par(min(objetivo, tw))
+                h = par(round(w / prop))
+                version = os.path.join(tmp, f"{objetivo}.png")
+                sips("-z", str(h), str(w), base, "--out", version)
+                codifica(version, os.path.join(RAIZ, "img", f"portada-{objetivo}"), 55, 72)
+            recorte = par(th * 0.75)
             movil = os.path.join(tmp, "movil.png")
-            sips("-c", str(alto), str(recorte), "--cropOffset", "0", str((ancho - recorte) // 2), base, "--out", movil)
-            codifica(movil, os.path.join(RAIZ, "img", "portada-movil"), 55, 72)
+            sips("-c", str(th), str(recorte), "--cropOffset", "0", str((tw - recorte) // 2), base, "--out", movil)
+            codifica(movil, os.path.join(RAIZ, "img", "portada-movil"), 50, 72)
             return
 
         carpeta = os.path.join(RAIZ, "img", slug)
