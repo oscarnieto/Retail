@@ -14,7 +14,15 @@ Escribe:
 Las fotos deben estar en img/<slug>/NN.avif + NN.jpg (recorte de Figma a 2x)
 y la de la portada, cuando la haya, en img/<slug>/hero.*, hero-1920.*,
 hero-1440.* y hero-movil.*, hechas con preparar_portada.py a partir del recorte
-de Figma a 2x (2880 × 1530). Sin ella, la portada lleva un gris liso.
+de Figma a 2x (2880 × 1530) o de la portadilla del PowerPoint. Sin ella, la
+portada lleva un gris liso.
+
+Una ficha puede llevar dos fotos (operaciones agrupadas en el PowerPoint v2,
+p. ej. «Madrid · 14–15»): las fotos del bloque se emparejan con la ficha más
+cercana y cada una usa como archivo su clave "n" (o el número de la ficha).
+
+La cabecera es la de index.html, con la ciudad de la página puesta en su país
+y marcada en su lista, y el otro país atenuado (pais--otro).
 """
 import html
 import json
@@ -42,7 +50,6 @@ E18_RETRASO = "0.2"  # segunda foto de una misma fila
 # cifras suben escalonados (E13 «up») y la foto lleva parallax suave (E16) y
 # zoom al hacer scroll (E17 de 1 a HERO_ZOOM desde arriba del todo, para que
 # al cargar la foto se vea a su tamaño, como en Figma).
-CABECERA_BAJA = "-60"
 HERO_MOVE = "12"
 HERO_ZOOM = "1.1"
 # data-start="top bottom": todo lo de la portada está a la vista al cargar, y
@@ -109,55 +116,63 @@ for bi, f in enumerate(datos, 1):
     alto = (abajo - arriba) + pad_arriba + pad_abajo
     css.append(f"  .{slug} .{b} {{ height: {S(alto)}; }}")
 
-    # Emparejar cada foto con su ficha (la más cercana)
-    pares = []
+    # Emparejar cada foto con su ficha (la más cercana); una ficha puede
+    # llevar dos fotos (operaciones agrupadas), de izquierda a derecha
+    de_ficha = {id(fi): [] for fi in fichas}
     for fo in fotos:
         cx, cy = fo["x"] + fo["w"] / 2, fo["y"] + fo["h"] / 2
         fi = min(fichas, key=lambda k: (k["x"] + k["w"] / 2 - cx) ** 2 + (k["y"] + k["h"] / 2 - cy) ** 2)
-        pares.append((fo, fi))
+        de_ficha[id(fi)].append(fo)
     # Orden de lectura: por número de operación
-    pares.sort(key=lambda p: p[1]["t"]["Etiqueta"]["chars"])
+    orden = sorted((fi for fi in fichas if de_ficha[id(fi)]), key=lambda fi: fi["t"]["Etiqueta"]["chars"])
 
     arts = []
-    for fo, fi in pares:
+    for fi in orden:
         t = fi["t"]
         etiqueta = t["Etiqueta"]["chars"]
-        n = etiqueta.split("·")[1].strip()
+        # «Madrid · 07» o, si agrupa dos operaciones, «Madrid · 14–15»: la
+        # ficha toma el primer número
+        n = re.findall(r"\d+", etiqueta.split("·")[1])[0]
         direccion = t["Dirección"]["chars"]
         operador = t["Operador"]["chars"]
         superficie = t["Superficie"]["chars"]
         texto = t["Texto"]["chars"]
         o = f"o{n}"
         variante = "s" if fi["comp"] == "Formato=Web S" else "l"
-        css.append(f"  .{slug} .{o} .op__foto {{ left: {S(fo['x'])}; top: {S(fo['y'] + dy)}; width: {S(fo['w'])}; height: {S(fo['h'])}; }}")
         css.append(f"  .{slug} .{o} .ficha {{ left: {S(fi['x'])}; top: {S(fi['y'] + dy)}; width: {S(fi['w'])}; }}")
-        ancho_img, alto_img = round(fo["w"] * 2), round(fo["h"] * 2)
         alt = f"{operador}, {direccion}"
-        # E18: la foto de la derecha de una fila entra 0,2 s después
-        segunda = any(o2 is not fo and abs(o2["y"] - fo["y"]) < 1 and o2["x"] < fo["x"] for o2, _ in pares)
-        retraso = f' data-delay="{E18_RETRASO}"' if segunda else ""
-        # Primera foto de la página: sin cortina de entrada (E18), visible desde el
-        # principio, porque tras la portada a pantalla completa parecía que no había
-        # nada (pedido expresamente). Mantiene E17 y E16.
-        entrada = ' data-reveal="clip"'
-        if bi == 1 and (fo, fi) == pares[0]:
-            entrada, retraso = "", ""
-        if os.path.exists(os.path.join(RAIZ, "img", slug, f"{n}.jpg")):
-            foto = f"""        <!-- E18 (cortina) › E17 (zoom) › E16 (desplazamiento): una capa por efecto -->
-        <div class="op__foto"{entrada}{retraso}>
+        fotos_html = []
+        for k, fo in enumerate(sorted(de_ficha[id(fi)], key=lambda fo: fo["x"])):
+            nf = fo.get("n", n)  # número del archivo de la foto
+            extra = "" if k == 0 else f" f{k + 1}"
+            css.append(f"  .{slug} .{o} .op__foto{extra.replace(' ', '.')} {{ left: {S(fo['x'])}; top: {S(fo['y'] + dy)}; width: {S(fo['w'])}; height: {S(fo['h'])}; }}")
+            ancho_img, alto_img = round(fo["w"] * 2), round(fo["h"] * 2)
+            # E18: la foto de la derecha de una fila entra 0,2 s después
+            segunda = any(o2 is not fo and abs(o2["y"] - fo["y"]) < 1 and o2["x"] < fo["x"] for o2 in fotos)
+            retraso = f' data-delay="{E18_RETRASO}"' if segunda else ""
+            # Primera foto de la página: sin cortina de entrada (E18), visible desde el
+            # principio, porque tras la portada a pantalla completa parecía que no había
+            # nada (pedido expresamente). Mantiene E17 y E16.
+            entrada = ' data-reveal="clip"'
+            if bi == 1 and fi is orden[0] and k == 0:
+                entrada, retraso = "", ""
+            if os.path.exists(os.path.join(RAIZ, "img", slug, f"{nf}.jpg")):
+                fotos_html.append(f"""        <!-- E18 (cortina) › E17 (zoom) › E16 (desplazamiento): una capa por efecto -->
+        <div class="op__foto{extra}"{entrada}{retraso}>
           <div class="op__zoom" data-media data-zoom="{E17_ZOOM}">
             <div class="op__mueve" data-media data-image-move="{E16_MOVE}">
               <picture>
-                <source srcset="img/{slug}/{n}.avif?v={ver_css}" type="image/avif">
-                <img src="img/{slug}/{n}.jpg?v={ver_css}" alt="{e(alt)}" width="{ancho_img}" height="{alto_img}" loading="lazy">
+                <source srcset="img/{slug}/{nf}.avif?v={ver_css}" type="image/avif">
+                <img src="img/{slug}/{nf}.jpg?v={ver_css}" alt="{e(alt)}" width="{ancho_img}" height="{alto_img}" loading="lazy">
               </picture>
             </div>
           </div>
-        </div>"""
-        else:
-            # Sin foto (en Figma, hueco blanco «Foto · … [PLACEHOLDER]»)
-            foto = """        <!-- PENDIENTE: foto de la operación -->
-        <div class="op__foto op__foto--vacia" aria-hidden="true"></div>"""
+        </div>""")
+            else:
+                # Sin foto (en Figma, hueco blanco «Foto · … [PLACEHOLDER]»)
+                fotos_html.append(f"""        <!-- PENDIENTE: foto de la operación -->
+        <div class="op__foto{extra} op__foto--vacia" aria-hidden="true"></div>""")
+        foto = "\n".join(fotos_html)
         arts.append(f"""      <article class="op {o}" id="{slug}-{n}">
 {foto}
         <div class="ficha ficha--{variante}">
@@ -167,7 +182,9 @@ for bi, f in enumerate(datos, 1):
           <p class="ficha__texto">{e(texto)}</p>
         </div>
       </article>""")
-    bloques_html.append(f"""    <!-- {e(f['name'])} (Figma {f['id'].replace(':', '-')}) -->
+    origen = (f"PowerPoint v2, diapositiva {f['id'][7:]}" if f["id"].startswith("ppt-v2-")
+              else f"Figma {f['id'].replace(':', '-')}")
+    bloques_html.append(f"""    <!-- {e(f['name'])} ({origen}) -->
     <section class="bloque bloque--{tipo} {b}">
 {chr(10).join(arts)}
     </section>""")
@@ -175,7 +192,29 @@ for bi, f in enumerate(datos, 1):
 css.append("}")
 css.append(f"/* <<< {slug} */")
 
-total_ops = sum(1 for f in datos for it in f["items"] if it["type"] == "INSTANCE")
+total_ops = sum(len(re.findall(r"\d+", it["t"]["Etiqueta"]["chars"].split("·")[1]))
+                for f in datos for it in f["items"]
+                if it["type"] == "INSTANCE" and it.get("comp", "").startswith("Formato"))
+
+# Cabecera: la de index.html (Figma «Cabecera web»), con la ciudad de la página
+# en su país y marcada en la lista, y el otro país atenuado
+m = re.search(r"  <header class=\"cabecera\".*?</header>", index, re.S)
+cabecera_html = m.group(0)
+pais_html = re.findall(r"      <div class=\"pais\" data-pais>.*?\n      </div>", cabecera_html, re.S)
+assert len(pais_html) == 2, "la cabecera de index.html debe tener España y Portugal"
+enlace = f'<a href="{slug}.html">'
+for bloque_pais in pais_html:
+    if enlace in bloque_pais:
+        nuevo = bloque_pais.replace(enlace, f'<a href="{slug}.html" aria-current="page">')
+        nuevo = nuevo.replace('<span class="pais__ciudad">Ciudad</span>', f'<span class="pais__ciudad">{e(ap["nombre"])}</span>')
+    else:
+        nuevo = bloque_pais.replace('<div class="pais" data-pais>', '<div class="pais pais--otro" data-pais>')
+    cabecera_html = cabecera_html.replace(bloque_pais, nuevo)
+assert f'aria-current="page">' in cabecera_html, f"no está {slug} en la cabecera"
+cabecera_html = cabecera_html.replace(
+    '<a class="cabecera__logo" href="#top"><img src="img/logo-savills.svg" alt="Savills"',
+    '<a class="cabecera__logo" href="index.html"><img src="img/logo-savills.svg" alt="Savills · volver a la portada"')
+cabecera_html = "  <!-- Cabecera: copia de la de index.html con la ciudad de la página (generado) -->\n" + cabecera_html
 
 # Índice al final de la página (pedido expresamente): el mismo de index.html,
 # con la ciudad de la página marcada (negrita, aria-current)
@@ -193,21 +232,32 @@ pie_html = m.group(0).replace("Se copia tal cual en las páginas de ciudad", "Co
 # «hero-v2» 292-5996): foto arriba a todo lo ancho, cifras en una caja sobre
 # la foto, nombre y marcas debajo. La foto lleva zoom (E17) › parallax (E16);
 # mientras no exista img/<slug>/hero.jpg, gris liso (pedido expresamente).
-clase_cabecera = "cabecera cabecera--tinta cabecera--v2"
+def medidas(ruta):
+    o = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", ruta], capture_output=True, text=True).stdout
+    return int(re.search(r"pixelWidth: (\d+)", o).group(1)), int(re.search(r"pixelHeight: (\d+)", o).group(1))
+
+
+def srcset(ext):
+    """Versiones de escritorio con su ancho real (las portadillas del PowerPoint
+    miden menos de 2880 y no se amplían: se quitan los anchos repetidos)"""
+    anchos = {}
+    for nombre in ("hero-1440", "hero-1920", "hero"):
+        w = medidas(os.path.join(RAIZ, "img", slug, f"{nombre}.jpg"))[0]
+        anchos.setdefault(w, nombre)
+    return ", ".join(f"img/{slug}/{nombre}.{ext}?v={ver_css} {w}w" for w, nombre in sorted(anchos.items()))
+
+
 ruta_hero = os.path.join(RAIZ, "img", slug, "hero.jpg")
 if os.path.exists(ruta_hero):
-    medidas = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", ruta_hero],
-                             capture_output=True, text=True).stdout
-    hw = re.search(r"pixelWidth: (\d+)", medidas).group(1)
-    hh = re.search(r"pixelHeight: (\d+)", medidas).group(1)
+    hw, hh = medidas(ruta_hero)
     foto_portada = f"""      <div class="v2__foto">
         <div class="v2__zoom" data-zoom="1" data-to="{HERO_ZOOM}" data-start="top top">
           <div class="v2__mueve" data-media data-image-move="{HERO_MOVE}">
             <picture>
               <source media="(max-width: 767px)" srcset="img/{slug}/hero-movil.avif?v={ver_css}" type="image/avif">
               <source media="(max-width: 767px)" srcset="img/{slug}/hero-movil.jpg?v={ver_css}" type="image/jpeg">
-              <source srcset="img/{slug}/hero-1440.avif?v={ver_css} 1440w, img/{slug}/hero-1920.avif?v={ver_css} 1920w, img/{slug}/hero.avif?v={ver_css} {hw}w" sizes="100vw" type="image/avif">
-              <img src="img/{slug}/hero.jpg?v={ver_css}" srcset="img/{slug}/hero-1440.jpg?v={ver_css} 1440w, img/{slug}/hero-1920.jpg?v={ver_css} 1920w, img/{slug}/hero.jpg?v={ver_css} {hw}w" sizes="100vw" alt="" width="{hw}" height="{hh}" fetchpriority="high">
+              <source srcset="{srcset('avif')}" sizes="100vw" type="image/avif">
+              <img src="img/{slug}/hero.jpg?v={ver_css}" srcset="{srcset('jpg')}" sizes="100vw" alt="" width="{hw}" height="{hh}" fetchpriority="high">
             </picture>
           </div>
         </div>"""
@@ -249,16 +299,7 @@ pagina = f"""<!doctype html>
 </head>
 <body class="{slug}">
 
-  <header class="{clase_cabecera}" data-reveal="up" data-distance="{CABECERA_BAJA}" data-start="top bottom">
-    <a class="cabecera__logo" href="index.html"><img src="img/logo-savills.svg" alt="Savills · volver a la portada" width="64" height="64"></a>
-    <p class="cabecera__lugar">IBERIA RETAIL HIGH STREET</p>
-    <nav class="cabecera__nav" aria-label="Herramientas">
-      <!-- PENDIENTE: enlaces de INGLÉS y PDF -->
-      <a class="cabecera__enlace">Inglés</a>
-      <a class="cabecera__enlace">PDF</a>
-      <a class="cabecera__enlace" href="#indice">Índice</a>
-    </nav>
-  </header>
+{cabecera_html}
 
   <main id="top">
 

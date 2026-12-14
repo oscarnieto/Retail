@@ -95,3 +95,47 @@
   window.addEventListener('load', mirar);
   mirar();
 })();
+
+/* ---------- Cabecera: desplegable de ciudades de cada país ----------
+   (pedido expresamente, 14-12-2026) Al pulsar «Ciudad» o la ciudad de la
+   página se abre la lista de ciudades de ese país. Se cierra al pulsar otra
+   vez, al abrir el otro país, al hacer clic fuera o con Escape (el foco vuelve
+   al botón). */
+(function () {
+  var paises = Array.prototype.slice.call(document.querySelectorAll('[data-pais]'));
+  if (!paises.length) return;
+
+  var cerrar = function (pais, devolverFoco) {
+    var boton = pais.querySelector('.pais__boton');
+    var lista = pais.querySelector('.pais__lista');
+    if (boton.getAttribute('aria-expanded') !== 'true') return;
+    boton.setAttribute('aria-expanded', 'false');
+    lista.hidden = true;
+    if (devolverFoco) boton.focus();
+  };
+
+  paises.forEach(function (pais) {
+    var boton = pais.querySelector('.pais__boton');
+    var lista = pais.querySelector('.pais__lista');
+    boton.addEventListener('click', function () {
+      var abrir = boton.getAttribute('aria-expanded') !== 'true';
+      paises.forEach(function (otro) { if (otro !== pais) cerrar(otro, false); });
+      boton.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+      lista.hidden = !abrir;
+    });
+  });
+
+  document.addEventListener('click', function (ev) {
+    paises.forEach(function (pais) { if (!pais.contains(ev.target)) cerrar(pais, false); });
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape') return;
+    paises.forEach(function (pais) { cerrar(pais, pais.contains(document.activeElement)); });
+  });
+  // Si el foco sale del país con el tabulador, la lista se cierra
+  paises.forEach(function (pais) {
+    pais.addEventListener('focusout', function (ev) {
+      if (ev.relatedTarget && !pais.contains(ev.relatedTarget)) cerrar(pais, false);
+    });
+  });
+})();

@@ -16,7 +16,8 @@ Home:    python3 -I .claude/herramientas/preparar_portada.py portada [fuente]
   img/portada-movil.avif / .jpg (recorte central de 3:4 a toda la altura).
 
 La fuente es el recorte de Figma a 2x («city-img» del frame hero-<ciudad>, 2880 ×
-1530). Se guarda en Assets/imgs/ (hero-fuente.* de la ciudad o portada-fuente.*)
+1530) o, si no lo hay, la portadilla de la ciudad en el PowerPoint (con otra
+proporción se recorta al centro; si mide menos de 2880, no se amplía). Se guarda en Assets/imgs/ (hero-fuente.* de la ciudad o portada-fuente.*)
 para poder rehacer las versiones sin volver a comprimir lo ya comprimido. Sin
 fuente, se usa la guardada; si no la hay, la versión grande actual, que se guarda
 como fuente.
@@ -102,15 +103,33 @@ def main():
         fuente = fuente_de(os.path.join(RAIZ, "Assets", "imgs", slug, "hero-fuente"),
                            os.path.join(carpeta, "hero.jpg"), dada)
         print(f"Fuente: {os.path.relpath(fuente, RAIZ)}")
+        # Recorte central a la proporción del marco de Figma (2880 × 1530) si la
+        # fuente tiene otra (p. ej. las portadillas del PowerPoint, en 16:9) y,
+        # si es más pequeña que 2880, sin ampliar: cada versión mide como mucho
+        # lo que la fuente (generar_ciudad.py lee las medidas reales).
+        prop = 2880 / 1530
+        png = os.path.join(tmp, "fuente.png")
+        sips("-s", "format", "png", fuente, "--out", png)
+        ancho, alto = medidas(png)
+        if abs(ancho / alto - prop) > 0.003:
+            cw, ch = (round(alto * prop), alto) if ancho / alto > prop else (ancho, round(ancho / prop))
+            sips("-c", str(ch), str(cw), "--cropOffset", str((alto - ch) // 2), str((ancho - cw) // 2), png, "--out", png)
+            ancho, alto = cw, ch
+        par = lambda v: int(v) - int(v) % 2
+        tw = par(min(2880, ancho))
+        th = par(round(tw / prop))
         base = os.path.join(tmp, "base.png")
-        sips("-z", "1530", "2880", "-s", "format", "png", fuente, "--out", base)
+        sips("-z", str(th), str(tw), png, "--out", base)
         codifica(base, os.path.join(carpeta, "hero"), 45, 70)
-        for ancho, alto in ((1920, 1020), (1440, 766)):
-            png = os.path.join(tmp, f"{ancho}.png")
-            sips("-z", str(alto), str(ancho), base, "--out", png)
-            codifica(png, os.path.join(carpeta, f"hero-{ancho}"), 55, 72)
+        for objetivo in (1920, 1440):
+            w = par(min(objetivo, tw))
+            h = par(round(w / prop))
+            version = os.path.join(tmp, f"{objetivo}.png")
+            sips("-z", str(h), str(w), base, "--out", version)
+            codifica(version, os.path.join(carpeta, f"hero-{objetivo}"), 55, 72)
         movil = os.path.join(tmp, "movil.png")
-        sips("-c", "1530", "1152", "--cropOffset", "0", str((2880 - 1152) // 2), base, "--out", movil)
+        mw = par(round(th * 1152 / 1530))
+        sips("-c", str(th), str(mw), "--cropOffset", "0", str((tw - mw) // 2), base, "--out", movil)
         codifica(movil, os.path.join(carpeta, "hero-movil"), 50, 72)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

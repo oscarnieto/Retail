@@ -45,11 +45,10 @@ Si la red de destino no permite esos dominios, hay que descargar esos archivos, 
 
 ## Edición de contenidos
 
-- Las páginas de ciudad y la de cookies se generan con los scripts de Python de `.claude/herramientas/` a partir de los datos exportados de Figma (`.claude/herramientas/datos/`). Necesitan Python 3 y `sips` de macOS.
+- Las páginas de ciudad y la de cookies se generan con los scripts de Python de `.claude/herramientas/` a partir de los datos exportados de Figma y del PowerPoint de operaciones (`.claude/herramientas/datos/`). Necesitan Python 3 y `sips` de macOS.
 - `CLAUDE.md` recoge las reglas de maquetación, los efectos aplicados y las decisiones tomadas en el proyecto.
 
 ## Pendiente de contenido
 
 - Enlaces «Inglés» y «PDF» de la cabecera, y «Descargar PDF» del pie.
-- Datos y fotos de Portugal (Lisboa y Oporto), que figuran como `[PLACEHOLDER]`.
-- Fotos de portada de las ciudades que aún no la tienen (salen en gris).
+- Algunos textos marcados como `[PLACEHOLDER]` (Málaga 02, Barcelona 22, marcas de Vitoria).

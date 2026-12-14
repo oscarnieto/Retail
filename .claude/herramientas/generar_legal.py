@@ -1,6 +1,6 @@
 """Genera politica-de-cookies.html (adaptada de la web Visión, con la imagen de
-Retail High Street). Toma el pie de index.html y la cabecera de madrid.html,
-así que hay que regenerarla si cambian.
+Retail High Street). Toma la cabecera y el pie de index.html, así que hay que
+regenerarla si cambian.
 
 uso (desde la raíz): python3 -I .claude/herramientas/generar_legal.py
 """
@@ -9,14 +9,17 @@ import re
 
 RAIZ = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 index = open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read()
-madrid = open(os.path.join(RAIZ, "madrid.html"), encoding="utf-8").read()
 
 ver_css = re.search(r"estilos\.css\?v=(\d+)", index).group(1)
 ver_js = re.search(r"main\.js\?v=(\d+)", index).group(1)
-cabecera = re.search(r'  <header class="cabecera cabecera--tinta[^"]*"[^>]*>.*?</header>', madrid, re.S).group(0)
-# Sin la entrada de la cabecera de las ciudades (es solo para sus portadas)
+cabecera = re.search(r'  <header class="cabecera"[^>]*>.*?</header>', index, re.S).group(0)
+# Sin la entrada de la cabecera (es solo para las portadas); ninguna ciudad
+# marcada y el logo lleva a la portada
 cabecera = re.sub(r'<header ([^>]*?) data-reveal="up" data-distance="[^"]*" data-start="[^"]*">', r'<header \1>', cabecera)
-cabecera = cabecera.replace('href="#indice"', 'href="index.html#indice"')
+cabecera = cabecera.replace(
+    '<a class="cabecera__logo" href="#top"><img src="img/logo-savills.svg" alt="Savills"',
+    '<a class="cabecera__logo" href="index.html"><img src="img/logo-savills.svg" alt="Savills · volver a la portada"')
+assert 'href="index.html"><img' in cabecera
 pie = re.search(r"    <!-- Pie \(Figma.*?</footer>", index, re.S).group(0)
 pie = pie.replace("Se copia tal cual en las páginas de ciudad", "Copia del de index.html; generado", 1)
 

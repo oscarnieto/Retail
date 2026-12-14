@@ -16,19 +16,54 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
 
   <!-- CSS del proyecto (diseño) -->
-  <link rel="stylesheet" href="css/estilos.css?v=202612141000">
+  <link rel="stylesheet" href="css/estilos.css?v=202612141700">
   <link rel="icon" href="img/logo-savills.svg" type="image/svg+xml">
 </head>
 <body class="madrid">
 
-  <header class="cabecera cabecera--tinta cabecera--v2" data-reveal="up" data-distance="-60" data-start="top bottom">
+  <!-- Cabecera: copia de la de index.html con la ciudad de la página (generado) -->
+  <header class="cabecera" data-reveal="up" data-distance="-60" data-start="top bottom">
+    <nav class="cabecera__paises" aria-label="Ciudades">
+      <div class="pais" data-pais>
+        <span class="pais__nombre">España</span>
+        <button class="pais__boton" type="button" aria-expanded="false" aria-controls="ciudades-espana"><span class="pais__ciudad">Madrid</span><svg class="pais__flecha" viewBox="0 0 4.5 2.6" aria-hidden="true"><path d="M.25.25l2 2 2-2"/></svg></button>
+        <ul class="pais__lista" id="ciudades-espana" data-lenis-prevent hidden>
+          <li><a href="madrid.html" aria-current="page">Madrid</a></li>
+          <li><a href="barcelona.html">Barcelona</a></li>
+          <li><a href="valencia.html">Valencia</a></li>
+          <li><a href="malaga.html">Málaga</a></li>
+          <li><a href="las-palmas.html">Las Palmas</a></li>
+          <li><a href="san-sebastian.html">San Sebastián</a></li>
+          <li><a href="sevilla.html">Sevilla</a></li>
+          <li><a href="a-coruna.html">A Coruña</a></li>
+          <li><a href="murcia.html">Murcia</a></li>
+          <li><a href="salamanca.html">Salamanca</a></li>
+          <li><a href="alicante.html">Alicante</a></li>
+          <li><a href="castellon.html">Castellón</a></li>
+          <li><a href="valladolid.html">Valladolid</a></li>
+          <li><a href="oviedo.html">Oviedo</a></li>
+          <li><a href="pamplona.html">Pamplona</a></li>
+          <li><a href="cordoba.html">Córdoba</a></li>
+          <li><a href="huelva.html">Huelva</a></li>
+          <li><a href="palma.html">Palma</a></li>
+          <li><a href="bilbao.html">Bilbao</a></li>
+          <li><a href="vitoria.html">Vitoria</a></li>
+        </ul>
+      </div>
+      <div class="pais pais--otro" data-pais>
+        <span class="pais__nombre">Portugal</span>
+        <button class="pais__boton" type="button" aria-expanded="false" aria-controls="ciudades-portugal"><span class="pais__ciudad">Ciudad</span><svg class="pais__flecha" viewBox="0 0 4.5 2.6" aria-hidden="true"><path d="M.25.25l2 2 2-2"/></svg></button>
+        <ul class="pais__lista" id="ciudades-portugal" data-lenis-prevent hidden>
+          <li><a href="lisboa.html">Lisboa</a></li>
+          <li><a href="oporto.html">Oporto</a></li>
+        </ul>
+      </div>
+    </nav>
     <a class="cabecera__logo" href="index.html"><img src="img/logo-savills.svg" alt="Savills · volver a la portada" width="64" height="64"></a>
-    <p class="cabecera__lugar">IBERIA RETAIL HIGH STREET</p>
     <nav class="cabecera__nav" aria-label="Herramientas">
       <!-- PENDIENTE: enlaces de INGLÉS y PDF -->
       <a class="cabecera__enlace">Inglés</a>
       <a class="cabecera__enlace">PDF</a>
-      <a class="cabecera__enlace" href="#indice">Índice</a>
     </nav>
   </header>
 
@@ -40,21 +75,21 @@
         <div class="v2__zoom" data-zoom="1" data-to="1.1" data-start="top top">
           <div class="v2__mueve" data-media data-image-move="12">
             <picture>
-              <source media="(max-width: 767px)" srcset="img/madrid/hero-movil.avif?v=202612141000" type="image/avif">
-              <source media="(max-width: 767px)" srcset="img/madrid/hero-movil.jpg?v=202612141000" type="image/jpeg">
-              <source srcset="img/madrid/hero-1440.avif?v=202612141000 1440w, img/madrid/hero-1920.avif?v=202612141000 1920w, img/madrid/hero.avif?v=202612141000 2880w" sizes="100vw" type="image/avif">
-              <img src="img/madrid/hero.jpg?v=202612141000" srcset="img/madrid/hero-1440.jpg?v=202612141000 1440w, img/madrid/hero-1920.jpg?v=202612141000 1920w, img/madrid/hero.jpg?v=202612141000 2880w" sizes="100vw" alt="" width="2880" height="1530" fetchpriority="high">
+              <source media="(max-width: 767px)" srcset="img/madrid/hero-movil.avif?v=202612141700" type="image/avif">
+              <source media="(max-width: 767px)" srcset="img/madrid/hero-movil.jpg?v=202612141700" type="image/jpeg">
+              <source srcset="img/madrid/hero-1440.avif?v=202612141700 1440w, img/madrid/hero-1920.avif?v=202612141700 1920w, img/madrid/hero.avif?v=202612141700 2880w" sizes="100vw" type="image/avif">
+              <img src="img/madrid/hero.jpg?v=202612141700" srcset="img/madrid/hero-1440.jpg?v=202612141700 1440w, img/madrid/hero-1920.jpg?v=202612141700 1920w, img/madrid/hero.jpg?v=202612141700 2880w" sizes="100vw" alt="" width="2880" height="1530" fetchpriority="high">
             </picture>
           </div>
         </div>
         <div class="v2__datos" data-reveal="up" data-delay="0.2" data-start="top bottom">
           <div class="v2__dato"><p class="v2__etiqueta">Operaciones</p><p class="v2__cifra">29</p></div>
           <span class="v2__linea" aria-hidden="true"></span>
-          <div class="v2__dato"><p class="v2__etiqueta">Superficie</p><p class="v2__cifra">16.665 m²</p></div>
+          <div class="v2__dato"><p class="v2__etiqueta">Superficie</p><p class="v2__cifra">16.779 m²</p></div>
         </div>
       </div>
       <h1 class="v2__nombre" data-reveal="up" data-delay="0.3" data-start="top bottom">Madrid</h1>
-      <p class="v2__marcas" data-reveal="up" data-delay="0.4" data-start="top bottom">Audemars Piguet · Adidas · Flabelus · Felipe Varela · Honest Greens · Vega Members Club · Adolfo Domínguez · Malva · Lola Rey · Souvenirs · COBUE Supermercado · Teatro Barceló · Laagam · Joe &amp; The Juice · DIA · Farmacia · Saona · La Martinuca · TKO · Rodilla · Amorino · Can Pizza · Sanitas Dental · Encuentro Moda · Renta 4.</p>
+      <p class="v2__marcas" data-reveal="up" data-delay="0.4" data-start="top bottom">Audemars Piguet · Adidas · Flabelus · Felipe Varela · Honest Greens · Vega Members Club · Adolfo Domínguez · Malva · Lola Rey · United Souvenirs · COBUE Supermercado · Teatro Barceló · Laagam · Joe &amp; The Juice · DIA · Farmacia · Saona · La Martinuca · TKO · Rodilla · Amorino · Can Pizza · Sanitas Dental · Encuentro Moda · Renta 4.</p>
     </section>
 
     <!-- 01 · Madrid · 01 · Ortega y Gasset 14 (XL A) (Figma 282-2387) -->
@@ -65,8 +100,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/01.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/01.jpg?v=202612141000" alt="Audemars Piguet, Ortega y Gasset 14" width="1456" height="1260" loading="lazy">
+                <source srcset="img/madrid/01.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/01.jpg?v=202612141700" alt="Audemars Piguet, Ortega y Gasset 14" width="1456" height="1260" loading="lazy">
               </picture>
             </div>
           </div>
@@ -74,7 +109,7 @@
         <div class="ficha ficha--l">
           <p class="ficha__etiqueta">Madrid · 01</p>
           <h3 class="ficha__direccion">Ortega y Gasset 14</h3>
-          <p class="ficha__datos"><span class="ficha__operador">Audemars Piguet</span> <span class="ficha__superficie">600 m²</span></p>
+          <p class="ficha__datos"><span class="ficha__operador">Audemars Piguet</span> <span class="ficha__superficie">400 m²</span></p>
           <p class="ficha__texto">La firma suiza de relojes se consolida en España con su segunda gran apertura. Esta apertura reforzará la presencia de marcas de lujo que se sitúan en Ortega y Gasset, fortaleciendo el tramo.</p>
         </div>
       </article>
@@ -87,8 +122,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/02.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/02.jpg?v=202612141000" alt="Adidas, Serrano 21" width="1808" height="1318" loading="lazy">
+                <source srcset="img/madrid/02.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/02.jpg?v=202612141700" alt="Adidas, Serrano 21" width="1808" height="1318" loading="lazy">
               </picture>
             </div>
           </div>
@@ -97,7 +132,7 @@
           <p class="ficha__etiqueta">Madrid · 02</p>
           <h3 class="ficha__direccion">Serrano 21</h3>
           <p class="ficha__datos"><span class="ficha__operador">Adidas</span> <span class="ficha__superficie">450 m²</span></p>
-          <p class="ficha__texto">La compañía ha abierto este noviembre su flagship en Madrid, en un local de cerca de 500 m² distribuidos en planta baja y sótano. La marca ya contó con una tienda en Fuencarral 46, pero, desde su cierre, seguía pendiente de reubicación.</p>
+          <p class="ficha__texto">La compañía ha abierto este mes de noviembre su flagship en Madrid, en un local de cerca de 500 m² distribuidos en planta baja y sótano. La marca ya contó con una tienda en Fuencarral 46, pero, desde su cierre, seguía pendiente de reubicación.</p>
         </div>
       </article>
     </section>
@@ -109,8 +144,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/03.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/03.jpg?v=202612141000" alt="Flabelus, Serrano 82" width="2432" height="1258" loading="lazy">
+                <source srcset="img/madrid/03.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/03.jpg?v=202612141700" alt="Flabelus, Serrano 82" width="2432" height="1258" loading="lazy">
               </picture>
             </div>
           </div>
@@ -131,8 +166,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/04.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/04.jpg?v=202612141000" alt="Felipe Varela, Serrano 51" width="1392" height="1260" loading="lazy">
+                <source srcset="img/madrid/04.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/04.jpg?v=202612141700" alt="Felipe Varela, Serrano 51" width="1392" height="1260" loading="lazy">
               </picture>
             </div>
           </div>
@@ -153,8 +188,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/05.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/05.jpg?v=202612141000" alt="Honest Greens, Gran Vía 5" width="1184" height="1360" loading="lazy">
+                <source srcset="img/madrid/05.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/05.jpg?v=202612141700" alt="Honest Greens, Gran Vía 5" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
@@ -162,7 +197,7 @@
         <div class="ficha ficha--l">
           <p class="ficha__etiqueta">Madrid · 05</p>
           <h3 class="ficha__direccion">Gran Vía 5</h3>
-          <p class="ficha__datos"><span class="ficha__operador">Honest Greens</span> <span class="ficha__superficie">800 m²</span></p>
+          <p class="ficha__datos"><span class="ficha__operador">Honest Greens</span> <span class="ficha__superficie">470 m²</span></p>
           <p class="ficha__texto">Tras el éxito de su local ubicado en el nº 7, la marca consolida su presencia con la ampliación hacia el nº 5.</p>
         </div>
       </article>
@@ -172,8 +207,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/06.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/06.jpg?v=202612141000" alt="Vega Members Club, Lagasca 88" width="1184" height="1360" loading="lazy">
+                <source srcset="img/madrid/06.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/06.jpg?v=202612141700" alt="Vega Members Club, Lagasca 88" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
@@ -194,8 +229,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/07.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/07.jpg?v=202612141000" alt="Adolfo Domínguez, Serrano 5" width="1184" height="1360" loading="lazy">
+                <source srcset="img/madrid/07.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/07.jpg?v=202612141700" alt="Adolfo Domínguez, Serrano 5" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
@@ -213,8 +248,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/08.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/08.jpg?v=202612141000" alt="Malva, Serrano 12" width="1184" height="1360" loading="lazy">
+                <source srcset="img/madrid/08.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/08.jpg?v=202612141700" alt="Malva, Serrano 12" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
@@ -223,7 +258,7 @@
           <p class="ficha__etiqueta">Madrid · 08</p>
           <h3 class="ficha__direccion">Serrano 12</h3>
           <p class="ficha__datos"><span class="ficha__operador">Malva</span> <span class="ficha__superficie">1.200 m²</span></p>
-          <p class="ficha__texto">Primera tienda en Europa de la colombiana MALVA en plena Milla de Oro de Madrid.</p>
+          <p class="ficha__texto">Primera tienda en Europa de la colombiana MALVA. El local cuenta con 3 plantas y la idea es facilitar la conexión con las marcas latinoamericanas con el público europeo.</p>
         </div>
       </article>
     </section>
@@ -235,8 +270,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/09.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/09.jpg?v=202612141000" alt="Lola Rey, Montera 30" width="1184" height="1360" loading="lazy">
+                <source srcset="img/madrid/09.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/09.jpg?v=202612141700" alt="Lola Rey, Montera 30" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
@@ -254,8 +289,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/10.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/10.jpg?v=202612141000" alt="[PLACEHOLDER: ¿Legends o Real Madrid?], Puerta del Sol 5" width="1184" height="1360" loading="lazy">
+                <source srcset="img/madrid/10.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/10.jpg?v=202612141700" alt="Confidencial, Puerta del Sol 5" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
@@ -263,8 +298,8 @@
         <div class="ficha ficha--l">
           <p class="ficha__etiqueta">Madrid · 10</p>
           <h3 class="ficha__direccion">Puerta del Sol 5</h3>
-          <p class="ficha__datos"><span class="ficha__operador">[PLACEHOLDER: ¿Legends o Real Madrid?]</span> <span class="ficha__superficie">130 m²</span></p>
-          <p class="ficha__texto">Este nuevo espacio, distribuido en dos plantas en el corazón de la Plaza Mayor, supone un salto cualitativo en visibilidad y superficie comercial.</p>
+          <p class="ficha__datos"><span class="ficha__operador">Confidencial</span> <span class="ficha__superficie">790 m²</span></p>
+          <p class="ficha__texto">Este nuevo espacio, distribuido en 2 plantas en el corazón de la Puerta del Sol, supondrá un salto cualitativo en visibilidad y superficie comercial.</p>
         </div>
       </article>
     </section>
@@ -276,8 +311,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/11.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/11.jpg?v=202612141000" alt="Souvenirs, Arenal 7" width="1184" height="1360" loading="lazy">
+                <source srcset="img/madrid/11.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/11.jpg?v=202612141700" alt="United Souvenirs, Arenal 7" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
@@ -285,8 +320,8 @@
         <div class="ficha ficha--l">
           <p class="ficha__etiqueta">Madrid · 11</p>
           <h3 class="ficha__direccion">Arenal 7</h3>
-          <p class="ficha__datos"><span class="ficha__operador">Souvenirs</span> <span class="ficha__superficie">300 m²</span></p>
-          <p class="ficha__texto">Nueva apertura en el eje comercial de Arenal destinada a souvenirs en la concurrida esquina.</p>
+          <p class="ficha__datos"><span class="ficha__operador">United Souvenirs</span> <span class="ficha__superficie">250 m²</span></p>
+          <p class="ficha__texto">Uno de los locales con mayor presencia de la calle da la bienvenida a la empresa de souvenirs, que cuenta con presencia en toda Europa.</p>
         </div>
       </article>
       <article class="op o12" id="madrid-12">
@@ -295,8 +330,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/12.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/12.jpg?v=202612141000" alt="COBUE Supermercado, Aguarón 3, Valdemarín" width="1184" height="1360" loading="lazy">
+                <source srcset="img/madrid/12.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/12.jpg?v=202612141700" alt="COBUE Supermercado, Aguarón 3, Valdemarín" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
@@ -305,7 +340,7 @@
           <p class="ficha__etiqueta">Madrid · 12</p>
           <h3 class="ficha__direccion">Aguarón 3, Valdemarín</h3>
           <p class="ficha__datos"><span class="ficha__operador">COBUE Supermercado</span> <span class="ficha__superficie">450 m²</span></p>
-          <p class="ficha__texto">La marca gourmet ha elegido este increíble local de 450 m² para su primera apertura en España.</p>
+          <p class="ficha__texto">Este nuevo grupo aterriza en Madrid para hacer su primera apertura a nivel nacional.</p>
         </div>
       </article>
     </section>
@@ -317,8 +352,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/13.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/13.jpg?v=202612141000" alt="Teatro Barceló, Barceló 11" width="1600" height="1248" loading="lazy">
+                <source srcset="img/madrid/13.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/13.jpg?v=202612141700" alt="Teatro Barceló, Barceló 11" width="1600" height="1248" loading="lazy">
               </picture>
             </div>
           </div>
@@ -331,7 +366,7 @@
         </div>
       </article>
     </section>
-    <!-- 01 · Madrid · 14 + Madrid · 15 (MD) (Figma 282-2435) -->
+    <!-- 01 · Madrid · 14–15 · Laagam (MD) (Figma 282-2435) -->
     <section class="bloque bloque--xl b10">
       <article class="op o14" id="madrid-14">
         <!-- E18 (cortina) › E17 (zoom) › E16 (desplazamiento): una capa por efecto -->
@@ -339,40 +374,32 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/14.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/14.jpg?v=202612141000" alt="Laagam, Claudio Coello 64" width="1184" height="1360" loading="lazy">
+                <source srcset="img/madrid/14.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/14.jpg?v=202612141700" alt="Laagam, Claudio Coello 64 · Barquillo 43" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
         </div>
-        <div class="ficha ficha--l">
-          <p class="ficha__etiqueta">Madrid · 14</p>
-          <h3 class="ficha__direccion">Claudio Coello 64</h3>
-          <p class="ficha__datos"><span class="ficha__operador">Laagam</span> <span class="ficha__superficie">130 m²</span></p>
-          <p class="ficha__texto">Nueva apertura de Laagam en el Barrio de Salamanca, siendo ya 2 las operaciones asesoradas en la capital para la marca.</p>
-        </div>
-      </article>
-      <article class="op o15" id="madrid-15">
         <!-- E18 (cortina) › E17 (zoom) › E16 (desplazamiento): una capa por efecto -->
-        <div class="op__foto" data-reveal="clip" data-delay="0.2">
+        <div class="op__foto f2" data-reveal="clip" data-delay="0.2">
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/15.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/15.jpg?v=202612141000" alt="Laagam, Barquillo 43" width="1184" height="1360" loading="lazy">
+                <source srcset="img/madrid/15.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/15.jpg?v=202612141700" alt="Laagam, Claudio Coello 64 · Barquillo 43" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
         </div>
         <div class="ficha ficha--l">
-          <p class="ficha__etiqueta">Madrid · 15</p>
-          <h3 class="ficha__direccion">Barquillo 43</h3>
-          <p class="ficha__datos"><span class="ficha__operador">Laagam</span> <span class="ficha__superficie">250 m²</span></p>
-          <p class="ficha__texto">Laagam aterrizó en Madrid con la apertura de una «concept store» que fusiona diseño, moda y experiencia.</p>
+          <p class="ficha__etiqueta">Madrid · 14–15</p>
+          <h3 class="ficha__direccion">Claudio Coello 64 · Barquillo 43</h3>
+          <p class="ficha__datos"><span class="ficha__operador">Laagam</span> <span class="ficha__superficie">130 m² · 250 m²</span></p>
+          <p class="ficha__texto">Laagam suma dos operaciones asesoradas en Madrid: una nueva apertura en el Barrio de Salamanca y una «concept store» que fusiona diseño, moda y experiencia.</p>
         </div>
       </article>
     </section>
-    <!-- 01 · Madrid · 16 + Madrid · 17 (MD) (Figma 282-2442) -->
+    <!-- 01 · Madrid · 16–17 · Joe &amp; The Juice (MD) (Figma 282-2442) -->
     <section class="bloque bloque--xl b11">
       <article class="op o16" id="madrid-16">
         <!-- E18 (cortina) › E17 (zoom) › E16 (desplazamiento): una capa por efecto -->
@@ -380,36 +407,28 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/16.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/16.jpg?v=202612141000" alt="Joe &amp; The Juice, Velázquez 128" width="1184" height="1360" loading="lazy">
+                <source srcset="img/madrid/16.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/16.jpg?v=202612141700" alt="Joe &amp; The Juice, Velázquez 128 · Alcalá 61" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
         </div>
-        <div class="ficha ficha--l">
-          <p class="ficha__etiqueta">Madrid · 16</p>
-          <h3 class="ficha__direccion">Velázquez 128</h3>
-          <p class="ficha__datos"><span class="ficha__operador">Joe &amp; The Juice</span> <span class="ficha__superficie">400 m²</span></p>
-          <p class="ficha__texto">Acompañamos en todo el proceso de la primera gran apertura en España de la marca de restauración danesa.</p>
-        </div>
-      </article>
-      <article class="op o17" id="madrid-17">
         <!-- E18 (cortina) › E17 (zoom) › E16 (desplazamiento): una capa por efecto -->
-        <div class="op__foto" data-reveal="clip" data-delay="0.2">
+        <div class="op__foto f2" data-reveal="clip" data-delay="0.2">
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/17.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/17.jpg?v=202612141000" alt="Joe &amp; The Juice, Alcalá 61" width="1184" height="1360" loading="lazy">
+                <source srcset="img/madrid/17.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/17.jpg?v=202612141700" alt="Joe &amp; The Juice, Velázquez 128 · Alcalá 61" width="1184" height="1360" loading="lazy">
               </picture>
             </div>
           </div>
         </div>
         <div class="ficha ficha--l">
-          <p class="ficha__etiqueta">Madrid · 17</p>
-          <h3 class="ficha__direccion">Alcalá 61</h3>
-          <p class="ficha__datos"><span class="ficha__operador">Joe &amp; The Juice</span> <span class="ficha__superficie">500 m²</span></p>
-          <p class="ficha__texto">Se afianza su presencia en Madrid con su segunda apertura en la calle Alcalá.</p>
+          <p class="ficha__etiqueta">Madrid · 16–17</p>
+          <h3 class="ficha__direccion">Velázquez 128 · Alcalá 61</h3>
+          <p class="ficha__datos"><span class="ficha__operador">Joe &amp; The Juice</span> <span class="ficha__superficie">400 m² · 500 m²</span></p>
+          <p class="ficha__texto">Acompañamos a Joe &amp; The Juice en la primera gran apertura en España de la marca de restauración danesa y en su segunda apertura en Madrid, en la calle Alcalá.</p>
         </div>
       </article>
     </section>
@@ -421,17 +440,17 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/18.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/18.jpg?v=202612141000" alt="DIA, Fuencarral 127" width="768" height="640" loading="lazy">
+                <source srcset="img/madrid/18.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/18.jpg?v=202612141700" alt="DIA, San Blas" width="768" height="640" loading="lazy">
               </picture>
             </div>
           </div>
         </div>
         <div class="ficha ficha--s">
           <p class="ficha__etiqueta">Madrid · 18</p>
-          <h3 class="ficha__direccion">Fuencarral 127</h3>
+          <h3 class="ficha__direccion">San Blas</h3>
           <p class="ficha__datos"><span class="ficha__operador">DIA</span> <span class="ficha__superficie">1.450 m²</span></p>
-          <p class="ficha__texto">Renegociación y renovación de Supermercados DIA en el barrio de San Blas.</p>
+          <p class="ficha__texto">Renegociación y renovación contractual de Supermercados DIA en una de sus ubicaciones en el barrio madrileño de San Blas.</p>
         </div>
       </article>
       <article class="op o19" id="madrid-19">
@@ -440,8 +459,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/19.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/19.jpg?v=202612141000" alt="Farmacia, Narváez 51" width="768" height="640" loading="lazy">
+                <source srcset="img/madrid/19.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/19.jpg?v=202612141700" alt="Farmacia, Narváez 51" width="768" height="640" loading="lazy">
               </picture>
             </div>
           </div>
@@ -450,7 +469,7 @@
           <p class="ficha__etiqueta">Madrid · 19</p>
           <h3 class="ficha__direccion">Narváez 51</h3>
           <p class="ficha__datos"><span class="ficha__operador">Farmacia</span> <span class="ficha__superficie">300 m²</span></p>
-          <p class="ficha__texto">Este nuevo punto de venta se suma a los cuatro locales que la empresa ya mantiene en Zaragoza.</p>
+          <p class="ficha__texto">La parafarmacia suma un nuevo punto de venta que se suma a los cinco locales que la empresa ya mantiene en Zaragoza.</p>
         </div>
       </article>
       <article class="op o20" id="madrid-20">
@@ -459,8 +478,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/20.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/20.jpg?v=202612141000" alt="Saona, MADNUM, Méndez Álvaro 61" width="768" height="640" loading="lazy">
+                <source srcset="img/madrid/20.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/20.jpg?v=202612141700" alt="Saona, MADNUM, Méndez Álvaro 61" width="768" height="640" loading="lazy">
               </picture>
             </div>
           </div>
@@ -478,8 +497,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/21.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/21.jpg?v=202612141000" alt="La Martinuca, MADNUM, Méndez Álvaro 61" width="768" height="640" loading="lazy">
+                <source srcset="img/madrid/21.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/21.jpg?v=202612141700" alt="La Martinuca, MADNUM, Méndez Álvaro 61" width="768" height="640" loading="lazy">
               </picture>
             </div>
           </div>
@@ -500,8 +519,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/22.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/22.jpg?v=202612141000" alt="TKO, Fuencarral 127" width="768" height="640" loading="lazy">
+                <source srcset="img/madrid/22.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/22.jpg?v=202612141700" alt="TKO, Fuencarral 127" width="768" height="640" loading="lazy">
               </picture>
             </div>
           </div>
@@ -509,8 +528,8 @@
         <div class="ficha ficha--s">
           <p class="ficha__etiqueta">Madrid · 22</p>
           <h3 class="ficha__direccion">Fuencarral 127</h3>
-          <p class="ficha__datos"><span class="ficha__operador">TKO</span> <span class="ficha__superficie">[PLACEHOLDER m²]</span></p>
-          <p class="ficha__texto">Estratégica apertura de la marca en la calle Fuencarral, aumentando su presencia en puntos clave a nivel nacional.</p>
+          <p class="ficha__datos"><span class="ficha__operador">TKO</span> <span class="ficha__superficie">353 m²</span></p>
+          <p class="ficha__texto">Ayudamos en la salida de La Tagliatella para la apertura estratégica de TKO Tacos en la calle Fuencarral, aumentando su presencia en puntos clave a nivel nacional.</p>
         </div>
       </article>
       <article class="op o23" id="madrid-23">
@@ -519,8 +538,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/23.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/23.jpg?v=202612141000" alt="Rodilla, Atocha 16" width="768" height="640" loading="lazy">
+                <source srcset="img/madrid/23.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/23.jpg?v=202612141700" alt="Rodilla, Atocha 16" width="768" height="640" loading="lazy">
               </picture>
             </div>
           </div>
@@ -538,8 +557,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/24.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/24.jpg?v=202612141000" alt="Amorino, Arenal 3" width="768" height="640" loading="lazy">
+                <source srcset="img/madrid/24.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/24.jpg?v=202612141700" alt="Amorino, Arenal 3" width="768" height="640" loading="lazy">
               </picture>
             </div>
           </div>
@@ -547,8 +566,8 @@
         <div class="ficha ficha--s">
           <p class="ficha__etiqueta">Madrid · 24</p>
           <h3 class="ficha__direccion">Arenal 3</h3>
-          <p class="ficha__datos"><span class="ficha__operador">Amorino</span> <span class="ficha__superficie">400 m²</span></p>
-          <p class="ficha__texto">La marca de helados artesanos italianos crece en la capital con esta apertura en pleno centro.</p>
+          <p class="ficha__datos"><span class="ficha__operador">Amorino</span> <span class="ficha__superficie">81 m²</span></p>
+          <p class="ficha__texto">La marca de helados artesanos italianos crece en la capital con esta apertura en una de las calles con más tránsito del centro y a escasos metros de la emblemática Puerta del Sol.</p>
         </div>
       </article>
       <article class="op o25" id="madrid-25">
@@ -557,8 +576,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/25.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/25.jpg?v=202612141000" alt="TKO, Pza. Manuel Becerra 16" width="768" height="640" loading="lazy">
+                <source srcset="img/madrid/25.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/25.jpg?v=202612141700" alt="TKO, Pza. Manuel Becerra 16" width="768" height="640" loading="lazy">
               </picture>
             </div>
           </div>
@@ -567,7 +586,7 @@
           <p class="ficha__etiqueta">Madrid · 25</p>
           <h3 class="ficha__direccion">Pza. Manuel Becerra 16</h3>
           <p class="ficha__datos"><span class="ficha__operador">TKO</span> <span class="ficha__superficie">500 m²</span></p>
-          <p class="ficha__texto">Seguimos colaborando con la marca en su posicionamiento dentro de la capital.</p>
+          <p class="ficha__texto">Seguimos ayudando a TKO Tacos a sumar nuevos establecimientos en Madrid, esta vez en Manuel Becerra, plaza en la que la restauración se ha consolidado firmemente.</p>
         </div>
       </article>
     </section>
@@ -579,8 +598,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/26.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/26.jpg?v=202612141000" alt="Can Pizza, Pris 1, Pozuelo" width="768" height="640" loading="lazy">
+                <source srcset="img/madrid/26.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/26.jpg?v=202612141700" alt="Can Pizza, Pris 1, Pozuelo" width="768" height="640" loading="lazy">
               </picture>
             </div>
           </div>
@@ -598,8 +617,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/27.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/27.jpg?v=202612141000" alt="Sanitas Dental, López de Hoyos 168" width="768" height="640" loading="lazy">
+                <source srcset="img/madrid/27.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/27.jpg?v=202612141700" alt="Sanitas Dental, López de Hoyos 168" width="768" height="640" loading="lazy">
               </picture>
             </div>
           </div>
@@ -617,8 +636,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/28.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/28.jpg?v=202612141000" alt="Encuentro Moda, Glorieta de Bilbao 1" width="768" height="640" loading="lazy">
+                <source srcset="img/madrid/28.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/28.jpg?v=202612141700" alt="Encuentro Moda, Glorieta de Bilbao 1" width="768" height="640" loading="lazy">
               </picture>
             </div>
           </div>
@@ -636,8 +655,8 @@
           <div class="op__zoom" data-media data-zoom="1.35">
             <div class="op__mueve" data-media data-image-move="25">
               <picture>
-                <source srcset="img/madrid/29.avif?v=202612141000" type="image/avif">
-                <img src="img/madrid/29.jpg?v=202612141000" alt="Renta 4, Alcalá 155" width="768" height="640" loading="lazy">
+                <source srcset="img/madrid/29.avif?v=202612141700" type="image/avif">
+                <img src="img/madrid/29.jpg?v=202612141700" alt="Renta 4, Alcalá 155" width="768" height="640" loading="lazy">
               </picture>
             </div>
           </div>
@@ -646,7 +665,7 @@
           <p class="ficha__etiqueta">Madrid · 29</p>
           <h3 class="ficha__direccion">Alcalá 155</h3>
           <p class="ficha__datos"><span class="ficha__operador">Renta 4</span> <span class="ficha__superficie">230 m²</span></p>
-          <p class="ficha__texto">La banca especializada en inversión gana presencia en el eje comercial de Goya.</p>
+          <p class="ficha__texto">La banca especializada en inversión gana presencia en el eje comercial de Goya sumando una nueva oficina a su red comercial.</p>
         </div>
       </article>
     </section>
@@ -689,11 +708,10 @@
           </ul>
         </div>
         <div class="indice__col indice__col--portugal">
-          <!-- PENDIENTE: número de operaciones de Portugal, Lisboa y Oporto (en Figma, [PLACEHOLDER]) -->
-          <p class="indice__encabezado etiqueta"><span>II. Portugal</span><span><span class="solo-escritorio">[PLACEHOLDER] operaciones</span><span class="solo-movil">[PH] op.</span></span></p>
+          <p class="indice__encabezado etiqueta"><span>II. Portugal</span><span>24 <span class="solo-escritorio">operaciones</span><span class="solo-movil">op.</span></span></p>
           <ul>
-            <li><a class="fila" href="lisboa.html"><span class="fila__num">21</span><span class="fila__ciudad"><span class="fila__marca">Lisboa</span></span><span class="fila__ops">[PH]</span></a></li>
-            <li><a class="fila" href="oporto.html"><span class="fila__num">22</span><span class="fila__ciudad"><span class="fila__marca">Oporto</span></span><span class="fila__ops">[PH]</span></a></li>
+            <li><a class="fila" href="lisboa.html"><span class="fila__num">21</span><span class="fila__ciudad"><span class="fila__marca">Lisboa</span></span><span class="fila__ops">12</span></a></li>
+            <li><a class="fila" href="oporto.html"><span class="fila__num">22</span><span class="fila__ciudad"><span class="fila__marca">Oporto</span></span><span class="fila__ops">12</span></a></li>
           </ul>
         </div>
       </div>
@@ -735,7 +753,7 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
   <script src="scroll-kit/js/scroll-kit.js"></script>
-  <script src="js/main.js?v=202612111300"></script>
-  <script src="js/cookies.js?v=202612111300"></script>
+  <script src="js/main.js?v=202612141700"></script>
+  <script src="js/cookies.js?v=202612141700"></script>
 </body>
 </html>
