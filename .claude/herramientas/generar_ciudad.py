@@ -12,8 +12,9 @@ Escribe:
   css/estilos.css  (sustituye el bloque entre los marcadores de la ciudad)
 
 Las fotos deben estar en img/<slug>/NN.avif + NN.jpg (recorte de Figma a 2x)
-y la de la portada, cuando la haya, en img/<slug>/hero.* (recorte de Figma a
-2x, 2880 × 1530) y hero-1440.*. Sin ella, la portada lleva un gris liso.
+y la de la portada, cuando la haya, en img/<slug>/hero.*, hero-1920.*,
+hero-1440.* y hero-movil.*, hechas con preparar_portada.py a partir del recorte
+de Figma a 2x (2880 × 1530). Sin ella, la portada lleva un gris liso.
 """
 import html
 import json
@@ -203,13 +204,15 @@ if os.path.exists(ruta_hero):
         <div class="v2__zoom" data-zoom="1" data-to="{HERO_ZOOM}" data-start="top top">
           <div class="v2__mueve" data-media data-image-move="{HERO_MOVE}">
             <picture>
-              <source srcset="img/{slug}/hero-1440.avif?v={ver_css} 1440w, img/{slug}/hero.avif?v={ver_css} {hw}w" sizes="100vw" type="image/avif">
-              <img src="img/{slug}/hero.jpg?v={ver_css}" srcset="img/{slug}/hero-1440.jpg?v={ver_css} 1440w, img/{slug}/hero.jpg?v={ver_css} {hw}w" sizes="100vw" alt="" width="{hw}" height="{hh}" fetchpriority="high">
+              <source media="(max-width: 767px)" srcset="img/{slug}/hero-movil.avif?v={ver_css}" type="image/avif">
+              <source media="(max-width: 767px)" srcset="img/{slug}/hero-movil.jpg?v={ver_css}" type="image/jpeg">
+              <source srcset="img/{slug}/hero-1440.avif?v={ver_css} 1440w, img/{slug}/hero-1920.avif?v={ver_css} 1920w, img/{slug}/hero.avif?v={ver_css} {hw}w" sizes="100vw" type="image/avif">
+              <img src="img/{slug}/hero.jpg?v={ver_css}" srcset="img/{slug}/hero-1440.jpg?v={ver_css} 1440w, img/{slug}/hero-1920.jpg?v={ver_css} 1920w, img/{slug}/hero.jpg?v={ver_css} {hw}w" sizes="100vw" alt="" width="{hw}" height="{hh}" fetchpriority="high">
             </picture>
           </div>
         </div>"""
 else:
-    foto_portada = """      <!-- PENDIENTE: foto de portada (img/<slug>/hero.* y hero-1440.*) -->
+    foto_portada = """      <!-- PENDIENTE: foto de portada (prepararla con preparar_portada.py <slug> <recorte de Figma>) -->
       <div class="v2__foto v2__foto--vacia">"""
 portada = f"""    <section class="ciudad">
 {foto_portada}

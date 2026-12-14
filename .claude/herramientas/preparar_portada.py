@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Prepara las fotos de portada en todos sus tamaños, optimizadas para que pesen
+poco y se vean nítidas (pedido expresamente, 14-12-2026).
+
+Ciudad:  python3 -I .claude/herramientas/preparar_portada.py <slug> [fuente]
+  Escribe en img/<slug>/:
+    hero.avif / .jpg        2880 × 1530  pantallas retina          AVIF q45 · JPEG q70
+    hero-1920.avif / .jpg   1920 × 1020  monitores de 1920 px      AVIF q55 · JPEG q72
+    hero-1440.avif / .jpg   1440 × 766   pantallas de 1440 y tablets AVIF q55 · JPEG q72
+    hero-movil.avif / .jpg  1152 × 1530  móvil en vertical: recorte central
+                                          a toda la altura          AVIF q50 · JPEG q72
+  Después, regenerar la ciudad con generar_ciudad.py.
+
+Home:    python3 -I .claude/herramientas/preparar_portada.py portada [fuente]
+  Escribe img/portada.avif / .jpg (al tamaño de la fuente, 1456 × 816) e
+  img/portada-movil.avif / .jpg (recorte central de 3:4 a toda la altura).
+
+La fuente es el recorte de Figma a 2x («city-img» del frame hero-<ciudad>, 2880 ×
+1530). Se guarda en Assets/imgs/ (hero-fuente.* de la ciudad o portada-fuente.*)
+para poder rehacer las versiones sin volver a comprimir lo ya comprimido. Sin
+fuente, se usa la guardada; si no la hay, la versión grande actual, que se guarda
+como fuente.
+
+En móvil la foto llena una caja vertical (object-fit: cover) y solo se ve su
+franja central: por eso lleva un recorte propio, que pesa menos que la foto
+entera y tiene el doble de resolución donde se ve.
+"""
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+
+RAIZ = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
+
+def sips(*args):
+    subprocess.run(["sips", *args], check=True, capture_output=True)
+
+
+def medidas(ruta):
+    salida = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", ruta],
+                            capture_output=True, text=True, check=True).stdout
+    return (int(re.search(r"pixelWidth: (\d+)", salida).group(1)),
+            int(re.search(r"pixelHeight: (\d+)", salida).group(1)))
+
+
+def codifica(png, destino, q_avif, q_jpg):
+    """Escribe destino.avif y destino.jpg desde un PNG (medidas pares: con
+    medidas impares sips genera AVIF que se ven en blanco)."""
+    ancho, alto = medidas(png)
+    assert ancho % 2 == 0 and alto % 2 == 0, f"medidas impares en {destino}: {ancho} × {alto}"
+    sips("-s", "format", "avif", "-s", "formatOptions", str(q_avif), png, "--out", destino + ".avif")
+    sips("-s", "format", "jpeg", "-s", "formatOptions", str(q_jpg), png, "--out", destino + ".jpg")
+    for ext in (".avif", ".jpg"):
+        print(f"  {os.path.relpath(destino + ext, RAIZ):34} {ancho} × {alto}  {os.path.getsize(destino + ext) // 1024} KB")
+
+
+def fuente_de(guardada_sin_ext, actual, dada):
+    """Devuelve la ruta de la fuente y, si hace falta, la guarda en Assets."""
+    os.makedirs(os.path.dirname(guardada_sin_ext), exist_ok=True)
+    if dada:
+        ext = os.path.splitext(dada)[1].lower()
+        for viejo in (".jpg", ".jpeg", ".png"):
+            if os.path.exists(guardada_sin_ext + viejo):
+                os.remove(guardada_sin_ext + viejo)
+        shutil.copy2(dada, guardada_sin_ext + ext)
+        return guardada_sin_ext + ext
+    for ext in (".png", ".jpg", ".jpeg"):
+        if os.path.exists(guardada_sin_ext + ext):
+            return guardada_sin_ext + ext
+    if not os.path.exists(actual):
+        sys.exit(f"No hay fuente: pasa la foto como segundo argumento ({actual} no existe).")
+    shutil.copy2(actual, guardada_sin_ext + ".jpg")
+    return guardada_sin_ext + ".jpg"
+
+
+def main():
+    if len(sys.argv) not in (2, 3):
+        sys.exit(__doc__)
+    slug = sys.argv[1]
+    dada = os.path.abspath(sys.argv[2]) if len(sys.argv) == 3 else None
+    tmp = tempfile.mkdtemp()
+    try:
+        if slug == "portada":
+            fuente = fuente_de(os.path.join(RAIZ, "Assets", "imgs", "portada-fuente"),
+                               os.path.join(RAIZ, "img", "portada.jpg"), dada)
+            print(f"Fuente: {os.path.relpath(fuente, RAIZ)}")
+            base = os.path.join(tmp, "base.png")
+            sips("-s", "format", "png", fuente, "--out", base)
+            ancho, alto = medidas(base)
+            codifica(base, os.path.join(RAIZ, "img", "portada"), 55, 72)
+            recorte = round(alto * 0.75 / 2) * 2
+            movil = os.path.join(tmp, "movil.png")
+            sips("-c", str(alto), str(recorte), "--cropOffset", "0", str((ancho - recorte) // 2), base, "--out", movil)
+            codifica(movil, os.path.join(RAIZ, "img", "portada-movil"), 55, 72)
+            return
+
+        carpeta = os.path.join(RAIZ, "img", slug)
+        os.makedirs(carpeta, exist_ok=True)
+        fuente = fuente_de(os.path.join(RAIZ, "Assets", "imgs", slug, "hero-fuente"),
+                           os.path.join(carpeta, "hero.jpg"), dada)
+        print(f"Fuente: {os.path.relpath(fuente, RAIZ)}")
+        base = os.path.join(tmp, "base.png")
+        sips("-z", "1530", "2880", "-s", "format", "png", fuente, "--out", base)
+        codifica(base, os.path.join(carpeta, "hero"), 45, 70)
+        for ancho, alto in ((1920, 1020), (1440, 766)):
+            png = os.path.join(tmp, f"{ancho}.png")
+            sips("-z", str(alto), str(ancho), base, "--out", png)
+            codifica(png, os.path.join(carpeta, f"hero-{ancho}"), 55, 72)
+        movil = os.path.join(tmp, "movil.png")
+        sips("-c", "1530", "1152", "--cropOffset", "0", str((2880 - 1152) // 2), base, "--out", movil)
+        codifica(movil, os.path.join(carpeta, "hero-movil"), 50, 72)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+if __name__ == "__main__":
+    main()

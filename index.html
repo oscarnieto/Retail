@@ -16,7 +16,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
 
   <!-- CSS del proyecto (diseño) -->
-  <link rel="stylesheet" href="css/estilos.css?v=202612111300">
+  <link rel="stylesheet" href="css/estilos.css?v=202612141000">
   <link rel="icon" href="img/logo-savills.svg" type="image/svg+xml">
 </head>
 <body>
@@ -39,8 +39,10 @@
         <div class="portada__zoom" data-zoom="1" data-to="1.1" data-start="top top">
           <div class="portada__mueve" data-media data-image-move="12">
             <picture>
-              <source srcset="img/portada.avif" type="image/avif">
-              <img src="img/portada.jpg" alt="" width="1456" height="816" fetchpriority="high">
+              <source media="(max-width: 767px)" srcset="img/portada-movil.avif?v=202612141000" type="image/avif">
+              <source media="(max-width: 767px)" srcset="img/portada-movil.jpg?v=202612141000" type="image/jpeg">
+              <source srcset="img/portada.avif?v=202612141000" type="image/avif">
+              <img src="img/portada.jpg?v=202612141000" alt="" width="1456" height="816" fetchpriority="high">
             </picture>
           </div>
         </div>
