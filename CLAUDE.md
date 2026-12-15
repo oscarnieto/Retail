@@ -148,7 +148,7 @@
 - Fotos nuevas de la v3: Madrid 06 (Claudio Coello, recorte nuevo) y 10 (Gran Vía 5), Málaga 02, Valencia 01 (Antony Morato), San Sebastián 02 (Fnac), Oviedo 01 (Sephora), Córdoba 02 (La Casa de las Carcasas), Lisboa 02–05 y todas las de Oporto. Se recortan con `python3 -I .claude/herramientas/recortar_pptx.py <pptx> <diapositiva> <md5> <ancho> <alto> img/<slug>/NN` (aplica el recorte de la diapositiva y luego el del marco, a 2x sin ampliar).
 - Lisboa y Oporto, agrupadas como en la v3: Lisboa = Max Mara (XL) · Parfois Igreja + Carmo (MD) · Vista Alegre + Banca March (MD) · Louis Vuitton (XL) · Normal + Kiwoko (MD) · Hygge, Primaprix, +351, Impress (SM). Oporto = Kave Home (XL A) · Pret A Manger (XL B) · y cinco bloques MD de dos: Endesa + Mövenpick, Prescription Pilates + Next Memory, Blade + Seven Fitness Club, My Mini Moon + Clínicas IVI, MÓ Eyewear + Domino’s Pizza (la diapositiva de cuatro de Oporto va en dos MD porque sus textos no caben en SM).
 - Errores de la v3 que no se pasan a la web: en Oporto, la foto de Next Memory es la de Kiwoko (se mantiene la de la v2) y el texto de Seven Fitness Club acaba con un «perfumería.» suelto (quitado); la portadilla de Lisboa va detrás de tres operaciones de Lisboa.
-- La portada de la v3 pone «125» y la carta «más de 125 operaciones»; la home mantiene «165» (pedido expresamente) hasta que el usuario diga otra cosa.
+- La portada de la v3 pone «125» y la carta «más de 125 operaciones»; la home mantiene «165»: el usuario lo confirmó el 15-12-2026 después de ver la v3. No cambiarlo salvo que lo pida.
 
 ### Datos del PowerPoint v2 (`Assets/operaciones-todas-v2.pptx`, 14-12-2026)
 
