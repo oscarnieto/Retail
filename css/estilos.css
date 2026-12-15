@@ -323,7 +323,7 @@ picture { display: block; }
   .cabecera__menu-boton { transition: none; }
 }
 
-/* ---------- Cifras gigantes (160 / 101) ---------- */
+/* ---------- Cifras gigantes (165 / 101) ---------- */
 .cifra { position: absolute; }
 .cifra__num { display: none; }
 .cifra__svg { display: block; max-width: none; }
@@ -389,9 +389,21 @@ picture { display: block; }
   color: var(--papel);
 }
 
-.cifra--portada { left: 11px; bottom: -14.6px; } /* en Figma, top 633 de 874 */
-.cifra--portada .cifra__svg { width: 417.41px; height: 255.6px; }
-.cifra--portada .cifra__vertical { left: 327px; top: 89px; width: 14px; height: 146px; }
+/* Cifra de la home: «165» (pedido expresamente, 15-12-2026), con las cifras
+   altas (lining) del diseño actual de Figma (282-2320, que pone «125»).
+   Móvil, sin diseño nuevo en Figma: texto Playfair del ancho del SVG anterior
+   (417), anclado abajo como antes y con el texto vertical entre el 6 y el 5,
+   como en escritorio. */
+.cifra--portada { left: 0; bottom: -60px; }
+.cifra--portada .cifra__num {
+  display: block;
+  font: 400 340px/1.1 var(--serif);
+  letter-spacing: -0.06em;
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+  color: var(--papel);
+}
+.cifra--portada .cifra__vertical { left: 275px; top: 114px; width: 14px; height: 146px; }
 
 /* ---------- 00 · Carta del director (móvil) ---------- */
 .carta {
@@ -650,16 +662,14 @@ picture { display: block; }
     font-size: max(9px, calc(12 * var(--f)));
   }
 
-  /* En Figma, top 301 de 900 con caja de 697,8 de alto */
-  .cifra--portada { left: calc(496 * var(--s)); bottom: calc(-98.84 * var(--f)); }
-  .cifra--portada .cifra__num {
-    font-size: calc(634.4 * var(--f));
-    letter-spacing: -0.06em;
-    color: var(--papel);
-  }
+  /* Posición y tamaño medidos sobre la captura de Figma 282-2320 (el «125»
+     encaja con 1-3 px de diferencia); el texto vertical, en el hueco entre
+     la segunda y la tercera cifra, como en Figma. */
+  .cifra--portada { left: calc(606.6 * var(--s)); bottom: calc(-202.5 * var(--f)); }
+  .cifra--portada .cifra__num { font-size: calc(612 * var(--f)); }
   .cifra--portada .cifra__vertical {
-    left: calc(664.5 * var(--f));
-    top: calc(348 * var(--f));
+    left: calc(500.4 * var(--f));
+    top: calc(177 * var(--f));
     width: calc(18 * var(--f));
     height: calc(206 * var(--f));
   }
