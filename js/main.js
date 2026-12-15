@@ -180,3 +180,28 @@
   if (escritorio.addEventListener) escritorio.addEventListener('change', alCambiar);
   else if (escritorio.addListener) escritorio.addListener(alCambiar);
 })();
+
+/* ---------- Cabecera de la home sobre la portada ----------
+   (pedido expresamente, 15-12-2026; solo en index.html, la única página con
+   .portada) Mientras la portada está bajo la barra, la cabecera va sin cristal
+   y en blanco (.cabecera--sobre-portada); cuando el final de la portada llega
+   a la barra, aparece el cristal y los textos vuelven a su color. */
+(function () {
+  var portada = document.querySelector('.portada');
+  var cabecera = document.querySelector('.cabecera');
+  if (!portada || !cabecera) return;
+  var pendiente = false;
+  var comprobar = function () {
+    pendiente = false;
+    var sobre = portada.getBoundingClientRect().bottom > cabecera.offsetHeight;
+    cabecera.classList.toggle('cabecera--sobre-portada', sobre);
+  };
+  var pedir = function () {
+    if (pendiente) return;
+    pendiente = true;
+    requestAnimationFrame(comprobar);
+  };
+  comprobar();
+  window.addEventListener('scroll', pedir, { passive: true });
+  window.addEventListener('resize', pedir);
+})();

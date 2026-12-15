@@ -11,13 +11,15 @@ Ciudad:  python3 -I .claude/herramientas/preparar_portada.py <slug> [fuente]
                                           a toda la altura          AVIF q50 · JPEG q72
   Después, regenerar la ciudad con generar_ciudad.py.
 
-Home:    python3 -I .claude/herramientas/preparar_portada.py portada [fuente]
-  Con la proporción de la fuente (la foto de Figma, 1456 × 816, ampliada ×4 con
-  superresolucion.swift) escribe en img/:
+Home:    python3 -I .claude/herramientas/preparar_portada.py portada [fuente] [fuente-movil]
+  Con la proporción de la fuente (el recorte de Figma de la foto, ampliado ×4
+  con superresolucion.swift) escribe en img/:
     portada.avif / .jpg        2880 de ancho                     AVIF q45 · JPEG q70
     portada-1920.avif / .jpg   1920 de ancho                     AVIF q55 · JPEG q72
     portada-1440.avif / .jpg   1440 de ancho                     AVIF q55 · JPEG q72
-    portada-movil.avif / .jpg  recorte central de 3:4 a toda la altura  AVIF q50 · JPEG q72
+    portada-movil.avif / .jpg  sin fuente-movil, recorte central de 3:4 a toda
+                               la altura; con ella, esa foto a 1200 de ancho
+                                                                 AVIF q50 · JPEG q72
   Si la fuente es más pequeña, no se amplía. Después, ajustar width/height y el
   srcset de la portada en index.html si cambian las medidas.
 
@@ -67,6 +69,8 @@ def codifica(png, destino, q_avif, q_jpg):
 def fuente_de(guardada_sin_ext, actual, dada):
     """Devuelve la ruta de la fuente y, si hace falta, la guarda en Assets."""
     os.makedirs(os.path.dirname(guardada_sin_ext), exist_ok=True)
+    if dada and os.path.splitext(dada)[0] == guardada_sin_ext:
+        return dada  # ya es la fuente guardada
     if dada:
         ext = os.path.splitext(dada)[1].lower()
         for viejo in (".jpg", ".jpeg", ".png"):
@@ -84,10 +88,11 @@ def fuente_de(guardada_sin_ext, actual, dada):
 
 
 def main():
-    if len(sys.argv) not in (2, 3):
+    if len(sys.argv) not in (2, 3, 4) or (len(sys.argv) == 4 and sys.argv[1] != "portada"):
         sys.exit(__doc__)
     slug = sys.argv[1]
-    dada = os.path.abspath(sys.argv[2]) if len(sys.argv) == 3 else None
+    dada = os.path.abspath(sys.argv[2]) if len(sys.argv) >= 3 else None
+    dada_movil = os.path.abspath(sys.argv[3]) if len(sys.argv) == 4 else None
     tmp = tempfile.mkdtemp()
     try:
         if slug == "portada":
@@ -110,9 +115,18 @@ def main():
                 version = os.path.join(tmp, f"{objetivo}.png")
                 sips("-z", str(h), str(w), base, "--out", version)
                 codifica(version, os.path.join(RAIZ, "img", f"portada-{objetivo}"), 55, 72)
-            recorte = par(th * 0.75)
             movil = os.path.join(tmp, "movil.png")
-            sips("-c", str(th), str(recorte), "--cropOffset", "0", str((tw - recorte) // 2), base, "--out", movil)
+            fuente_movil = os.path.join(RAIZ, "Assets", "imgs", "portada-movil-fuente.png")
+            if dada_movil:
+                shutil.copy2(dada_movil, fuente_movil) if dada_movil.endswith(".png") else sips("-s", "format", "png", dada_movil, "--out", fuente_movil)
+            if os.path.exists(fuente_movil):
+                print(f"Fuente de móvil: {os.path.relpath(fuente_movil, RAIZ)}")
+                mw, mh = medidas(fuente_movil)
+                w = par(min(1200, mw))
+                sips("-z", str(par(round(w * mh / mw))), str(w), fuente_movil, "--out", movil)
+            else:
+                recorte = par(th * 0.75)
+                sips("-c", str(th), str(recorte), "--cropOffset", "0", str((tw - recorte) // 2), base, "--out", movil)
             codifica(movil, os.path.join(RAIZ, "img", "portada-movil"), 50, 72)
             return
 

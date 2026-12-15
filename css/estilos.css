@@ -297,6 +297,32 @@ picture { display: block; }
   .cabecera__menu-icono::after { transition: none; }
 }
 
+/* ---------- Cabecera de la home sobre la portada (pedido expresamente,
+   15-12-2026; solo en index.html): mientras la portada está bajo la barra,
+   la barra va sin cristal y con los textos en blanco; al llegar al final de
+   la portada aparece el cristal y los textos vuelven a su color. js/main.js
+   pone .cabecera--sobre-portada solo en la página que tiene .portada. Las
+   listas de ciudades y el panel del menú de móvil no cambian. ---------- */
+.cabecera::before { transition: opacity 0.4s ease; }
+.pais,
+.cabecera__enlace,
+.cabecera__menu-boton { transition: color 0.4s ease; }
+.cabecera--sobre-portada::before { opacity: 0; }
+.cabecera--sobre-portada .cabecera__menu-boton { color: var(--blanco); }
+@media (min-width: 1024px) {
+  .cabecera--sobre-portada .pais,
+  .cabecera--sobre-portada .cabecera__enlace { color: var(--blanco); }
+}
+/* Con el menú de móvil abierto, la barra lleva el cristal, como el panel */
+.cabecera--sobre-portada.cabecera--menu-abierto::before { opacity: 1; }
+.cabecera--sobre-portada.cabecera--menu-abierto .cabecera__menu-boton { color: var(--tinta); }
+@media (prefers-reduced-motion: reduce) {
+  .cabecera::before,
+  .pais,
+  .cabecera__enlace,
+  .cabecera__menu-boton { transition: none; }
+}
+
 /* ---------- Cifras gigantes (160 / 101) ---------- */
 .cifra { position: absolute; }
 .cifra__num { display: none; }
