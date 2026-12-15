@@ -704,12 +704,13 @@ picture { display: block; }
   .carta__retrato { width: 100%; height: calc(296 * var(--s)); }
   .carta__nombre { gap: calc(12 * var(--s)); }
   .carta__autor { font-size: calc(25 * var(--s)); }
-  /* Texto a 18 (Figma: 21), más pequeño a petición del usuario (15-12-2026),
-     con un mínimo de 15 px para pantallas estrechas */
+  /* Texto a 16 (Figma: 21; el mismo tamaño que en móvil), más pequeño a
+     petición del usuario (15-12-2026), con un mínimo de 15 px para pantallas
+     estrechas */
   .carta__texto {
     width: calc(592 * var(--s));
     max-width: none;
-    font-size: max(15px, calc(18 * var(--s)));
+    font-size: max(15px, calc(16 * var(--s)));
   }
   .carta__texto p + p { margin-top: calc(18 * var(--s)); }
   /* En Figma hay un párrafo vacío antes de la firma */
