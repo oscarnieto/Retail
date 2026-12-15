@@ -182,7 +182,7 @@ for bi, f in enumerate(datos, 1):
           <p class="ficha__texto">{e(texto)}</p>
         </div>
       </article>""")
-    origen = (f"PowerPoint v2, diapositiva {f['id'][7:]}" if f["id"].startswith("ppt-v2-")
+    origen = (f"PowerPoint {f['id'][4:6]}, diapositiva {f['id'][7:]}" if f["id"].startswith(("ppt-v2-", "ppt-v3-"))
               else f"Figma {f['id'].replace(':', '-')}")
     bloques_html.append(f"""    <!-- {e(f['name'])} ({origen}) -->
     <section class="bloque bloque--{tipo} {b}">

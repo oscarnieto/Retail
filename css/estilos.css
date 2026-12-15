@@ -388,6 +388,9 @@ picture { display: block; }
   text-transform: uppercase;
   color: var(--papel);
 }
+/* Antetítulo de la portada (PowerPoint v3: «UN NUEVO HORIZONTE PARA EL RETAIL»,
+   16 pt frente a los 12 pt de la línea «Nº 01 · …»): como esa línea, a 4/3 */
+.portada__antetitulo { font-size: 13px; }
 
 /* Cifra de la home: «165» (pedido expresamente, 15-12-2026), con las cifras
    altas (lining) del diseño actual de Figma (282-2320, que pone «125»).
@@ -649,8 +652,10 @@ picture { display: block; }
     width: auto;
     gap: calc(28 * var(--f));
   }
+  /* Título de la v3 del PowerPoint, más largo que el de Figma (96): a 80 y en
+     cuatro líneas para que no toque el «165» */
   .portada__titulo {
-    font-size: calc(96 * var(--f));
+    font-size: calc(80 * var(--f));
     white-space: nowrap;
   }
   .portada__titulo em { letter-spacing: -0.01em; }
@@ -661,6 +666,7 @@ picture { display: block; }
     font-weight: 500;
     font-size: max(9px, calc(12 * var(--f)));
   }
+  .portada__antetitulo { font-size: max(12px, calc(16 * var(--f))); }
 
   /* Posición y tamaño medidos sobre la captura de Figma 282-2320 (el «125»
      encaja con 1-3 px de diferencia); el texto vertical, en el hueco entre
@@ -1286,43 +1292,45 @@ a.fila:focus-visible .fila__marca { background-position: left 58%; background-si
   .madrid .b02 { height: calc(763 * var(--s)); }
   .madrid .o02 .ficha { left: calc(112 * var(--s)); top: calc(222 * var(--s)); width: calc(280 * var(--s)); }
   .madrid .o02 .op__foto { left: calc(424 * var(--s)); top: calc(52 * var(--s)); width: calc(904 * var(--s)); height: calc(659 * var(--s)); }
-  .madrid .b03 { height: calc(1000 * var(--s)); }
-  .madrid .o03 .ficha { left: calc(112 * var(--s)); top: calc(741 * var(--s)); width: calc(592 * var(--s)); }
-  .madrid .o03 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(1216 * var(--s)); height: calc(629 * var(--s)); }
-  .madrid .b04 { height: calc(735 * var(--s)); }
-  .madrid .o04 .ficha { left: calc(944 * var(--s)); top: calc(476 * var(--s)); width: calc(384 * var(--s)); }
-  .madrid .o04 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
-  .madrid .b05 { height: calc(1039 * var(--s)); }
-  .madrid .o05 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
-  .madrid .o05 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
-  .madrid .o06 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
-  .madrid .o06 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
-  .madrid .b06 { height: calc(1065 * var(--s)); }
-  .madrid .o07 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
-  .madrid .o07 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
-  .madrid .o08 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
-  .madrid .o08 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
-  .madrid .b07 { height: calc(1039 * var(--s)); }
-  .madrid .o09 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
-  .madrid .o09 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
-  .madrid .o10 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
-  .madrid .o10 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .madrid .b03 { height: calc(728 * var(--s)); }
+  .madrid .o03 .ficha { left: calc(112 * var(--s)); top: calc(222 * var(--s)); width: calc(280 * var(--s)); }
+  .madrid .o03 .op__foto { left: calc(528 * var(--s)); top: calc(52 * var(--s)); width: calc(800 * var(--s)); height: calc(624 * var(--s)); }
+  .madrid .b04 { height: calc(1000 * var(--s)); }
+  .madrid .o04 .ficha { left: calc(112 * var(--s)); top: calc(741 * var(--s)); width: calc(592 * var(--s)); }
+  .madrid .o04 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(1216 * var(--s)); height: calc(629 * var(--s)); }
+  .madrid .b05 { height: calc(735 * var(--s)); }
+  .madrid .o05 .ficha { left: calc(944 * var(--s)); top: calc(476 * var(--s)); width: calc(384 * var(--s)); }
+  .madrid .o05 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(696 * var(--s)); height: calc(630 * var(--s)); }
+  .madrid .b06 { height: calc(1102 * var(--s)); }
+  .madrid .o06 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .madrid .o06 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .madrid .o07 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .madrid .o07 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .madrid .b07 { height: calc(1065 * var(--s)); }
+  .madrid .o08 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .madrid .o08 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .madrid .o09 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .madrid .o09 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
   .madrid .b08 { height: calc(1039 * var(--s)); }
-  .madrid .o11 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
-  .madrid .o11 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
-  .madrid .o12 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
-  .madrid .o12 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
-  .madrid .b09 { height: calc(728 * var(--s)); }
-  .madrid .o13 .ficha { left: calc(112 * var(--s)); top: calc(222 * var(--s)); width: calc(280 * var(--s)); }
-  .madrid .o13 .op__foto { left: calc(528 * var(--s)); top: calc(52 * var(--s)); width: calc(800 * var(--s)); height: calc(624 * var(--s)); }
-  .madrid .b10 { height: calc(1102 * var(--s)); }
+  .madrid .o10 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .madrid .o10 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .madrid .o11 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .madrid .o11 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .madrid .b09 { height: calc(1065 * var(--s)); }
+  .madrid .o12 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .madrid .o12 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .madrid .o13 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .madrid .o13 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .madrid .b10 { height: calc(1039 * var(--s)); }
   .madrid .o14 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
   .madrid .o14 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
-  .madrid .o14 .op__foto.f2 { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
-  .madrid .b11 { height: calc(1065 * var(--s)); }
+  .madrid .o15 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .madrid .o15 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .madrid .b11 { height: calc(1039 * var(--s)); }
   .madrid .o16 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
   .madrid .o16 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
-  .madrid .o16 .op__foto.f2 { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .madrid .o17 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .madrid .o17 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
   .madrid .b12 { height: calc(793 * var(--s)); }
   .madrid .o18 .ficha { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(176 * var(--s)); }
   .madrid .o18 .op__foto { left: calc(320 * var(--s)); top: calc(52 * var(--s)); width: calc(384 * var(--s)); height: calc(320 * var(--s)); }
@@ -1435,7 +1443,8 @@ a.fila:focus-visible .fila__marca { background-position: left 58%; background-si
   .valencia .b02 { height: calc(1328 * var(--s)); }
   .valencia .o02 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
   .valencia .o02 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
-  .valencia .o02 .op__foto.f2 { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .valencia .o03 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .valencia .o03 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
   .valencia .b03 { height: calc(728 * var(--s)); }
   .valencia .o04 .ficha { left: calc(112 * var(--s)); top: calc(235 * var(--s)); width: calc(280 * var(--s)); }
   .valencia .o04 .op__foto { left: calc(528 * var(--s)); top: calc(52 * var(--s)); width: calc(800 * var(--s)); height: calc(624 * var(--s)); }
@@ -1724,27 +1733,25 @@ a.fila:focus-visible .fila__marca { background-position: left 58%; background-si
   .lisboa .b01 { height: calc(823 * var(--s)); }
   .lisboa .o01 .ficha { left: calc(944 * var(--s)); top: calc(538 * var(--s)); width: calc(384 * var(--s)); }
   .lisboa .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(728 * var(--s)); height: calc(630 * var(--s)); }
-  .lisboa .b02 { height: calc(763 * var(--s)); }
-  .lisboa .o02 .ficha { left: calc(112 * var(--s)); top: calc(239 * var(--s)); width: calc(280 * var(--s)); }
-  .lisboa .o02 .op__foto { left: calc(424 * var(--s)); top: calc(52 * var(--s)); width: calc(904 * var(--s)); height: calc(659 * var(--s)); }
-  .lisboa .b03 { height: calc(1000 * var(--s)); }
-  .lisboa .o03 .ficha { left: calc(112 * var(--s)); top: calc(741 * var(--s)); width: calc(592 * var(--s)); }
-  .lisboa .o03 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(1216 * var(--s)); height: calc(629 * var(--s)); }
-  .lisboa .b04 { height: calc(734 * var(--s)); }
-  .lisboa .o04 .ficha { left: calc(944 * var(--s)); top: calc(449 * var(--s)); width: calc(384 * var(--s)); }
-  .lisboa .o04 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(728 * var(--s)); height: calc(630 * var(--s)); }
-  .lisboa .b05 { height: calc(763 * var(--s)); }
-  .lisboa .o05 .ficha { left: calc(112 * var(--s)); top: calc(265 * var(--s)); width: calc(280 * var(--s)); }
-  .lisboa .o05 .op__foto { left: calc(424 * var(--s)); top: calc(52 * var(--s)); width: calc(904 * var(--s)); height: calc(659 * var(--s)); }
-  .lisboa .b06 { height: calc(974 * var(--s)); }
-  .lisboa .o06 .ficha { left: calc(112 * var(--s)); top: calc(741 * var(--s)); width: calc(592 * var(--s)); }
-  .lisboa .o06 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(1216 * var(--s)); height: calc(629 * var(--s)); }
-  .lisboa .b07 { height: calc(1039 * var(--s)); }
+  .lisboa .b02 { height: calc(1065 * var(--s)); }
+  .lisboa .o02 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .lisboa .o02 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .lisboa .o03 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .lisboa .o03 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .lisboa .b03 { height: calc(1065 * var(--s)); }
+  .lisboa .o04 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .lisboa .o04 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .lisboa .o05 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .lisboa .o05 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .lisboa .b04 { height: calc(763 * var(--s)); }
+  .lisboa .o06 .ficha { left: calc(112 * var(--s)); top: calc(239 * var(--s)); width: calc(280 * var(--s)); }
+  .lisboa .o06 .op__foto { left: calc(424 * var(--s)); top: calc(52 * var(--s)); width: calc(904 * var(--s)); height: calc(659 * var(--s)); }
+  .lisboa .b05 { height: calc(1039 * var(--s)); }
   .lisboa .o07 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
   .lisboa .o07 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
   .lisboa .o08 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
   .lisboa .o08 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
-  .lisboa .b08 { height: calc(783 * var(--s)); }
+  .lisboa .b06 { height: calc(783 * var(--s)); }
   .lisboa .o09 .ficha { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(176 * var(--s)); }
   .lisboa .o09 .op__foto { left: calc(320 * var(--s)); top: calc(52 * var(--s)); width: calc(384 * var(--s)); height: calc(320 * var(--s)); }
   .lisboa .o10 .ficha { left: calc(1152 * var(--s)); top: calc(52 * var(--s)); width: calc(176 * var(--s)); }
@@ -1763,40 +1770,35 @@ a.fila:focus-visible .fila__marca { background-position: left 58%; background-si
   .oporto .v2__nombre { top: calc(759.41 * var(--f)); }
   .oporto .v2__marcas { top: calc(1062.41 * var(--f)); width: calc(1216.35 * var(--f)); }
   .oporto .b01 { height: calc(823 * var(--s)); }
-  .oporto .o01 .ficha { left: calc(944 * var(--s)); top: calc(564 * var(--s)); width: calc(384 * var(--s)); }
+  .oporto .o01 .ficha { left: calc(944 * var(--s)); top: calc(538 * var(--s)); width: calc(384 * var(--s)); }
   .oporto .o01 .op__foto { left: calc(112 * var(--s)); top: calc(141 * var(--s)); width: calc(728 * var(--s)); height: calc(630 * var(--s)); }
   .oporto .b02 { height: calc(763 * var(--s)); }
-  .oporto .o02 .ficha { left: calc(112 * var(--s)); top: calc(239 * var(--s)); width: calc(280 * var(--s)); }
+  .oporto .o02 .ficha { left: calc(112 * var(--s)); top: calc(265 * var(--s)); width: calc(280 * var(--s)); }
   .oporto .o02 .op__foto { left: calc(424 * var(--s)); top: calc(52 * var(--s)); width: calc(904 * var(--s)); height: calc(659 * var(--s)); }
-  .oporto .b03 { height: calc(1026 * var(--s)); }
-  .oporto .o03 .ficha { left: calc(112 * var(--s)); top: calc(741 * var(--s)); width: calc(592 * var(--s)); }
-  .oporto .o03 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(1216 * var(--s)); height: calc(629 * var(--s)); }
-  .oporto .b04 { height: calc(734 * var(--s)); }
-  .oporto .o04 .ficha { left: calc(944 * var(--s)); top: calc(475 * var(--s)); width: calc(384 * var(--s)); }
-  .oporto .o04 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(728 * var(--s)); height: calc(630 * var(--s)); }
-  .oporto .b05 { height: calc(763 * var(--s)); }
-  .oporto .o05 .ficha { left: calc(112 * var(--s)); top: calc(225 * var(--s)); width: calc(280 * var(--s)); }
-  .oporto .o05 .op__foto { left: calc(424 * var(--s)); top: calc(52 * var(--s)); width: calc(904 * var(--s)); height: calc(659 * var(--s)); }
-  .oporto .b06 { height: calc(1000 * var(--s)); }
-  .oporto .o06 .ficha { left: calc(112 * var(--s)); top: calc(741 * var(--s)); width: calc(592 * var(--s)); }
-  .oporto .o06 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(1216 * var(--s)); height: calc(629 * var(--s)); }
-  .oporto .b07 { height: calc(734 * var(--s)); }
-  .oporto .o07 .ficha { left: calc(944 * var(--s)); top: calc(396 * var(--s)); width: calc(384 * var(--s)); }
-  .oporto .o07 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(728 * var(--s)); height: calc(630 * var(--s)); }
-  .oporto .b08 { height: calc(763 * var(--s)); }
-  .oporto .o08 .ficha { left: calc(112 * var(--s)); top: calc(265 * var(--s)); width: calc(280 * var(--s)); }
-  .oporto .o08 .op__foto { left: calc(424 * var(--s)); top: calc(52 * var(--s)); width: calc(904 * var(--s)); height: calc(659 * var(--s)); }
-  .oporto .b09 { height: calc(1026 * var(--s)); }
-  .oporto .o09 .ficha { left: calc(112 * var(--s)); top: calc(741 * var(--s)); width: calc(592 * var(--s)); }
-  .oporto .o09 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(1216 * var(--s)); height: calc(629 * var(--s)); }
-  .oporto .b10 { height: calc(734 * var(--s)); }
-  .oporto .o10 .ficha { left: calc(944 * var(--s)); top: calc(475 * var(--s)); width: calc(384 * var(--s)); }
-  .oporto .o10 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(728 * var(--s)); height: calc(630 * var(--s)); }
-  .oporto .b11 { height: calc(763 * var(--s)); }
-  .oporto .o11 .ficha { left: calc(112 * var(--s)); top: calc(233 * var(--s)); width: calc(280 * var(--s)); }
-  .oporto .o11 .op__foto { left: calc(424 * var(--s)); top: calc(52 * var(--s)); width: calc(904 * var(--s)); height: calc(659 * var(--s)); }
-  .oporto .b12 { height: calc(1013 * var(--s)); }
-  .oporto .o12 .ficha { left: calc(112 * var(--s)); top: calc(741 * var(--s)); width: calc(592 * var(--s)); }
-  .oporto .o12 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(1216 * var(--s)); height: calc(629 * var(--s)); }
+  .oporto .b03 { height: calc(1118 * var(--s)); }
+  .oporto .o03 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .oporto .o03 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .oporto .o04 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .oporto .o04 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .oporto .b04 { height: calc(1065 * var(--s)); }
+  .oporto .o05 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .oporto .o05 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .oporto .o06 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .oporto .o06 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .oporto .b05 { height: calc(1039 * var(--s)); }
+  .oporto .o07 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .oporto .o07 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .oporto .o08 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .oporto .o08 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .oporto .b06 { height: calc(1144 * var(--s)); }
+  .oporto .o09 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .oporto .o09 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .oporto .o10 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .oporto .o10 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .oporto .b07 { height: calc(1188 * var(--s)); }
+  .oporto .o11 .ficha { left: calc(112 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .oporto .o11 .op__foto { left: calc(112 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
+  .oporto .o12 .ficha { left: calc(736 * var(--s)); top: calc(780 * var(--s)); width: calc(360 * var(--s)); }
+  .oporto .o12 .op__foto { left: calc(736 * var(--s)); top: calc(52 * var(--s)); width: calc(592 * var(--s)); height: calc(680 * var(--s)); }
 }
 /* <<< oporto */
