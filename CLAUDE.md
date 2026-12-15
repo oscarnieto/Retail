@@ -26,6 +26,12 @@
 - La cabecera maestra está en `index.html`; `generar_ciudad.py` y `generar_legal.py` la copian.
 - Solo en la home (pedido expresamente, 15-12-2026): sobre la portada la barra va sin cristal y con los textos (y el icono de menú) en blanco; cuando el final de la portada llega a la barra, aparece el cristal (fundido de 0,4 s) y los textos vuelven a su color. `js/main.js` pone `.cabecera--sobre-portada` solo si la página tiene `.portada`, así que no hay que tocar el HTML de la cabecera (los generadores la copian). Con el menú de móvil abierto, la barra lleva el cristal. Las listas de ciudades no cambian.
 
+## Entrega al equipo de IT (pedida el 15-12-2026)
+
+- `python3 -I .claude/herramientas/preparar_entrega.py` crea (o rehace) en el escritorio la carpeta «Retail High Street - web para IT»: `web/` (los archivos que sigue git, sin `.claude/`, `Assets/`, `CLAUDE.md`, `README.md`, `.gitignore` ni `.nojekyll`), `configuracion-servidor/` (Apache, Nginx e IIS, con la CSP de las páginas más `frame-ancestors 'none'`) y `LEEME.md`, con el informe de cumplimiento de la política de seguridad de la empresa (skill `seguridad-aplicaciones`). Plantillas en `.claude/herramientas/entrega/`.
+- Si la web cambia y hay que reenviarla, confirmar los cambios y volver a ejecutar el script. Si cambian las dependencias externas, el contenido pendiente o los controles de seguridad, actualizar `entrega/LEEME.md`.
+- Las etiquetas `hreflang` llevan la URL absoluta de GitHub Pages: el LEEME explica a IT cómo cambiarla por la definitiva.
+
 ## Versión en inglés (pedida el 15-12-2026, con `Assets/operaciones-todas-v3-eng.pptx`)
 
 - Carpeta `en/`: `en/index.html`, `en/<slug>.html` (mismo slug que en español) y `en/cookie-policy.html`. Las rutas a `img/`, `css/`, `js/` y `scroll-kit/` llevan `../`; el CSS y el JS son los mismos (las páginas en inglés no tocan `estilos.css`).

@@ -1,0 +1,40 @@
+# Iberia Retail High Street · Savills · configuración para Apache 2.4
+# Renombrar a .htaccess y ponerlo en la raíz de la web (necesita AllowOverride All),
+# o copiar estas directivas en el <VirtualHost> del sitio.
+# En la configuración general del servidor (no admite .htaccess):
+#   ServerTokens Prod
+#   ServerSignature Off
+
+# Sin listados de carpetas
+Options -Indexes
+
+# Tipos de archivo (las fotos van en AVIF con JPEG de respaldo)
+AddType image/avif .avif
+AddDefaultCharset utf-8
+
+# HTTP → HTTPS
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+<IfModule mod_headers.c>
+  # Misma política que la etiqueta <meta> de cada página, más frame-ancestors (solo funciona como cabecera)
+  Header always set Content-Security-Policy "@@CSP@@"
+  Header always set X-Frame-Options "DENY"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "@@PERMISOS@@"
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always unset X-Powered-By
+  Header unset X-Powered-By
+
+  # Caché: HTML siempre revalidado; CSS, JS e imágenes 7 días (sus URL llevan ?v= y cambian con el archivo)
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(css|js|avif|jpg|jpeg|png|svg)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+</IfModule>
