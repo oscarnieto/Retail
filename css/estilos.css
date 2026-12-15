@@ -191,7 +191,7 @@ picture { display: block; }
 }
 
 /* ---------- Menú de móvil (pedido expresamente, 15-12-2026; sin diseño en
-   Figma): «Menú» a la derecha de la barra abre un panel a todo el ancho bajo
+   Figma): el icono de menú a la derecha de la barra abre un panel a todo el ancho bajo
    ella, en el mismo cristal que los desplegables: arriba «Descargar PDF» e
    «Inglés» y debajo el selector de ciudades, cada país con su ciudad y su
    lista, que se abre dentro del panel. El panel tiene scroll propio
@@ -205,7 +205,7 @@ picture { display: block; }
     align-items: center;
     gap: 10px;
     margin-left: auto;
-    padding: 12px 0;
+    padding: 16px 0 16px 16px; /* zona táctil de 40 de alto */
     border: 0;
     background: none;
     color: var(--tinta);
@@ -215,7 +215,16 @@ picture { display: block; }
     cursor: pointer;
   }
   .cabecera__menu-boton:focus-visible { outline: 1px solid var(--tinta); outline-offset: 3px; }
-  .cabecera__menu-texto { opacity: 0.8; }
+  /* Solo el icono (pedido expresamente, 15-12-2026): la palabra «Menú» se
+     oculta a la vista pero queda para los lectores de pantalla */
+  .cabecera__menu-texto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
   /* Dos líneas que se cruzan al abrir */
   .cabecera__menu-icono { position: relative; width: 20px; height: 8px; }
   .cabecera__menu-icono::before,
