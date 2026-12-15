@@ -139,3 +139,44 @@
     });
   });
 })();
+
+/* ---------- Cabecera: menú de móvil ----------
+   (pedido expresamente, 15-12-2026) «Menú» abre y cierra el panel con el PDF,
+   el idioma y el selector de ciudades. Se cierra al pulsar otra vez, con clic
+   fuera de la cabecera, con Escape (el foco vuelve al botón), al elegir un
+   enlace o al pasar a escritorio. Al cerrarse, también se cierran las listas
+   de ciudades. */
+(function () {
+  var cabecera = document.querySelector('.cabecera');
+  var boton = cabecera && cabecera.querySelector('.cabecera__menu-boton');
+  var menu = cabecera && cabecera.querySelector('.cabecera__menu');
+  if (!boton || !menu) return;
+
+  var abierto = function () { return boton.getAttribute('aria-expanded') === 'true'; };
+  var poner = function (abrir, devolverFoco) {
+    boton.setAttribute('aria-expanded', abrir ? 'true' : 'false');
+    cabecera.classList.toggle('cabecera--menu-abierto', abrir);
+    if (abrir) return;
+    Array.prototype.forEach.call(menu.querySelectorAll('.pais__boton[aria-expanded="true"]'), function (b) {
+      b.setAttribute('aria-expanded', 'false');
+      var lista = document.getElementById(b.getAttribute('aria-controls'));
+      if (lista) lista.hidden = true;
+    });
+    if (devolverFoco) boton.focus();
+  };
+
+  boton.addEventListener('click', function () { poner(!abierto(), false); });
+  document.addEventListener('click', function (ev) {
+    if (abierto() && !cabecera.contains(ev.target)) poner(false, false);
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key === 'Escape' && abierto()) poner(false, cabecera.contains(document.activeElement));
+  });
+  menu.addEventListener('click', function (ev) {
+    if (ev.target.closest && ev.target.closest('a[href]')) poner(false, false);
+  });
+  var escritorio = window.matchMedia('(min-width: 1024px)');
+  var alCambiar = function () { if (escritorio.matches && abierto()) poner(false, false); };
+  if (escritorio.addEventListener) escritorio.addEventListener('change', alCambiar);
+  else if (escritorio.addListener) escritorio.addListener(alCambiar);
+})();

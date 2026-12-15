@@ -61,8 +61,9 @@ picture { display: block; }
    de 5 px y sombra (pedido expresamente, 14-12-2026). A la izquierda, cada
    país con su ciudad («Ciudad» fuera de las páginas de ciudad) y un
    desplegable con sus ciudades; logo en el centro; Inglés y PDF a la derecha.
-   Sin móvil en Figma: logo a la izquierda y países a la derecha, con la
-   ciudad debajo del país; Inglés y PDF (aún sin enlace) solo en escritorio. ---------- */
+   Sin móvil en Figma: logo a la izquierda y «Menú» a la derecha, que abre un
+   desplegable con el PDF, el idioma y el selector de ciudades (pedido
+   expresamente, 15-12-2026; ver «Menú de móvil»). ---------- */
 .cabecera {
   position: fixed;
   inset: 0 0 auto 0;
@@ -187,6 +188,104 @@ picture { display: block; }
 @media (prefers-reduced-motion: reduce) {
   .pais__lista a,
   .pais__flecha { transition: none; }
+}
+
+/* ---------- Menú de móvil (pedido expresamente, 15-12-2026; sin diseño en
+   Figma): «Menú» a la derecha de la barra abre un panel a todo el ancho bajo
+   ella, en el mismo cristal que los desplegables: arriba «Descargar PDF» e
+   «Inglés» y debajo el selector de ciudades, cada país con su ciudad y su
+   lista, que se abre dentro del panel. El panel tiene scroll propio
+   (data-lenis-prevent). En escritorio el botón no se ve y el envoltorio no
+   cuenta (display: contents). Código en js/main.js. ---------- */
+.cabecera__menu { display: contents; }
+.cabecera__menu-boton { display: none; }
+@media (max-width: 1023px) {
+  .cabecera__menu-boton {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    padding: 12px 0;
+    border: 0;
+    background: none;
+    color: var(--tinta);
+    font: 700 11px/1.15 var(--sans);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .cabecera__menu-boton:focus-visible { outline: 1px solid var(--tinta); outline-offset: 3px; }
+  .cabecera__menu-texto { opacity: 0.8; }
+  /* Dos líneas que se cruzan al abrir */
+  .cabecera__menu-icono { position: relative; width: 20px; height: 8px; }
+  .cabecera__menu-icono::before,
+  .cabecera__menu-icono::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1.5px;
+    background: currentColor;
+    transition: transform 0.3s ease;
+  }
+  .cabecera__menu-icono::before { top: 0; }
+  .cabecera__menu-icono::after { bottom: 0; }
+  .cabecera__menu-boton[aria-expanded="true"] .cabecera__menu-icono::before { transform: translateY(3.25px) rotate(45deg); }
+  .cabecera__menu-boton[aria-expanded="true"] .cabecera__menu-icono::after { transform: translateY(-3.25px) rotate(-45deg); }
+
+  .cabecera__menu {
+    display: none;
+    position: fixed;
+    top: 56px;
+    left: 0;
+    right: 0;
+    max-height: calc(100vh - 56px);
+    max-height: calc(100svh - 56px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    flex-direction: column;
+    padding: 8px var(--m) 24px;
+    background: rgba(239, 232, 227, 0.94);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+  .cabecera--menu-abierto .cabecera__menu { display: flex; }
+
+  /* Arriba, PDF e idioma */
+  .cabecera__nav { display: flex; order: -1; gap: 32px; padding: 16px 0; }
+  .cabecera__enlace { font-size: 12.5px; font-weight: 500; }
+  .cabecera__enlace--pdf { order: -1; }
+
+  /* Debajo, cada país en una fila; su lista se abre dentro del panel */
+  .cabecera__paises { flex-direction: column; align-items: stretch; gap: 0; margin: 0; }
+  .pais {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 12px;
+    border-top: 1px solid rgba(37, 39, 58, 0.15);
+  }
+  .pais__nombre,
+  .pais__boton { font-size: 12.5px; }
+  .pais__boton { gap: 8px; padding: 16px 0; }
+  .pais__flecha { width: 9px; height: 5.2px; }
+  .pais__lista {
+    position: static;
+    flex-basis: 100%;
+    max-height: none;
+    overflow: visible;
+    padding: 0 0 12px;
+    background: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    box-shadow: none;
+  }
+  .pais__lista li { padding: 9px 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cabecera__menu-icono::before,
+  .cabecera__menu-icono::after { transition: none; }
 }
 
 /* ---------- Cifras gigantes (160 / 101) ---------- */
