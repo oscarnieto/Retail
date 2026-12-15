@@ -378,6 +378,32 @@ picture { display: block; }
 .cifra--apertura .cifra__svg { width: 380.4px; height: 195px; }
 .cifra--apertura .cifra__vertical { left: 179px; top: 20px; width: 14px; height: 146px; }
 
+/* ---------- Móvil: menos aire (pedido expresamente con pantallazos del
+   iPhone, 15-12-2026) ----------
+   - Aperturas de país: dejan de medir el 100 % del alto (con el texto arriba y
+     la cifra abajo quedaban 160-290 px vacíos). El texto va 64 px por encima
+     de la tinta de la cifra, que sigue anclada abajo: el relleno inferior es
+     lo que asoma de ella + 64 (España: SVG de 195 cortado 14 abajo, con la
+     tinta desde y = 1 → 180; Portugal: la tinta del «24» de 275 px empieza
+     120 px por debajo de su caja de 302,5 → 168).
+   - Carta: 96 arriba (antes 168) y 64 abajo (antes 104); índice: 80 arriba
+     (antes 144). */
+@media (max-width: 1023px) {
+  .apertura {
+    height: auto;
+    padding: 104px var(--m) calc(180px + 64px);
+  }
+  .apertura--portugal { padding-bottom: calc(168px + 64px); }
+  .apertura__parte {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: min(338px, 100%);
+  }
+  .carta { padding-top: 96px; padding-bottom: 64px; }
+  .indice { padding-top: 80px; }
+}
+
 /* =========================================================
    Escritorio: maqueta de Figma a 1440 escalada con --s
    (1 px de Figma = var(--s); a 1440 de ancho, --s = 1px)

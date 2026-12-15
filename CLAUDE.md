@@ -44,13 +44,15 @@
 ## Regla común: portadas al 100 % de alto
 
 - **Todas las portadas** (la de la landing, las aperturas de país y las de cada ciudad, y las que vengan) miden el 100 % del alto de la pantalla (`height: 100vh; height: 100svh;`), pedido expresamente como regla general. Textos anclados arriba y cifra/foto principal anclada abajo; en escritorio, escala `--f` = mín(`--s`, 100vh / alto del frame de Figma) para que en pantallas bajas no se solapen; en móvil, los textos suben lo que falte de alto con un tope.
+- Excepción (pedido expresamente con pantallazos del iPhone, 15-12-2026): en móvil (< 1024) las aperturas de país (España y Portugal) ya no miden el 100 % del alto, porque quedaban 160-290 px vacíos entre el texto y la cifra: el texto va 64 px por encima de la tinta de la cifra, que sigue anclada abajo (en `estilos.css`, bloque «Móvil: menos aire»). En escritorio siguen al 100 %.
 
 ## Responsive
 
 - Escritorio (≥ 1024 px): la maqueta de Figma a 1440 escalada con `--s` (`calc(N * var(--s))`, 1 px de Figma = `--s`, tope a 2560 px de ancho). Las etiquetas pequeñas llevan `max(9px, …)` para no bajar de 9 px.
 - Móvil (< 1024 px): diseño «Responsive» de Figma (402 px de ancho) en px. Las cifras gigantes (160, 101) son SVG exportados de Figma en móvil y texto Playfair en escritorio.
-- Portada y apertura de España miden el 100 % del alto de la pantalla (pedido expresamente; en Figma, 900 en escritorio y 874 en móvil). Textos anclados arriba y cifra gigante abajo. En escritorio usan `--f` = mín(`--s`, 100vh/900): a 1440 × 900 es Figma exacto y en pantallas más bajas todo lo vertical y los tamaños se reducen en proporción para que el «160»/«101» no pisen los textos. En móvil, el bloque de España se ancla a 640 px del fondo (como en Figma) y no sube de 72 px.
+- Portada y apertura de España miden el 100 % del alto de la pantalla (pedido expresamente; en Figma, 900 en escritorio y 874 en móvil). Textos anclados arriba y cifra gigante abajo. En escritorio usan `--f` = mín(`--s`, 100vh/900): a 1440 × 900 es Figma exacto y en pantallas más bajas todo lo vertical y los tamaños se reducen en proporción para que el «160»/«101» no pisen los textos. En móvil, la portada sigue así; las aperturas de país, no (ver la excepción en «Regla común»).
 - Espacio entre la carta y el índice reducido a petición (escritorio): la carta pasa de 135 a 104 de relleno inferior y sin alto mínimo; el índice, de 248 a 112 de relleno superior (también en el índice de las ciudades).
+- En móvil, también reducido a petición (15-12-2026): la carta, 96 arriba (antes 168) y 64 abajo (antes 104); el índice, 80 arriba (antes 144), también en las ciudades.
 - En móvil, Figma abrevia contenidos (la carta solo trae el primer párrafo y el índice corta la lista con «…»): se muestra el contenido completo de escritorio.
 
 ## Animaciones y efectos de scroll
