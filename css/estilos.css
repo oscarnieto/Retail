@@ -704,14 +704,16 @@ picture { display: block; }
   .carta__retrato { width: 100%; height: calc(296 * var(--s)); }
   .carta__nombre { gap: calc(12 * var(--s)); }
   .carta__autor { font-size: calc(25 * var(--s)); }
+  /* Texto a 18 (Figma: 21), más pequeño a petición del usuario (15-12-2026),
+     con un mínimo de 15 px para pantallas estrechas */
   .carta__texto {
     width: calc(592 * var(--s));
     max-width: none;
-    font-size: calc(21 * var(--s));
+    font-size: max(15px, calc(18 * var(--s)));
   }
   .carta__texto p + p { margin-top: calc(18 * var(--s)); }
   /* En Figma hay un párrafo vacío antes de la firma */
-  .carta__texto .carta__despedida { margin-top: calc((18 * 2 + 21 * 1.7) * var(--s)); }
+  .carta__texto .carta__despedida { margin-top: calc(36 * var(--s) + 1.7em); }
 
   /* Índice 1440 × 1971 */
   .indice {
