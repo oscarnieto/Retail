@@ -1,0 +1,32 @@
+{
+ "nombre": "Alicante",
+ "superficie": "2,160 sq m",
+ "marcas": "Druni · Lola Casademunt · ING · Rossmann · Carrefour Express.",
+ "fichas": {
+  "01": {
+   "Operador": "Druni",
+   "Superficie": "710 sq m",
+   "Texto": "The perfumery and cosmetics chain Druni opens its new flagship on Avenida de Maisonnave in Alicante, at number 16. This is the unit previously occupied by Banco Santander."
+  },
+  "02": {
+   "Operador": "Lola Casademunt",
+   "Superficie": "200 sq m",
+   "Texto": "Coinciding with its 45th anniversary, Lola Casademunt opened a 200 sq m unit over two floors, with a prominent shopfront on the city’s main retail pitch."
+  },
+  "03": {
+   "Operador": "ING",
+   "Superficie": "550 sq m",
+   "Texto": "Relocation of its corporate headquarters in the city of Alicante."
+  },
+  "04": {
+   "Operador": "Rossmann",
+   "Superficie": "400 sq m",
+   "Texto": "The renowned European drugstore chain presents its concept in Alicante with a large-format store."
+  },
+  "05": {
+   "Operador": "Carrefour Express",
+   "Superficie": "300 sq m",
+   "Texto": "New Carrefour Express opening in one of the most in-demand areas of the city of Alicante."
+  }
+ }
+}

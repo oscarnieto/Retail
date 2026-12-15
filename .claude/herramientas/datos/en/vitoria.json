@@ -1,0 +1,12 @@
+{
+ "nombre": "Vitoria",
+ "superficie": "120 sq m",
+ "marcas": "[PLACEHOLDER operadores]",
+ "fichas": {
+  "01": {
+   "Operador": "Confidential",
+   "Superficie": "120 sq m",
+   "Texto": "Soon we will see a new tenant on the corner of Dato and General Álava."
+  }
+ }
+}

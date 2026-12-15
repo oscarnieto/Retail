@@ -1,0 +1,32 @@
+{
+ "nombre": "Murcia",
+ "superficie": "920 sq m",
+ "marcas": "Tous · Soloptical · Fermento · Douglas · Celopman.",
+ "fichas": {
+  "01": {
+   "Operador": "Tous",
+   "Superficie": "150 sq m",
+   "Texto": "Relocation to a corner unit for its flagship in Murcia, replacing Orange."
+  },
+  "02": {
+   "Operador": "Soloptical",
+   "Superficie": "150 sq m",
+   "Texto": "First Soloptical opening in Murcia’s high street, located on the most commercial street in the city."
+  },
+  "03": {
+   "Operador": "Fermento",
+   "Superficie": "160 sq m",
+   "Texto": "The unit is located on the corner with Calle Madre de Dios and includes a bakery visible from inside the store."
+  },
+  "04": {
+   "Operador": "Douglas",
+   "Superficie": "300 sq m",
+   "Texto": "First Douglas opening in the centre of Murcia, on Calle Platería 36."
+  },
+  "05": {
+   "Operador": "Celopman",
+   "Superficie": "160 sq m",
+   "Texto": "Celopman steps up to Murcia’s high street, replacing Silbon in the centre of Murcia."
+  }
+ }
+}

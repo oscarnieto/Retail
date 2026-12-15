@@ -13,7 +13,22 @@
   var KEY = 'retail-consent';
   var VERSION = 1;                                 // subir si cambian las categorías: vuelve a preguntar
   var MAX_AGE = 365 * 24 * 60 * 60 * 1000;         // 12 meses
-  var POLICY = 'politica-de-cookies.html';
+  // Textos según el idioma de la página (las páginas en inglés están en en/, con lang="en")
+  var EN = document.documentElement.lang === 'en';
+  var T = EN ? {
+    text: 'This website only uses what is technically necessary for it to work and does not install analytics or advertising cookies. ' +
+          'If any are added in the future, they will only be activated with your consent. More information in the ',
+    policy: 'Cookie policy', tech: 'Technical', techDesc: 'Necessary for the website to work and to remember your choice. Always active.',
+    analytics: 'Analytics', analyticsDesc: 'Aggregated measurement of visits. This website does not currently use them.',
+    reject: 'Reject', config: 'Settings', accept: 'Accept', save: 'Save selection'
+  } : {
+    text: 'Esta web solo usa lo técnicamente necesario para funcionar y no instala cookies de analítica ni de publicidad. ' +
+          'Si en el futuro se añaden, solo se activarán con tu consentimiento. Más información en la ',
+    policy: 'Política de cookies', tech: 'Técnicas', techDesc: 'Necesarias para que la web funcione y para recordar tu elección. Siempre activas.',
+    analytics: 'Analíticas', analyticsDesc: 'Medición de visitas de forma agregada. Actualmente esta web no las utiliza.',
+    reject: 'Rechazar', config: 'Configurar', accept: 'Aceptar', save: 'Guardar selección'
+  };
+  var POLICY = EN ? 'cookie-policy.html' : 'politica-de-cookies.html';
   var listeners = [];
 
   function read() {
@@ -42,11 +57,9 @@
 
   var title = el('p', 'cookie-banner__title', 'Cookies');
   title.id = 'cookie-title';
-  var text = el('p', 'cookie-banner__text',
-    'Esta web solo usa lo técnicamente necesario para funcionar y no instala cookies de analítica ni de publicidad. ' +
-    'Si en el futuro se añaden, solo se activarán con tu consentimiento. Más información en la ');
+  var text = el('p', 'cookie-banner__text', T.text);
   text.id = 'cookie-text';
-  var link = el('a', null, 'Política de cookies');
+  var link = el('a', null, T.policy);
   link.href = POLICY;
   text.appendChild(link);
   text.appendChild(document.createTextNode('.'));
@@ -70,13 +83,13 @@
     prefs.appendChild(row);
     return box;
   }
-  option('cookie-tecnicas', 'Técnicas', 'Necesarias para que la web funcione y para recordar tu elección. Siempre activas.', true, true);
-  var analytics = option('cookie-analiticas', 'Analíticas', 'Medición de visitas de forma agregada. Actualmente esta web no las utiliza.', false, false);
+  option('cookie-tecnicas', T.tech, T.techDesc, true, true);
+  var analytics = option('cookie-analiticas', T.analytics, T.analyticsDesc, false, false);
 
   var actions = el('div', 'cookie-banner__actions');
-  var btnReject = el('button', 'cookie-btn', 'Rechazar');
-  var btnConfig = el('button', 'cookie-btn cookie-btn--ghost', 'Configurar');
-  var btnAccept = el('button', 'cookie-btn', 'Aceptar');
+  var btnReject = el('button', 'cookie-btn', T.reject);
+  var btnConfig = el('button', 'cookie-btn cookie-btn--ghost', T.config);
+  var btnAccept = el('button', 'cookie-btn', T.accept);
   [btnReject, btnConfig, btnAccept].forEach(function (b) { b.type = 'button'; actions.appendChild(b); });
 
   banner.appendChild(title);
@@ -88,7 +101,7 @@
   function show(withPrefs) {
     analytics.checked = !!(state && state.analytics);
     prefs.hidden = !withPrefs;
-    btnConfig.textContent = withPrefs ? 'Guardar selección' : 'Configurar';
+    btnConfig.textContent = withPrefs ? T.save : T.config;
     banner.hidden = false;
     // Al reabrirlo desde el footer, llevar el foco al aviso (accesibilidad)
     if (withPrefs) btnConfig.focus({ preventScroll: true });

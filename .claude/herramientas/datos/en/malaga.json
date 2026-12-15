@@ -1,0 +1,62 @@
+{
+ "nombre": "Málaga",
+ "superficie": "2,989 sq m",
+ "marcas": "Kiko Milano · Honest Greens · 80 Grados · Moe Sushi · Flabelus · Paco Martínez · Turrones Vicens · Flying Tiger · Décimas · Bijou Brigitte.",
+ "fichas": {
+  "01": {
+   "Operador": "Kiko Milano",
+   "Superficie": "125 sq m",
+   "Texto": "Opening of the brand on Marqués de Larios, reinforcing the retail appeal of the most representative location in Málaga retail."
+  },
+  "02": {
+   "Operador": "Confidential",
+   "Superficie": "327 sq m",
+   "Texto": "The Spanish fashion brand arrives in Málaga with its first store at Marqués de Larios 4, a prime location on the city’s main retail pitch."
+  },
+  "03": {
+   "Operador": "Honest Greens",
+   "Superficie": "480 sq m",
+   "Texto": "The healthy food chain is preparing its upcoming opening in Málaga, which will be its first restaurant in the city."
+  },
+  "04": {
+   "Operador": "80 Grados",
+   "Superficie": "375 sq m",
+   "Texto": "Opening of its first restaurant in Málaga and its ninth in Spain."
+  },
+  "05": {
+   "Operador": "Moe Sushi",
+   "Superficie": "938 sq m",
+   "Texto": "Opening of its first restaurant in Málaga."
+  },
+  "06": {
+   "Operador": "Flabelus",
+   "Superficie": "55 sq m",
+   "Texto": "The Spanish brand will soon open its first store in Málaga."
+  },
+  "07": {
+   "Operador": "Paco Martínez",
+   "Superficie": "122 sq m",
+   "Texto": "Opening of its first street-level store in Málaga."
+  },
+  "08": {
+   "Operador": "Turrones Vicens",
+   "Superficie": "120 sq m",
+   "Texto": "The brand adds a new store opening in Málaga."
+  },
+  "09": {
+   "Operador": "Flying Tiger",
+   "Superficie": "153 sq m",
+   "Texto": "Adds a new store opening in Estepona, reinforcing the town’s retail offering."
+  },
+  "10": {
+   "Operador": "Décimas",
+   "Superficie": "214 sq m",
+   "Texto": "New store opening in the city of Málaga."
+  },
+  "11": {
+   "Operador": "Bijou Brigitte",
+   "Superficie": "80 sq m",
+   "Texto": "The brand adds its 99th store with this opening in Torremolinos."
+  }
+ }
+}

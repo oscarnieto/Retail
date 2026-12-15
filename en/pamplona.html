@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-CwWbBf7jQqvh/bJnN8zix/pIAcILUmqMV5j4DXi/Lmo='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Pamplona · Retail High Street · Savills</title>
+  <link rel="alternate" hreflang="es" href="https://oscarnieto.github.io/Retail/pamplona.html">
+  <link rel="alternate" hreflang="en" href="https://oscarnieto.github.io/Retail/en/pamplona.html">
+
+  <!-- ScrollKit: siempre primero en el head -->
+  <script>document.documentElement.classList.add('sk-js');try{var s=sessionStorage,d=document.documentElement;if(s.getItem('sk-intro'))d.classList.add('sk-intro-seen');if(s.getItem('sk-transition'))d.classList.add('sk-arriving')}catch(e){}</script>
+  <link rel="stylesheet" href="../scroll-kit/css/scroll-kit.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
+
+  <!-- CSS del proyecto (diseño) -->
+  <link rel="stylesheet" href="../css/estilos.css?v=202612151500">
+  <link rel="icon" href="../img/logo-savills.svg" type="image/svg+xml">
+</head>
+<body class="pamplona">
+
+  <!-- Cabecera: copia de la de index.html con la ciudad de la página (generado) -->
+  <header class="cabecera" data-reveal="up" data-distance="-60" data-start="top bottom">
+    <a class="cabecera__logo" href="index.html"><img src="../img/logo-savills.svg" alt="Savills · back to home" width="64" height="64"></a>
+    <!-- Móvil: «Menú» abre un desplegable con el PDF, el idioma y el selector de ciudades
+         (pedido expresamente, 15-12-2026; sin diseño en Figma). En escritorio no se ve el botón
+         y el envoltorio no cuenta (display: contents): países e Inglés/PDF siguen como en Figma -->
+    <button class="cabecera__menu-boton" type="button" aria-expanded="false" aria-controls="menu-cabecera"><span class="cabecera__menu-texto">Menu</span><span class="cabecera__menu-icono" aria-hidden="true"></span></button>
+    <div class="cabecera__menu" id="menu-cabecera" data-lenis-prevent>
+    <nav class="cabecera__paises" aria-label="Cities">
+      <div class="pais" data-pais>
+        <span class="pais__nombre">Spain</span>
+        <button class="pais__boton" type="button" aria-expanded="false" aria-controls="ciudades-espana"><span class="pais__ciudad">Pamplona</span><svg class="pais__flecha" viewBox="0 0 4.5 2.6" aria-hidden="true"><path d="M.25.25l2 2 2-2"/></svg></button>
+        <ul class="pais__lista" id="ciudades-espana" data-lenis-prevent hidden>
+          <li><a href="madrid.html">Madrid</a></li>
+          <li><a href="barcelona.html">Barcelona</a></li>
+          <li><a href="malaga.html">Málaga</a></li>
+          <li><a href="valencia.html">Valencia</a></li>
+          <li><a href="sevilla.html">Seville</a></li>
+          <li><a href="palma.html">Palma</a></li>
+          <li><a href="san-sebastian.html">San Sebastián</a></li>
+          <li><a href="alicante.html">Alicante</a></li>
+          <li><a href="murcia.html">Murcia</a></li>
+          <li><a href="las-palmas.html">Las Palmas</a></li>
+          <li><a href="bilbao.html">Bilbao</a></li>
+          <li><a href="salamanca.html">Salamanca</a></li>
+          <li><a href="huelva.html">Huelva</a></li>
+          <li><a href="a-coruna.html">A Coruña</a></li>
+          <li><a href="valladolid.html">Valladolid</a></li>
+          <li><a href="oviedo.html">Oviedo</a></li>
+          <li><a href="cordoba.html">Córdoba</a></li>
+          <li><a href="castellon.html">Castellón</a></li>
+          <li><a href="pamplona.html" aria-current="page">Pamplona</a></li>
+          <li><a href="vitoria.html">Vitoria</a></li>
+        </ul>
+      </div>
+      <div class="pais pais--otro" data-pais>
+        <span class="pais__nombre">Portugal</span>
+        <button class="pais__boton" type="button" aria-expanded="false" aria-controls="ciudades-portugal"><span class="pais__ciudad">City</span><svg class="pais__flecha" viewBox="0 0 4.5 2.6" aria-hidden="true"><path d="M.25.25l2 2 2-2"/></svg></button>
+        <ul class="pais__lista" id="ciudades-portugal" data-lenis-prevent hidden>
+          <li><a href="lisboa.html">Lisbon</a></li>
+          <li><a href="oporto.html">Porto</a></li>
+        </ul>
+      </div>
+    </nav>
+    <nav class="cabecera__nav" aria-label="Tools">
+      <!-- Idioma: la misma página en inglés (en/). PENDIENTE: enlace del PDF -->
+      <a class="cabecera__enlace" href="../pamplona.html" hreflang="es">Spanish</a>
+      <a class="cabecera__enlace cabecera__enlace--pdf"><span class="solo-movil">Download </span>PDF</a>
+    </nav>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- Pamplona · Portada (Figma, sección «Heros» 302-6204) -->
+    <section class="ciudad">
+      <div class="v2__foto">
+        <div class="v2__zoom" data-zoom="1" data-to="1.1" data-start="top top">
+          <div class="v2__mueve" data-media data-image-move="12">
+            <picture>
+              <source media="(max-width: 767px)" srcset="../img/pamplona/hero-movil.avif?v=202612151500" type="image/avif">
+              <source media="(max-width: 767px)" srcset="../img/pamplona/hero-movil.jpg?v=202612151500" type="image/jpeg">
+              <source srcset="../img/pamplona/hero-1440.avif?v=202612151500 1440w, ../img/pamplona/hero-1920.avif?v=202612151500 1920w, ../img/pamplona/hero.avif?v=202612151500 2880w" sizes="100vw" type="image/avif">
+              <img src="../img/pamplona/hero.jpg?v=202612151500" srcset="../img/pamplona/hero-1440.jpg?v=202612151500 1440w, ../img/pamplona/hero-1920.jpg?v=202612151500 1920w, ../img/pamplona/hero.jpg?v=202612151500 2880w" sizes="100vw" alt="" width="2880" height="1530" fetchpriority="high">
+            </picture>
+          </div>
+        </div>
+        <div class="v2__datos" data-reveal="up" data-delay="0.2" data-start="top bottom">
+          <div class="v2__dato"><p class="v2__etiqueta">Deals</p><p class="v2__cifra">2</p></div>
+          <span class="v2__linea" aria-hidden="true"></span>
+          <div class="v2__dato"><p class="v2__etiqueta">Area</p><p class="v2__cifra">2,030 sq m</p></div>
+        </div>
+      </div>
+      <h1 class="v2__nombre" data-reveal="up" data-delay="0.3" data-start="top bottom">Pamplona</h1>
+      <p class="v2__marcas" data-reveal="up" data-delay="0.4" data-start="top bottom">Popeyes · Basic-Fit.</p>
+    </section>
+
+    <!-- 15 · Pamplona · 01 + Pamplona · 02 (MD) (Figma 282-2880) -->
+    <section class="bloque bloque--xl b01">
+      <article class="op o01" id="pamplona-01">
+        <!-- E18 (cortina) › E17 (zoom) › E16 (desplazamiento): una capa por efecto -->
+        <div class="op__foto">
+          <div class="op__zoom" data-media data-zoom="1.35">
+            <div class="op__mueve" data-media data-image-move="25">
+              <picture>
+                <source srcset="../img/pamplona/01.avif?v=202612151500" type="image/avif">
+                <img src="../img/pamplona/01.jpg?v=202612151500" alt="Popeyes, Carlos III 53" width="1184" height="1360" loading="lazy">
+              </picture>
+            </div>
+          </div>
+        </div>
+        <div class="ficha ficha--l">
+          <p class="ficha__etiqueta">Pamplona · 01</p>
+          <h3 class="ficha__direccion">Carlos III 53</h3>
+          <p class="ficha__datos"><span class="ficha__operador">Popeyes</span> <span class="ficha__superficie">230 sq m</span></p>
+          <p class="ficha__texto">Popeyes reaches four restaurants in Navarra —where it landed in 2023— after opening a new unit at number 53 of Avenida Carlos III, in Pamplona.</p>
+        </div>
+      </article>
+      <article class="op o02" id="pamplona-02">
+        <!-- E18 (cortina) › E17 (zoom) › E16 (desplazamiento): una capa por efecto -->
+        <div class="op__foto" data-reveal="clip" data-delay="0.2">
+          <div class="op__zoom" data-media data-zoom="1.35">
+            <div class="op__mueve" data-media data-image-move="25">
+              <picture>
+                <source srcset="../img/pamplona/02.avif?v=202612151500" type="image/avif">
+                <img src="../img/pamplona/02.jpg?v=202612151500" alt="Basic-Fit, Avenida de Cataluña" width="1184" height="1360" loading="lazy">
+              </picture>
+            </div>
+          </div>
+        </div>
+        <div class="ficha ficha--l">
+          <p class="ficha__etiqueta">Pamplona · 02</p>
+          <h3 class="ficha__direccion">Avenida de Cataluña</h3>
+          <p class="ficha__datos"><span class="ficha__operador">Basic-Fit</span> <span class="ficha__superficie">1,800 sq m</span></p>
+          <p class="ficha__texto">We drive the growth of the brand in Pamplona with this opening, key to its national consolidation strategy.</p>
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <div class="pila">
+
+    <!-- Índice (copia del de index.html; generado) (Figma 282:2334 · móvil 282:4381) -->
+    <section class="indice" id="indice">
+      <div class="indice__cabecera">
+        <h2 class="indice__titulo">In<em>dex</em></h2>
+        <p class="etiqueta indice__sub">22 cities<span class="solo-escritorio"><br></span><span class="solo-movil"> · </span>Spain and Portugal</p>
+      </div>
+
+      <div class="indice__lista">
+        <div class="indice__col">
+          <p class="indice__encabezado etiqueta"><span>I. Spain</span><span>101 <span class="solo-escritorio">deals</span><span class="solo-movil">deals</span></span></p>
+          <ul>
+            <li><a class="fila" href="madrid.html"><span class="fila__num">01</span><span class="fila__ciudad"><span class="fila__marca">Madrid</span></span><span class="fila__ops">29</span></a></li>
+            <li><a class="fila" href="barcelona.html"><span class="fila__num">02</span><span class="fila__ciudad"><span class="fila__marca">Barcelona</span></span><span class="fila__ops">24</span></a></li>
+            <li><a class="fila" href="malaga.html"><span class="fila__num">03</span><span class="fila__ciudad"><span class="fila__marca">Málaga</span></span><span class="fila__ops">11</span></a></li>
+            <li><a class="fila" href="valencia.html"><span class="fila__num">04</span><span class="fila__ciudad"><span class="fila__marca">Valencia</span></span><span class="fila__ops">7</span></a></li>
+            <li><a class="fila" href="sevilla.html"><span class="fila__num">05</span><span class="fila__ciudad"><span class="fila__marca">Seville</span></span><span class="fila__ops">4</span></a></li>
+            <li><a class="fila" href="palma.html"><span class="fila__num">06</span><span class="fila__ciudad"><span class="fila__marca">Palma</span></span><span class="fila__ops">1</span></a></li>
+            <li><a class="fila" href="san-sebastian.html"><span class="fila__num">07</span><span class="fila__ciudad"><span class="fila__marca">San Sebastián</span></span><span class="fila__ops">2</span></a></li>
+            <li><a class="fila" href="alicante.html"><span class="fila__num">08</span><span class="fila__ciudad"><span class="fila__marca">Alicante</span></span><span class="fila__ops">5</span></a></li>
+            <li><a class="fila" href="murcia.html"><span class="fila__num">09</span><span class="fila__ciudad"><span class="fila__marca">Murcia</span></span><span class="fila__ops">5</span></a></li>
+            <li><a class="fila" href="las-palmas.html"><span class="fila__num">10</span><span class="fila__ciudad"><span class="fila__marca">Las Palmas</span></span><span class="fila__ops">1</span></a></li>
+            <li><a class="fila" href="bilbao.html"><span class="fila__num">11</span><span class="fila__ciudad"><span class="fila__marca">Bilbao</span></span><span class="fila__ops">1</span></a></li>
+            <li><a class="fila" href="salamanca.html"><span class="fila__num">12</span><span class="fila__ciudad"><span class="fila__marca">Salamanca</span></span><span class="fila__ops">1</span></a></li>
+            <li><a class="fila" href="huelva.html"><span class="fila__num">13</span><span class="fila__ciudad"><span class="fila__marca">Huelva</span></span><span class="fila__ops">1</span></a></li>
+            <li><a class="fila" href="a-coruna.html"><span class="fila__num">14</span><span class="fila__ciudad"><span class="fila__marca">A Coruña</span></span><span class="fila__ops">1</span></a></li>
+            <li><a class="fila" href="valladolid.html"><span class="fila__num">15</span><span class="fila__ciudad"><span class="fila__marca">Valladolid</span></span><span class="fila__ops">1</span></a></li>
+            <li><a class="fila" href="oviedo.html"><span class="fila__num">16</span><span class="fila__ciudad"><span class="fila__marca">Oviedo</span></span><span class="fila__ops">1</span></a></li>
+            <li><a class="fila" href="cordoba.html"><span class="fila__num">17</span><span class="fila__ciudad"><span class="fila__marca">Córdoba</span></span><span class="fila__ops">2</span></a></li>
+            <li><a class="fila" href="castellon.html"><span class="fila__num">18</span><span class="fila__ciudad"><span class="fila__marca">Castellón</span></span><span class="fila__ops">1</span></a></li>
+            <li><a class="fila fila--activa" href="pamplona.html" aria-current="page"><span class="fila__num">19</span><span class="fila__ciudad"><span class="fila__marca">Pamplona</span></span><span class="fila__ops">2</span></a></li>
+            <li><a class="fila" href="vitoria.html"><span class="fila__num">20</span><span class="fila__ciudad"><span class="fila__marca">Vitoria</span></span><span class="fila__ops">1</span></a></li>
+          </ul>
+        </div>
+        <div class="indice__col indice__col--portugal">
+          <p class="indice__encabezado etiqueta"><span>II. Portugal</span><span>24 <span class="solo-escritorio">deals</span><span class="solo-movil">deals</span></span></p>
+          <ul>
+            <li><a class="fila" href="lisboa.html"><span class="fila__num">21</span><span class="fila__ciudad"><span class="fila__marca">Lisbon</span></span><span class="fila__ops">12</span></a></li>
+            <li><a class="fila" href="oporto.html"><span class="fila__num">22</span><span class="fila__ciudad"><span class="fila__marca">Porto</span></span><span class="fila__ops">12</span></a></li>
+          </ul>
+        </div>
+      </div>
+
+      <picture class="indice__collage">
+        <source srcset="../img/collage.avif" type="image/avif">
+        <img src="../img/collage.png" alt="Collage of landmarks from the cities" width="1920" height="640" loading="lazy">
+      </picture>
+    </section>
+
+    <!-- Pie (Figma 296-6061; sin móvil en Figma). Copia del de index.html; generado -->
+    <footer class="pie">
+      <img class="pie__logo" src="../img/logo-savills.svg" alt="Savills" width="72" height="73" loading="lazy">
+      <nav class="pie__menu" aria-label="Footer">
+        <a class="pie__savills" href="https://www.savills.es" target="_blank" rel="noopener noreferrer">Go to Savills.es</a>
+        <!-- PENDIENTE: enlace del PDF -->
+        <a>Download PDF</a>
+        <a href="#top">Back to top</a>
+      </nav>
+      <div class="pie__legal">
+        <p>For 170 years, Savills has helped people thrive through places and spaces, whether it is an expanding international business, an investor looking to optimise its portfolio sustainably or a family looking for a new home. Listed on the London Stock Exchange, we have more than 42,000 professionals in over 70 countries working together to offer unique coverage and expertise in real estate, commercial property and prime residential.</p>
+        <p>This document is for information purposes only. Savills accepts no liability for any loss or damage, direct or indirect, arising from its use. All rights reserved: no part of it may be reproduced, in whole or in part, without the prior written permission of Savills Research. © Savills Commercial Ltd.</p>
+      </div>
+      <p class="pie__enlaces">
+        <a href="cookie-policy.html" target="_blank" rel="noopener noreferrer">Cookie policy</a>
+        <button type="button" data-cookie-settings>Cookie settings</button>
+        <a href="https://www.savills.es/footer/proteccion-de-datos-y-cookies.aspx" target="_blank" rel="noopener noreferrer">Data protection</a>
+      </p>
+      <!-- Entra letra a letra (E10, data-start="top bottom" por estar al final de la página)
+           y lleva el foco de luz que sigue al ratón del pie de Residential V2 (js/main.js) -->
+      <p class="pie__marca" data-reveal="chars" data-start="top bottom" data-stagger="0.03" data-foco aria-hidden="true">IBERIA RETAIL HIGH STREET</p>
+    </footer>
+
+  </div>
+
+  <!-- ScrollKit: librerías al final, en este orden -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
+  <script src="../scroll-kit/js/scroll-kit.js"></script>
+  <script src="../js/main.js?v=202612151500"></script>
+  <script src="../js/cookies.js?v=202612151500"></script>
+</body>
+</html>

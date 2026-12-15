@@ -1,0 +1,12 @@
+{
+ "nombre": "Oviedo",
+ "superficie": "200 sq m",
+ "marcas": "Sephora.",
+ "fichas": {
+  "01": {
+   "Operador": "Sephora",
+   "Superficie": "200 sq m",
+   "Texto": "We helped Sephora find a larger, more experiential unit with which the company seeks to boost its beauty offering in the city. The new location is just metres from its previous location on Doctor Casal."
+  }
+ }
+}

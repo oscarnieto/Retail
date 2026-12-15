@@ -1,0 +1,27 @@
+{
+ "nombre": "Seville",
+ "superficie": "671 sq m",
+ "marcas": "Desigual · Dr. Bloom · United Souvenirs · Bexley.",
+ "fichas": {
+  "01": {
+   "Operador": "Desigual",
+   "Superficie": "80 sq m",
+   "Texto": "With its new store on Calle Velázquez, Desigual returns to the commercial heart of Seville, opting for a strategic location within the city’s prime circuit."
+  },
+  "02": {
+   "Operador": "Dr. Bloom",
+   "Superficie": "80 sq m",
+   "Texto": "The Spanish brand founded in Barcelona makes its first opening in Andalusia, choosing Seville for its first store."
+  },
+  "03": {
+   "Operador": "United Souvenirs",
+   "Superficie": "170 sq m",
+   "Texto": "The European group specialising in souvenirs and travel accessories will make its next opening in Seville on the emblematic Calle Sierpes."
+  },
+  "04": {
+   "Operador": "Bexley",
+   "Superficie": "341 sq m",
+   "Texto": "The French brand opens its first store in Seville, consolidating the retail appeal of Calle O’Donnell."
+  }
+ }
+}

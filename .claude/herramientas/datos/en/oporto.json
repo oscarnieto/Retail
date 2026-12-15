@@ -1,0 +1,67 @@
+{
+ "nombre": "Porto",
+ "superficie": "6,383 sq m",
+ "marcas": "Mövenpick · Endesa · Prescription Pilates · Seven Fitness Club · My Mini Moon · Next Memory · IVI Clinics · Kave Home · Pret A Manger · Blade - Portugália · MÓ Eyewear · Domino’s Pizza.",
+ "fichas": {
+  "01": {
+   "Operador": "Kave Home",
+   "Superficie": "1,110 sq m",
+   "Texto": "First store of the brand in Portugal. Located in the very centre of the city, with a catchment area that spans Matosinhos Sul and Foz do Douro."
+  },
+  "02": {
+   "Operador": "Pret A Manger",
+   "Superficie": "457 sq m",
+   "Texto": "First store of the brand in Porto. Located in the very centre of the city, on Avenida dos Aliados. Designed to cater for two types of use: quick meals during the day, for those who work in or pass through the centre of Porto, and longer breaks in the city centre."
+  },
+  "03": {
+   "Operador": "Endesa",
+   "Superficie": "300 sq m",
+   "Texto": "With this opening, Endesa expands its network of in-person service points in the Porto District to 5 stores, consolidating a service model that combines digitalisation and human contact."
+  },
+  "04": {
+   "Operador": "Mövenpick",
+   "Superficie": "140 sq m",
+   "Texto": "Location in the area with the highest purchasing power in the city of Porto. Located by the sea, in a residential area with local shops and leisure options."
+  },
+  "05": {
+   "Operador": "Prescription Pilates",
+   "Superficie": "242 sq m",
+   "Texto": "The first Prescription Pilates in Porto. Foz represents “an opportunity to be part of a community that values wellbeing and an active lifestyle”, in a studio designed to blend naturally into clients' daily routines."
+  },
+  "06": {
+   "Operador": "Next Memory",
+   "Superficie": "156 sq m",
+   "Texto": "The first boutique in Porto of the perfumery workshop Next Memory. Award-winning fragrances, made in Portugal. Creations inspired by legacy, designed to capture memories and shape the future of perfumery."
+  },
+  "07": {
+   "Operador": "Blade - Portugália",
+   "Superficie": "370 sq m",
+   "Texto": "The first Blade restaurant in Porto. Located in the heart of the historic centre, on a corner with high visibility and high tourist footfall."
+  },
+  "08": {
+   "Operador": "Seven Fitness Club",
+   "Superficie": "1,708 sq m",
+   "Texto": "Gym with a saltwater pool. Prioritises the family concept and the quality of the equipment and service."
+  },
+  "09": {
+   "Operador": "My Mini Moon",
+   "Superficie": "850 sq m",
+   "Texto": "The largest childcare store in the country. My Mini Moon grows with a new store, My Mini Moon Studio, designed to offer an even more sensory and sophisticated experience. A space where design meets emotion."
+  },
+  "10": {
+   "Operador": "IVI Clinics",
+   "Superficie": "400 sq m",
+   "Texto": "First clinic in Porto, working closely to make patients' dream of having a child come true. With an experienced team, cutting-edge technology and close, human support, they are present at every step of this journey."
+  },
+  "11": {
+   "Operador": "MÓ Eyewear",
+   "Superficie": "330 sq m",
+   "Texto": "First store of the brand in Portugal. Located right at Rotonda Mouzinho de Albuquerque, one of the main business and retail centres of the city."
+  },
+  "12": {
+   "Operador": "Domino’s Pizza",
+   "Superficie": "320 sq m",
+   "Texto": "Brand expansion in Porto with a flagship store. Excellent location that reaches the resident customer, the tourist and the worker."
+  }
+ }
+}

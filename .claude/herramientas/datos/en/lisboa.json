@@ -1,0 +1,67 @@
+{
+ "nombre": "Lisbon",
+ "superficie": "4,725 sq m",
+ "marcas": "Max Mara Weekend · Louis Vuitton · Vista Alegre · Parfois · Banca March · Kiwoko · Normal · Impress · Primaprix · Hygge Kaffe · +351.",
+ "fichas": {
+  "01": {
+   "Operador": "Max Mara Weekend",
+   "Superficie": "360 sq m",
+   "Texto": "Max Mara’s Weekend line opens its store at number 49 of Avenida da Liberdade, reinforcing the Italian brand’s presence on the most important luxury retail pitch in Lisbon."
+  },
+  "02": {
+   "Operador": "Parfois",
+   "Superficie": "143 sq m",
+   "Texto": "Parfois adds a second opening in the city, this time on Avenida da Igreja, geared towards neighbourhood retail and a resident clientele."
+  },
+  "03": {
+   "Operador": "Parfois",
+   "Superficie": "624 sq m",
+   "Texto": "Parfois opens a new store on Rua do Carmo, one of the busiest shopping streets in the historic centre of Lisbon, with high footfall of residents and tourists."
+  },
+  "04": {
+   "Operador": "Vista Alegre",
+   "Superficie": "582 sq m",
+   "Texto": "Vista Alegre opens a new flagship store in Príncipe Real, a creative and exclusive neighbourhood that suits the image of this Portuguese porcelain and crystal brand."
+  },
+  "05": {
+   "Operador": "Banca March",
+   "Superficie": "850 sq m",
+   "Texto": "Banca March relocates its Lisbon headquarters to the Saldanha area, an established office and financial services district (CBD)."
+  },
+  "06": {
+   "Operador": "Louis Vuitton",
+   "Superficie": "160 sq m",
+   "Texto": "Louis Vuitton expands its store at number 190 of Avenida da Liberdade by taking the space formerly belonging to Escada, which allows it to gain surface and consolidate its position on the avenue."
+  },
+  "07": {
+   "Operador": "Normal",
+   "Superficie": "511 sq m",
+   "Texto": "Normal also moves into Oriente Green Campus, helping to diversify the retail offering of this new space."
+  },
+  "08": {
+   "Operador": "Kiwoko",
+   "Superficie": "533 sq m",
+   "Texto": "Kiwoko opens a new store at Oriente Green Campus, expanding its network in Lisbon with a point of sale in this rapidly developing area."
+  },
+  "09": {
+   "Operador": "Hygge Kaffe",
+   "Superficie": "245 sq m",
+   "Texto": "Hygge Café opens a new unit in Saldanha, offering workers and local residents a place to take a break during the day."
+  },
+  "10": {
+   "Operador": "Primaprix",
+   "Superficie": "383 sq m",
+   "Texto": "Primaprix opens a store on Avenida da República, a very busy axis in the centre of Lisbon."
+  },
+  "11": {
+   "Operador": "+351",
+   "Superficie": "67 sq m",
+   "Texto": "The +351 brand launches a new store in Príncipe Real, joining the growing number of retail propositions in this neighbourhood."
+  },
+  "12": {
+   "Operador": "Impress",
+   "Superficie": "267 sq m",
+   "Texto": "Impress completes the set of openings at Oriente Green Campus with a new store, reinforcing the retail character of this area."
+  }
+ }
+}

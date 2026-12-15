@@ -23,6 +23,12 @@ cercana y cada una usa como archivo su clave "n" (o el número de la ficha).
 
 La cabecera es la de index.html, con la ciudad de la página puesta en su país
 y marcada en su lista, y el otro país atenuado (pais--otro).
+
+Versión en inglés (pedida el 15-12-2026): con --en escribe en/<slug>.html con
+los textos de .claude/herramientas/datos/en/<slug>.json (PowerPoint v3 en inglés,
+revisado), la cabecera, el índice y el pie de en/index.html (generar_ingles.py)
+y las rutas a ../img, ../css… No toca estilos.css: usa las mismas reglas que la
+página en español.
 """
 import html
 import json
@@ -56,11 +62,23 @@ HERO_ZOOM = "1.1"
 # lo que queda por debajo del 85 % de la pantalla no entraría hasta hacer scroll
 def sube(retraso):
     return f' data-reveal="up" data-delay="{retraso}" data-start="top bottom"'
-slug = sys.argv[1]
+args = [a for a in sys.argv[1:] if not a.startswith("--")]
+EN = "--en" in sys.argv[1:]
+slug = args[0]
+P = "../" if EN else ""  # prefijo de img/, css/, js/ y scroll-kit/ (las páginas en inglés están en en/)
+ov = json.load(open(os.path.join(RAIZ, ".claude/herramientas/datos/en", f"{slug}.json"), encoding="utf-8")) if EN else None
+TXT = ({"lang": "en", "operaciones": "Deals", "superficie": "Area", "volver": "Savills · back to home", "ciudad": "City",
+        "idioma": ('href="../index.html" hreflang="es"', f'href="../{slug}.html" hreflang="es"')}
+       if EN else
+       {"lang": "es", "operaciones": "Operaciones", "superficie": "Superficie", "volver": "Savills · volver a la portada", "ciudad": "Ciudad",
+        "idioma": ('href="en/index.html" hreflang="en"', f'href="en/{slug}.html" hreflang="en"')})
 datos = json.load(open(os.path.join(RAIZ, ".claude/herramientas/datos", f"{slug}.json"), encoding="utf-8"))
 ap = json.load(open(os.path.join(RAIZ, ".claude/herramientas/datos", f"{slug}-apertura.json"), encoding="utf-8"))
 
 e = lambda s: html.escape(s, quote=True)
+nombre = ov["nombre"] if EN else ap["nombre"]
+superficie_total = ov["superficie"] if EN else ap["superficie"]
+marcas = ov["marcas"] if EN else ap["marcas"]
 
 
 def num(v):
@@ -73,7 +91,7 @@ def S(v):
 
 
 # Versión de caché de estilos.css (la misma que en index.html)
-index = open(os.path.join(RAIZ, "index.html"), encoding="utf-8").read()
+index = open(os.path.join(RAIZ, "en" if EN else "", "index.html"), encoding="utf-8").read()
 ver_css = re.search(r"estilos\.css\?v=(\d+)", index).group(1)
 ver_js = re.search(r"main\.js\?v=(\d+)", index).group(1)
 
@@ -137,6 +155,10 @@ for bi, f in enumerate(datos, 1):
         operador = t["Operador"]["chars"]
         superficie = t["Superficie"]["chars"]
         texto = t["Texto"]["chars"]
+        if EN:
+            x = ov["fichas"][etiqueta.split("·")[1].strip()]
+            operador, superficie, texto = x["Operador"], x["Superficie"], x["Texto"]
+            etiqueta = f"{ov['nombre']} · {etiqueta.split('·', 1)[1].strip()}"
         o = f"o{n}"
         variante = "s" if fi["comp"] == "Formato=Web S" else "l"
         css.append(f"  .{slug} .{o} .ficha {{ left: {S(fi['x'])}; top: {S(fi['y'] + dy)}; width: {S(fi['w'])}; }}")
@@ -162,8 +184,8 @@ for bi, f in enumerate(datos, 1):
           <div class="op__zoom" data-media data-zoom="{E17_ZOOM}">
             <div class="op__mueve" data-media data-image-move="{E16_MOVE}">
               <picture>
-                <source srcset="img/{slug}/{nf}.avif?v={ver_css}" type="image/avif">
-                <img src="img/{slug}/{nf}.jpg?v={ver_css}" alt="{e(alt)}" width="{ancho_img}" height="{alto_img}" loading="lazy">
+                <source srcset="{P}img/{slug}/{nf}.avif?v={ver_css}" type="image/avif">
+                <img src="{P}img/{slug}/{nf}.jpg?v={ver_css}" alt="{e(alt)}" width="{ancho_img}" height="{alto_img}" loading="lazy">
               </picture>
             </div>
           </div>
@@ -206,14 +228,18 @@ enlace = f'<a href="{slug}.html">'
 for bloque_pais in pais_html:
     if enlace in bloque_pais:
         nuevo = bloque_pais.replace(enlace, f'<a href="{slug}.html" aria-current="page">')
-        nuevo = nuevo.replace('<span class="pais__ciudad">Ciudad</span>', f'<span class="pais__ciudad">{e(ap["nombre"])}</span>')
+        nuevo = nuevo.replace(f'<span class="pais__ciudad">{TXT["ciudad"]}</span>', f'<span class="pais__ciudad">{e(nombre)}</span>')
     else:
         nuevo = bloque_pais.replace('<div class="pais" data-pais>', '<div class="pais pais--otro" data-pais>')
     cabecera_html = cabecera_html.replace(bloque_pais, nuevo)
 assert f'aria-current="page">' in cabecera_html, f"no está {slug} en la cabecera"
 cabecera_html = cabecera_html.replace(
-    '<a class="cabecera__logo" href="#top"><img src="img/logo-savills.svg" alt="Savills"',
-    '<a class="cabecera__logo" href="index.html"><img src="img/logo-savills.svg" alt="Savills · volver a la portada"')
+    f'<a class="cabecera__logo" href="#top"><img src="{P}img/logo-savills.svg" alt="Savills"',
+    f'<a class="cabecera__logo" href="index.html"><img src="{P}img/logo-savills.svg" alt="{TXT["volver"]}"')
+assert 'class="cabecera__logo" href="index.html"' in cabecera_html
+# Idioma: la misma página en el otro idioma
+assert TXT["idioma"][0] in cabecera_html, "falta el enlace de idioma en la cabecera"
+cabecera_html = cabecera_html.replace(*TXT["idioma"])
 cabecera_html = "  <!-- Cabecera: copia de la de index.html con la ciudad de la página (generado) -->\n" + cabecera_html
 
 # Índice al final de la página (pedido expresamente): el mismo de index.html,
@@ -244,7 +270,7 @@ def srcset(ext):
     for nombre in ("hero-1440", "hero-1920", "hero"):
         w = medidas(os.path.join(RAIZ, "img", slug, f"{nombre}.jpg"))[0]
         anchos.setdefault(w, nombre)
-    return ", ".join(f"img/{slug}/{nombre}.{ext}?v={ver_css} {w}w" for w, nombre in sorted(anchos.items()))
+    return ", ".join(f"{P}img/{slug}/{nombre}.{ext}?v={ver_css} {w}w" for w, nombre in sorted(anchos.items()))
 
 
 ruta_hero = os.path.join(RAIZ, "img", slug, "hero.jpg")
@@ -254,10 +280,10 @@ if os.path.exists(ruta_hero):
         <div class="v2__zoom" data-zoom="1" data-to="{HERO_ZOOM}" data-start="top top">
           <div class="v2__mueve" data-media data-image-move="{HERO_MOVE}">
             <picture>
-              <source media="(max-width: 767px)" srcset="img/{slug}/hero-movil.avif?v={ver_css}" type="image/avif">
-              <source media="(max-width: 767px)" srcset="img/{slug}/hero-movil.jpg?v={ver_css}" type="image/jpeg">
+              <source media="(max-width: 767px)" srcset="{P}img/{slug}/hero-movil.avif?v={ver_css}" type="image/avif">
+              <source media="(max-width: 767px)" srcset="{P}img/{slug}/hero-movil.jpg?v={ver_css}" type="image/jpeg">
               <source srcset="{srcset('avif')}" sizes="100vw" type="image/avif">
-              <img src="img/{slug}/hero.jpg?v={ver_css}" srcset="{srcset('jpg')}" sizes="100vw" alt="" width="{hw}" height="{hh}" fetchpriority="high">
+              <img src="{P}img/{slug}/hero.jpg?v={ver_css}" srcset="{srcset('jpg')}" sizes="100vw" alt="" width="{hw}" height="{hh}" fetchpriority="high">
             </picture>
           </div>
         </div>"""
@@ -267,35 +293,37 @@ else:
 portada = f"""    <section class="ciudad">
 {foto_portada}
         <div class="v2__datos"{sube("0.2")}>
-          <div class="v2__dato"><p class="v2__etiqueta">Operaciones</p><p class="v2__cifra">{e(ap['operaciones'])}</p></div>
+          <div class="v2__dato"><p class="v2__etiqueta">{TXT["operaciones"]}</p><p class="v2__cifra">{e(ap['operaciones'])}</p></div>
           <span class="v2__linea" aria-hidden="true"></span>
-          <div class="v2__dato"><p class="v2__etiqueta">Superficie</p><p class="v2__cifra">{e(ap['superficie'])}</p></div>
+          <div class="v2__dato"><p class="v2__etiqueta">{TXT["superficie"]}</p><p class="v2__cifra">{e(superficie_total)}</p></div>
         </div>
       </div>
-      <h1 class="v2__nombre"{sube("0.3")}>{e(ap['nombre'])}</h1>
-      <p class="v2__marcas"{sube("0.4")}>{e(ap['marcas'])}</p>
+      <h1 class="v2__nombre"{sube("0.3")}>{e(nombre)}</h1>
+      <p class="v2__marcas"{sube("0.4")}>{e(marcas)}</p>
     </section>"""
 
 pagina = f"""<!doctype html>
-<html lang="es">
+<html lang="{TXT['lang']}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'sha256-CwWbBf7jQqvh/bJnN8zix/pIAcILUmqMV5j4DXi/Lmo='; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>{e(ap['nombre'])} · Retail High Street · Savills</title>
+  <title>{e(nombre)} · Retail High Street · Savills</title>
+  <link rel="alternate" hreflang="es" href="https://oscarnieto.github.io/Retail/{slug}.html">
+  <link rel="alternate" hreflang="en" href="https://oscarnieto.github.io/Retail/en/{slug}.html">
 
   <!-- ScrollKit: siempre primero en el head -->
   <script>document.documentElement.classList.add('sk-js');try{{var s=sessionStorage,d=document.documentElement;if(s.getItem('sk-intro'))d.classList.add('sk-intro-seen');if(s.getItem('sk-transition'))d.classList.add('sk-arriving')}}catch(e){{}}</script>
-  <link rel="stylesheet" href="scroll-kit/css/scroll-kit.css">
+  <link rel="stylesheet" href="{P}scroll-kit/css/scroll-kit.css">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..700&family=Playfair+Display:ital,wght@0,400;1,400&display=swap">
 
   <!-- CSS del proyecto (diseño) -->
-  <link rel="stylesheet" href="css/estilos.css?v={ver_css}">
-  <link rel="icon" href="img/logo-savills.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{P}css/estilos.css?v={ver_css}">
+  <link rel="icon" href="{P}img/logo-savills.svg" type="image/svg+xml">
 </head>
 <body class="{slug}">
 
@@ -303,7 +331,7 @@ pagina = f"""<!doctype html>
 
   <main id="top">
 
-    <!-- {e(ap['nombre'])} · Portada (Figma, sección «Heros» 302-6204) -->
+    <!-- {e(nombre)} · Portada (Figma, sección «Heros» 302-6204) -->
 {portada}
 
 {chr(10).join(bloques_html)}
@@ -323,13 +351,17 @@ pagina = f"""<!doctype html>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js"></script>
-  <script src="scroll-kit/js/scroll-kit.js"></script>
-  <script src="js/main.js?v={ver_js}"></script>
-  <script src="js/cookies.js?v={ver_js}"></script>
+  <script src="{P}scroll-kit/js/scroll-kit.js"></script>
+  <script src="{P}js/main.js?v={ver_js}"></script>
+  <script src="{P}js/cookies.js?v={ver_js}"></script>
 </body>
 </html>
 """
-open(os.path.join(RAIZ, f"{slug}.html"), "w", encoding="utf-8").write(pagina)
+salida = os.path.join("en", f"{slug}.html") if EN else f"{slug}.html"
+open(os.path.join(RAIZ, salida), "w", encoding="utf-8").write(pagina)
+if EN:  # las reglas de estilos.css son las de la página en español
+    print(f"{salida}: {len(datos)} bloques, {total_ops} operaciones")
+    sys.exit()
 
 # ---------- CSS ----------
 ruta_css = os.path.join(RAIZ, "css/estilos.css")

@@ -1,0 +1,12 @@
+{
+ "nombre": "Las Palmas",
+ "superficie": "300 sq m",
+ "marcas": "Sephora.",
+ "fichas": {
+  "01": {
+   "Operador": "Sephora",
+   "Superficie": "300 sq m",
+   "Texto": "Major opening for the cosmetics giant on one of the most emblematic streets of Las Palmas."
+  }
+ }
+}

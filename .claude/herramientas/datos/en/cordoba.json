@@ -1,0 +1,17 @@
+{
+ "nombre": "Córdoba",
+ "superficie": "556 sq m",
+ "marcas": "Mango · La Casa de las Carcasas.",
+ "fichas": {
+  "01": {
+   "Operador": "Mango",
+   "Superficie": "486 sq m",
+   "Texto": "Opening of the brand in the heart of Córdoba."
+  },
+  "02": {
+   "Operador": "La Casa de las Carcasas",
+   "Superficie": "70 sq m",
+   "Texto": "New opening of the brand in the historic centre of Córdoba."
+  }
+ }
+}

@@ -1,0 +1,152 @@
+{
+ "nombre": "Madrid",
+ "superficie": "16,779 sq m",
+ "marcas": "Audemars Piguet · Adidas · Flabelus · Felipe Varela · Vega Members Club · Adolfo Domínguez · Malva · Lola Rey · United Souvenirs · COBUE Supermercado · Teatro Barceló · Laagam · Joe & The Juice · DIA · Pharmacy · Saona · La Martinuca · TKO · Rodilla · Amorino · Can Pizza · Sanitas Dental · Encuentro Moda · Renta 4.",
+ "fichas": {
+  "01": {
+   "Operador": "Audemars Piguet",
+   "Superficie": "400 sq m",
+   "Texto": "The Swiss watch brand consolidates its presence in Spain with its second major opening. This opening will reinforce the presence of luxury brands on Ortega y Gasset, strengthening the stretch."
+  },
+  "02": {
+   "Operador": "Adidas",
+   "Superficie": "450 sq m",
+   "Texto": "The company opened its flagship in Madrid this November, in a unit of nearly 500 sq m spread across the ground floor and basement. The brand previously had a store at Fuencarral 46 but, since its closure, was still awaiting relocation."
+  },
+  "03": {
+   "Operador": "Teatro Barceló",
+   "Superficie": "2,600 sq m",
+   "Texto": "We have closed the lease of the building known as “Teatro Barceló” to Grupo Sounds, a nightlife company behind well-known nightclubs such as Fitz, Vandido and Bonded."
+  },
+  "04": {
+   "Operador": "Flabelus",
+   "Superficie": "200 sq m",
+   "Texto": "The Spanish footwear brand opened its flagship store in Madrid in the heart of the Barrio de Salamanca. With décor inspired by the aesthetic of the film “The Grand Budapest Hotel”, it opens its flagship on Serrano."
+  },
+  "05": {
+   "Operador": "Felipe Varela",
+   "Superficie": "410 sq m",
+   "Texto": "The atelier specialising in made-to-measure haute couture relocates within the Milla de Oro in Madrid, this time to the luxury street par excellence."
+  },
+  "06": {
+   "Operador": "Laagam",
+   "Superficie": "130 sq m",
+   "Texto": "We helped Laagam land in the Barrio de Salamanca with its new flagship."
+  },
+  "07": {
+   "Operador": "Laagam",
+   "Superficie": "250 sq m",
+   "Texto": "We arrive in Barrio de Justicia alongside Laagam, the Barcelona women’s fashion brand, with its new opening in Madrid."
+  },
+  "08": {
+   "Operador": "Joe & The Juice",
+   "Superficie": "400 sq m",
+   "Texto": "We supported Joe & The Juice, the Danish restaurant brand, in its first major opening in Spain, with a new venue in Madrid."
+  },
+  "09": {
+   "Operador": "Joe & The Juice",
+   "Superficie": "500 sq m",
+   "Texto": "We strengthen our collaboration with Joe & The Juice, supporting the brand in its second opening in Madrid, this time on Calle Alcalá, consolidating its presence in the capital."
+  },
+  "10": {
+   "Operador": "Confidential",
+   "Superficie": "470 sq m",
+   "Texto": "A new dining concept is set to open at this prime retail unit on Gran Vía."
+  },
+  "11": {
+   "Operador": "Vega Members Club",
+   "Superficie": "1,000 sq m",
+   "Texto": "An exclusive private club in the purest London style lands in the Barrio de Salamanca, brought by Cristiano Ronaldo."
+  },
+  "12": {
+   "Operador": "Adolfo Domínguez",
+   "Superficie": "2,560 sq m",
+   "Texto": "Renegotiation and renewal of its emblematic 5-floor flagship on Serrano."
+  },
+  "13": {
+   "Operador": "Malva",
+   "Superficie": "1,200 sq m",
+   "Texto": "First store in Europe for the Colombian brand MALVA. The unit spans 3 floors and the idea is to connect Latin American brands with the European public."
+  },
+  "14": {
+   "Operador": "Lola Rey",
+   "Superficie": "340 sq m",
+   "Texto": "The footwear brand consolidates its commitment to the street with this new point of sale, located just metres from the previous one."
+  },
+  "15": {
+   "Operador": "Confidential",
+   "Superficie": "790 sq m",
+   "Texto": "This new space, spread over 2 floors in the heart of Puerta del Sol, will mean a qualitative leap in visibility and retail surface."
+  },
+  "16": {
+   "Operador": "United Souvenirs",
+   "Superficie": "250 sq m",
+   "Texto": "One of the units with the greatest presence on the street welcomes the souvenir company, which has a presence across Europe."
+  },
+  "17": {
+   "Operador": "COBUE Supermercado",
+   "Superficie": "450 sq m",
+   "Texto": "This new group lands in Madrid to make its first opening nationwide."
+  },
+  "18": {
+   "Operador": "DIA",
+   "Superficie": "1,450 sq m",
+   "Texto": "Lease renegotiation and renewal for DIA Supermarkets at one of its locations in Madrid’s San Blas district."
+  },
+  "19": {
+   "Operador": "Pharmacy",
+   "Superficie": "300 sq m",
+   "Texto": "The parapharmacy adds a new point of sale to the five units the company already operates in Zaragoza."
+  },
+  "20": {
+   "Operador": "Saona",
+   "Superficie": "290 sq m",
+   "Texto": "The offering of the complex located on Méndez Álvaro continues to diversify with the arrival of Saona."
+  },
+  "21": {
+   "Operador": "La Martinuca",
+   "Superficie": "100 sq m",
+   "Texto": "La Martinuca opens as part of its growth plan, adding new food offerings to its national network."
+  },
+  "22": {
+   "Operador": "TKO",
+   "Superficie": "353 sq m",
+   "Texto": "We helped with the exit of La Tagliatella for the strategic opening of TKO Tacos on Calle Fuencarral, increasing its presence in key locations nationwide."
+  },
+  "23": {
+   "Operador": "Rodilla",
+   "Superficie": "125 sq m",
+   "Texto": "Right on the tourist and cultural axis, the brand strengthens its reach with this unit a few steps from the Plaza de Jacinto Benavente."
+  },
+  "24": {
+   "Operador": "Amorino",
+   "Superficie": "81 sq m",
+   "Texto": "The Italian artisan ice cream brand grows in the capital with this opening on one of the streets with the highest footfall in the centre, just metres from the emblematic Puerta del Sol."
+  },
+  "25": {
+   "Operador": "TKO",
+   "Superficie": "500 sq m",
+   "Texto": "We continue to help TKO Tacos add new venues in Madrid, this time at Manuel Becerra, a square where restaurants have firmly established themselves."
+  },
+  "26": {
+   "Operador": "Can Pizza",
+   "Superficie": "300 sq m",
+   "Texto": "Second location of the chain in the capital. The pizzeria chain takes over from Naked & Sated amid its national growth."
+  },
+  "27": {
+   "Operador": "Sanitas Dental",
+   "Superficie": "250 sq m",
+   "Texto": "The healthcare group expands its care network in Chamartín with this street-level dental centre, within the most commercial stretch of López de Hoyos."
+  },
+  "28": {
+   "Operador": "Encuentro Moda",
+   "Superficie": "400 sq m",
+   "Texto": "The Canary Islands brand opts for a corner unit at Glorieta de Bilbao to boost its visibility on the Fuencarral retail pitch."
+  },
+  "29": {
+   "Operador": "Renta 4",
+   "Superficie": "230 sq m",
+   "Texto": "The investment-focused bank gains presence on the Goya retail pitch, adding a new office to its network."
+  }
+ }
+}

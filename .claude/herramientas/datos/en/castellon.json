@@ -1,0 +1,12 @@
+{
+ "nombre": "Castellón",
+ "superficie": "350 sq m",
+ "marcas": "Soloptical.",
+ "fichas": {
+  "01": {
+   "Operador": "Soloptical",
+   "Superficie": "350 sq m",
+   "Texto": "Soloptical consolidates its presence in the province of Castellón with a new opening on the city’s main street."
+  }
+ }
+}

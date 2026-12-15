@@ -1,0 +1,42 @@
+{
+ "nombre": "Valencia",
+ "superficie": "1,440 sq m",
+ "marcas": "Antony Morato · Fermento · Ecoalf · MiM · Herbolarios Navarro · Wonders.",
+ "fichas": {
+  "01": {
+   "Operador": "Antony Morato",
+   "Superficie": "160 sq m",
+   "Texto": "First opening of the brand in the city of Valencia, choosing to locate in the most sought-after area of the city of Valencia."
+  },
+  "02": {
+   "Operador": "Fermento",
+   "Superficie": "150 sq m",
+   "Texto": "The unit has more than 150 sq m on the ground floor and a wide shopfront, incorporating a bakery on view that brings customers closer to the artisan bread-making process."
+  },
+  "03": {
+   "Operador": "Fermento",
+   "Superficie": "420 sq m",
+   "Texto": "With 420 sq m on the ground floor and a wide shopfront, the unit allows the Fermento concept to be developed, in which the artisan making of bread takes centre stage."
+  },
+  "04": {
+   "Operador": "Ecoalf",
+   "Superficie": "220 sq m",
+   "Texto": "Inspired by the sea, its fishing communities and the seabed they help protect, Ecoalf’s new store transforms architecture into an invitation to experience the Mediterranean."
+  },
+  "05": {
+   "Operador": "MiM",
+   "Superficie": "70 sq m",
+   "Texto": "We have signed the second store in Spain for the women’s footwear brand of the Scalpers group. It is the first outside Madrid, and with this opening it takes a new step in its evolution."
+  },
+  "06": {
+   "Operador": "Herbolarios Navarro",
+   "Superficie": "290 sq m",
+   "Texto": "With this opening, the company reached 78 points of sale in Spain, of which 36 are in the Valencia region."
+  },
+  "07": {
+   "Operador": "Wonders",
+   "Superficie": "130 sq m",
+   "Texto": "First Wonders opening in the Mercado Colón area of Valencia."
+  }
+ }
+}

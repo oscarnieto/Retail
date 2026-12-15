@@ -1,0 +1,12 @@
+{
+ "nombre": "Salamanca",
+ "superficie": "200 sq m",
+ "marcas": "Renatta & Go.",
+ "fichas": {
+  "01": {
+   "Operador": "Renatta & Go",
+   "Superficie": "200 sq m",
+   "Texto": "New opening in the unit vacated by El Ganso on Calle Toro. Currently, availability on this street is below 10% for units similar to this one."
+  }
+ }
+}

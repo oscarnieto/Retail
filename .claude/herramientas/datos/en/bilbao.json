@@ -1,0 +1,12 @@
+{
+ "nombre": "Bilbao",
+ "superficie": "338 sq m",
+ "marcas": "Bexley.",
+ "fichas": {
+  "01": {
+   "Operador": "Bexley",
+   "Superficie": "338 sq m",
+   "Texto": "We helped Bexley, a prestigious French brand known for its classic leather shoes, open its new store in the heart of Bilbao, on Calle Rodríguez Arias 27."
+  }
+ }
+}

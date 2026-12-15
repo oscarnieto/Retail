@@ -1,0 +1,12 @@
+{
+ "nombre": "Palma",
+ "superficie": "570 sq m",
+ "marcas": "Loewe.",
+ "fichas": {
+  "01": {
+   "Operador": "Loewe",
+   "Superficie": "570 sq m",
+   "Texto": "LOEWE returns to Palma, opening this store on the most prime stretch of the capital of the Balearic Islands. A unit split over two floors, right on Paseo del Borne."
+  }
+ }
+}

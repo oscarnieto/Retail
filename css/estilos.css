@@ -94,6 +94,7 @@ picture { display: block; }
   letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--tinta);
+  text-decoration: none;  /* el del idioma ya es un enlace (15-12-2026); en Figma, sin subrayado */
 }
 .cabecera__enlace:not([href]) { cursor: default; }
 

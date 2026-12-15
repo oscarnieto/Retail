@@ -1,0 +1,17 @@
+{
+ "nombre": "San Sebastián",
+ "superficie": "1,520 sq m",
+ "marcas": "Birkenstock · Fnac.",
+ "fichas": {
+  "01": {
+   "Operador": "Birkenstock",
+   "Superficie": "270 sq m",
+   "Texto": "The German brand opened a space of almost 300 sq m spread over two retail floors in the city of La Concha."
+  },
+  "02": {
+   "Operador": "Fnac",
+   "Superficie": "1,250 sq m",
+   "Texto": "Following its refurbishment, the store in the Mercado de San Martín reopens with a more compact and functional space."
+  }
+ }
+}

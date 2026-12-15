@@ -1,0 +1,127 @@
+{
+ "nombre": "Barcelona",
+ "superficie": "19,455 sq m",
+ "marcas": "Brandy Melville · Orange · Telefónica · Cortefiel · Snipes · Tissot · Swarovski · Levi’s · New Era · Dan John · IZIPIZI · Natura · Rivera · Marella · Vicio · Pasture · Aldi · Ametller Origen · Bauhaus · On Air · Party Fiesta · Tapa Tapa · 365 Obrador · Racine.",
+ "fichas": {
+  "01": {
+   "Operador": "Brandy Melville",
+   "Superficie": "2,927 sq m",
+   "Texto": "The fashion brand relocates to Paseo de Gracia, expanding its display area to almost 3,000 sq m. This location will be the brand’s flagship store, consolidating its presence on one of the most important shopping avenues in Europe."
+  },
+  "02": {
+   "Operador": "Orange",
+   "Superficie": "536 sq m",
+   "Texto": "The telecoms company relocates from Plaza Catalunya to this flagship on Portal del Ángel of more than 500 sq m."
+  },
+  "03": {
+   "Operador": "Telefónica",
+   "Superficie": "773 sq m",
+   "Texto": "Telefónica relocates from Plaza Catalunya to a unit with more than 15 metres of frontage, right in the centre of Barcelona."
+  },
+  "04": {
+   "Operador": "Cortefiel",
+   "Superficie": "1,770 sq m",
+   "Texto": "We advised the landlord on the renegotiation and renewal of the lease with the Cortefiel group for its flagship on Portal del Ángel."
+  },
+  "05": {
+   "Operador": "Snipes",
+   "Superficie": "1,164 sq m",
+   "Texto": "Snipes bets on the new and renovated Rambla in Barcelona, relocating its city-centre store to this flagship of more than 1,000 sq m."
+  },
+  "06": {
+   "Operador": "Tissot",
+   "Superficie": "121 sq m",
+   "Texto": "Tissot opts for its own stores and enters Paseo de Gracia with this corner unit on Calle Casp."
+  },
+  "07": {
+   "Operador": "Swarovski",
+   "Superficie": "316 sq m",
+   "Texto": "After leaving a few years ago, Swarovski returns to the city centre in a unit of more than 300 sq m."
+  },
+  "08": {
+   "Operador": "Levi’s",
+   "Superficie": "290 sq m",
+   "Texto": "Levi’s opens its flagship store on Portal del Ángel with a concept inspired by the organic forms of the architect Antoni Gaudí."
+  },
+  "09": {
+   "Operador": "New Era",
+   "Superficie": "190 sq m",
+   "Texto": "The cap brand New Era trusts Portal del Ángel for its most prime store."
+  },
+  "10": {
+   "Operador": "Dan John",
+   "Superficie": "482 sq m",
+   "Texto": "The Italian menswear brand expands its points of sale, entering the most commercial street in Barcelona."
+  },
+  "11": {
+   "Operador": "IZIPIZI",
+   "Superficie": "60 sq m",
+   "Texto": "The Parisian eyewear brand opens its first store in the heart of Barcelona."
+  },
+  "12": {
+   "Operador": "Natura",
+   "Superficie": "252 sq m",
+   "Texto": "The Catalan fashion and accessories chain relocates to Calle Pelayo, with its completely renewed brand image."
+  },
+  "13": {
+   "Operador": "Rivera",
+   "Superficie": "80 sq m",
+   "Texto": "The fashion company bets on a second point of sale in the city, with this 80 sq m unit."
+  },
+  "14": {
+   "Operador": "Marella",
+   "Superficie": "470 sq m",
+   "Texto": "Marella, the Max Mara group’s brand, opens its second point of sale in Barcelona, with this flagship of almost 500 sq m right on Rambla de Catalunya."
+  },
+  "15": {
+   "Operador": "Vicio",
+   "Superficie": "410 sq m",
+   "Texto": "Vicio lands in the heart of Barcelona, on Calle Pelayo, a few metres from Plaza de Catalunya."
+  },
+  "16": {
+   "Operador": "Pasture",
+   "Superficie": "727 sq m",
+   "Texto": "The English restaurant group chooses Barcelona for its first restaurant in Spain."
+  },
+  "17": {
+   "Operador": "Aldi",
+   "Superficie": "1,712 sq m",
+   "Texto": "Aldi opens a supermarket in the Eixample district of Barcelona, with more than 1,000 sq m of sales area."
+  },
+  "18": {
+   "Operador": "Ametller Origen",
+   "Superficie": "658 sq m",
+   "Texto": "Ametller Origen arrives in Ciutat Vella, with a concept for eating on the go in the store."
+  },
+  "19": {
+   "Operador": "Bauhaus",
+   "Superficie": "3,144 sq m",
+   "Texto": "Bauhaus is finalising the opening of its largest store in the city centre."
+  },
+  "20": {
+   "Operador": "On Air",
+   "Superficie": "1,853 sq m",
+   "Texto": "On Air opts for a second gym in Barcelona, in the city centre."
+  },
+  "21": {
+   "Operador": "Party Fiesta",
+   "Superficie": "390 sq m",
+   "Texto": "Party Fiesta opts for Calle Córcega for its first store in Barcelona."
+  },
+  "22": {
+   "Operador": "Tapa Tapa",
+   "Superficie": "360 sq m",
+   "Texto": "First Tapa Tapa opening in the city of Barcelona, right in the historic centre."
+  },
+  "23": {
+   "Operador": "365 Obrador",
+   "Superficie": "220 sq m",
+   "Texto": "The 365 bakery opens this location, combining bakery sales with tasting."
+  },
+  "24": {
+   "Operador": "Racine",
+   "Superficie": "550 sq m",
+   "Texto": "The Racine group, a company in the hair care sector, expands its presence in Barcelona with a second centre."
+  }
+ }
+}

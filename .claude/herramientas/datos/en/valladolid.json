@@ -1,0 +1,12 @@
+{
+ "nombre": "Valladolid",
+ "superficie": "1,100 sq m",
+ "marcas": "DIA Supermarket.",
+ "fichas": {
+  "01": {
+   "Operador": "DIA Supermarket",
+   "Superficie": "1,100 sq m",
+   "Texto": "DIA Supermarkets has opened a new corner store near Calle Santiago in the heart of Valladolid."
+  }
+ }
+}

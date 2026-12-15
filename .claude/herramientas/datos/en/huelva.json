@@ -1,0 +1,12 @@
+{
+ "nombre": "Huelva",
+ "superficie": "450 sq m",
+ "marcas": "Silbon.",
+ "fichas": {
+  "01": {
+   "Operador": "Silbon",
+   "Superficie": "450 sq m",
+   "Texto": "Silbon moves to this new unit in the centre of Huelva, previously occupied by Mango."
+  }
+ }
+}

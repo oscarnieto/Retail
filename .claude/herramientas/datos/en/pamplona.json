@@ -1,0 +1,17 @@
+{
+ "nombre": "Pamplona",
+ "superficie": "2,030 sq m",
+ "marcas": "Popeyes · Basic-Fit.",
+ "fichas": {
+  "01": {
+   "Operador": "Popeyes",
+   "Superficie": "230 sq m",
+   "Texto": "Popeyes reaches four restaurants in Navarra —where it landed in 2023— after opening a new unit at number 53 of Avenida Carlos III, in Pamplona."
+  },
+  "02": {
+   "Operador": "Basic-Fit",
+   "Superficie": "1,800 sq m",
+   "Texto": "We drive the growth of the brand in Pamplona with this opening, key to its national consolidation strategy."
+  }
+ }
+}
