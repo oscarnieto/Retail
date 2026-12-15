@@ -647,9 +647,11 @@ picture { display: block; }
     height: calc(184 * var(--s));
     background: linear-gradient(to bottom, rgb(37 39 58 / 0.503), rgb(37 39 58 / 0));
   }
+  /* Textos 40 más arriba que en Figma (223) para dejar sitio al «165», que
+     se subió (pedido expresamente, 15-12-2026) */
   .portada__cabecera {
     left: calc(112 * var(--s));
-    top: calc(223 * var(--f));
+    top: calc(183 * var(--f));
     width: auto;
     gap: calc(28 * var(--f));
   }
@@ -671,8 +673,10 @@ picture { display: block; }
 
   /* Posición y tamaño medidos sobre la captura de Figma 282-2320 (el «125»
      encaja con 1-3 px de diferencia); el texto vertical, en el hueco entre
-     la segunda y la tercera cifra, como en Figma. */
-  .cifra--portada { left: calc(606.6 * var(--s)); bottom: calc(-202.5 * var(--f)); }
+     la segunda y la tercera cifra, como en Figma. Subido 56 respecto a
+     Figma (-202.5) porque se veía muy cortado (pedido expresamente,
+     15-12-2026): asoma el 85 % de las cifras en vez del 72 %. */
+  .cifra--portada { left: calc(606.6 * var(--s)); bottom: calc(-146.5 * var(--f)); }
   .cifra--portada .cifra__num { font-size: calc(612 * var(--f)); }
   .cifra--portada .cifra__vertical {
     left: calc(500.4 * var(--f));
