@@ -31,6 +31,7 @@
 - `python3 -I .claude/herramientas/preparar_entrega.py` crea (o rehace) en el escritorio la carpeta «Retail High Street - web para IT»: `web/` (los archivos que sigue git, sin `.claude/`, `Assets/`, `CLAUDE.md`, `README.md`, `.gitignore` ni `.nojekyll`), `configuracion-servidor/` (Apache, Nginx e IIS, con la CSP de las páginas más `frame-ancestors 'none'`) y `LEEME.md`, con el informe de cumplimiento de la política de seguridad de la empresa (skill `seguridad-aplicaciones`). Plantillas en `.claude/herramientas/entrega/`.
 - Si la web cambia y hay que reenviarla, confirmar los cambios y volver a ejecutar el script. Si cambian las dependencias externas, el contenido pendiente o los controles de seguridad, actualizar `entrega/LEEME.md`.
 - Las etiquetas `hreflang` llevan la URL absoluta de GitHub Pages: el LEEME explica a IT cómo cambiarla por la definitiva.
+- GSAP y Lenis se siguen cargando de cdn.jsdelivr.net, aunque su URL muestra la versión: el usuario decidió no alojarlas en la web (15-12-2026). INFO-02 queda «Activa» en el informe del LEEME; no volver a proponerlo salvo que lo pida IT o el usuario.
 
 ## Versión en inglés (pedida el 15-12-2026, con `Assets/operaciones-todas-v3-eng.pptx`)
 
